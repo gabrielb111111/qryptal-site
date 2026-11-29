@@ -1,0 +1,5 @@
+# Qryptal - divulgacao coordenada de vulnerabilidades (RFC 9116)
+Contact: mailto:gabrielberbeki@qryptal.com.br
+Expires: 2027-11-28T23:59:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://qryptal.com.br/.well-known/security.txt

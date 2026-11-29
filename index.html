@@ -3,383 +3,887 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qryptal — Diagnóstico Criptográfico Pós-Quântico e Evidências</title>
-  <meta
-    name="description"
-    content="Inventário criptográfico (CBOM), avaliação de risco pós-quântico e governança de evidências por camada para operações financeiras."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qAPD9o5sMXi+8SrYZ9rvtjiWVnWYNQufvsOpuZ2j2UU='; script-src 'sha256-8cee3/T9/QtFchnQ2rGAyLu1MvqedEsWfnzj7YtnZ7E='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#07090F" />
+  <meta name="description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
+  <title>Qryptal | Governança criptográfica pós-quântica</title>
+  <link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/?lang=pt" />
+  <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/?lang=en" />
+  <style>
+    :root {
+      --bg: #07090F;
+      --surface: #0C1018;
+      --surface-2: #111722;
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.11);
+      --gold: #D4AF37;
+      --gold-hover: #E3C14B;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: rgba(148, 163, 184, 0.15);
+      --line-cyan: rgba(56, 189, 248, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(7, 9, 15, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .q-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-box {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 2px;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--line-cyan);
+      color: var(--ink);
+    }
+    .flag-ico {
+      width: 16px;
+      height: 11px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      padding: 8px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      border-color: var(--line-cyan);
+      color: var(--cyan);
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: #07090F;
+      border: 1px solid var(--gold);
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-gold:hover { background: var(--gold-hover); }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero {
+      padding: 46px 0 42px;
+    }
+    .kicker {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .leader-quote {
+      border-left: 2px solid var(--cyan);
+      padding-left: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .leader-quote strong { color: var(--ink); }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .hero-actions .btn-gold,
+    .hero-actions .btn-outline {
+      padding: 12px 18px;
+      font-size: 0.88rem;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 18px 20px;
+    }
+    .card-title-gold {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .card-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .card-foot {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cyan);
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .sec-p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .direct-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px 20px;
+    }
+    .email-bar {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .email-addr {
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+    .copy-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--line-cyan);
+      color: var(--cyan);
+    }
+    .copy-feedback {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      margin-top: 6px;
+      min-height: 16px;
+    }
+    .direct-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer p { margin-bottom: 6px; }
+    .footer-email {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    [data-lang="en"] { display: none; }
+    body.lang-en [data-lang="pt"] { display: none; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-en span[data-lang="en"],
+    body.lang-en a[data-lang="en"],
+    body.lang-en button[data-lang="en"] { display: inline-flex; }
+    body.lang-en .chips-row[data-lang="en"] { display: flex; }
+    body.lang-en .chips-row[data-lang="pt"] { display: none; }
+
+    /* Adicoes (padrao Qryptal preservado acima) */
+    .sub-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 26px 0 10px;
+    }
+    .sub-kicker.first { margin-top: 6px; }
+    .list, .steps {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .list li, .steps li { margin-bottom: 8px; }
+    .list li:last-child, .steps li:last-child { margin-bottom: 0; }
+    .list strong, .steps strong { color: var(--ink); }
+    .list li::marker { color: var(--cyan); }
+    .steps { margin-bottom: 18px; }
+    .steps li::marker { color: var(--gold); font-weight: 700; }
+    .card-limits { border-color: rgba(212, 175, 55, 0.35); }
+    .card-limits .list li::marker { color: var(--gold); }
+    .fine {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .btn-mail { padding: 11px 16px; font-size: 0.86rem; }
+    .sec-p:last-of-type { margin-bottom: 0; }
+    .lang-btn:focus-visible, .btn-gold:focus-visible, .btn-outline:focus-visible, .copy-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    body.lang-en .stack[data-lang="en"] { display: flex; }
+    body.lang-en .stack[data-lang="pt"] { display: none; }
+    .footer-note { font-size: 0.74rem; color: var(--muted); margin-top: 10px; }
+    .footer-note a { color: var(--cyan); }
+    .trust {
+      list-style: none;
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--gold);
+      border-radius: 8px;
+      background: var(--surface);
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .trust strong { color: var(--ink); }
+    .trust[data-lang="en"] { display: none; }
+    body.lang-en .trust[data-lang="pt"] { display: none; }
+    body.lang-en ul.trust[data-lang="en"] { display: grid; }
+    .modules .card h3 { font-size: 1rem; }
+    @media (min-width: 960px) {
+      .nav { max-width: 1040px; }
+      .container { max-width: 960px; }
+      .hero h1 { max-width: 820px; font-size: 2.9rem; }
+      .hero .lead, .hero .leader-quote { max-width: 760px; }
+      .hero-actions { flex-direction: row; }
+      .trust { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .stack.cols-2, body.lang-en .stack.cols-2[data-lang="en"] { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .stack.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .stack.cols-2[data-lang="en"] { display: none; }
+      body.lang-en .stack.cols-2[data-lang="pt"] { display: none; }
+    }
+  </style>
 </head>
 <body>
   <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Qryptal — Início">
-        <span class="brand-mark" aria-hidden="true">Q</span>
-        <span>Qryptal</span>
+    <div class="nav">
+      <a href="#topo" class="brand" id="topo">
+        <span class="q-box">Q</span>
+        <span class="brand-name">Qryptal</span>
       </a>
-      <nav class="nav-actions" aria-label="Navegação principal">
-        <a href="#camadas" class="btn btn-sm btn-cyan-outline">4 Camadas</a>
-        <a href="#evidencias" class="btn btn-sm btn-cyan-outline">Evidências</a>
-        <a href="#contato" class="btn btn-sm btn-gold">Diagnóstico</a>
-      </nav>
-    </div>
-  </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">Criptografia Pós-Quântica · Governança e Evidências</span>
-        <h1>Diagnóstico criptográfico pós-quântico com rastreabilidade e clareza.</h1>
-        <p class="hero-sub">
-          Estruturamos inventário criptográfico (<strong>CBOM</strong>), avaliação de exposição pós-quântica e
-          controle de evidências por camada operacional, alinhados a <strong>NIST IR 8547</strong>,
-          <strong>FIPS 203 (ML-KEM)</strong>, <strong>FIPS 204 (ML-DSA)</strong> e diretrizes brasileiras
-          (<strong>Bacen/CMN</strong>, <strong>ICP-Brasil — IN ITI nº 35/2026</strong> e <strong>ABIN</strong>).
-        </p>
-
-        <div class="founder-line">
-          <strong>Escopo de atuação:</strong> diagnóstico técnico, inventário e governança de evidências — sem
-          promessas de migração automática nem substituição de testes no ambiente e no HSM da operação.
-        </div>
-
-        <div class="hero-actions">
-          <a href="#contato" class="btn btn-gold">Solicitar diagnóstico técnico</a>
-          <button type="button" class="btn btn-cyan-outline" id="openChecklistBtn">
-            Ver critério de evidências
+      <div class="nav-right">
+        <div class="lang-box" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" id="btn-pt" data-set-lang="pt" aria-pressed="true" title="Português (Brasil)">
+            <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#009B3A"/>
+              <polygon points="12,2 22,8 12,14 2,8" fill="#FEDF00"/>
+              <circle cx="12" cy="8" r="3.6" fill="#002776"/>
+            </svg>
+            PT
+          </button>
+          <button type="button" class="lang-btn" id="btn-en" data-set-lang="en" aria-pressed="false" title="English (United States)">
+            <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
+              <rect width="24" height="16" fill="#B22234"/>
+              <rect y="2.3" width="24" height="2.2" fill="#FFFFFF"/>
+              <rect y="6.8" width="24" height="2.2" fill="#FFFFFF"/>
+              <rect y="11.3" width="24" height="2.2" fill="#FFFFFF"/>
+              <rect width="10.5" height="8.8" fill="#3C3B6E"/>
+            </svg>
+            EN
           </button>
         </div>
 
-        <div class="tech-tags" aria-label="Padrões e contexto regulatório">
-          <span class="tag">NIST IR 8547</span>
-          <span class="tag">FIPS 203 (ML-KEM)</span>
-          <span class="tag">FIPS 204 (ML-DSA)</span>
-          <span class="tag">Bacen/CMN · ICP-Brasil · ABIN</span>
-          <span class="tag">CBOM &amp; Evidências</span>
-        </div>
-      </div>
-    </section>
+        <a href="#escopo-entregas" class="btn-outline" data-lang="pt">Checklist Técnico</a>
+        <a href="#escopo-entregas" class="btn-outline" data-lang="en">Technical Checklist</a>
 
-    <div class="container">
-      <div class="metrics-grid" aria-label="Pilares de avaliação">
-        <div class="metric-card">
-          <div class="metric-title">4 Camadas Operacionais</div>
-          <div class="metric-desc">
-            <em>Credentials</em>, <em>Settlement</em>, <em>Financial Transaction</em> e <em>Ledger</em> avaliados por
-            responsabilidade e risco.
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-title">3 Estados de Evidência</div>
-          <div class="metric-desc">
-            Separação clara entre <strong>VERIFIED</strong>, <strong>PENDING_EVIDENCE</strong> e
-            <strong>HYPOTHESIS</strong> em cada item avaliado.
-          </div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-title">Validação com Contexto</div>
-          <div class="metric-desc">
-            Avaliação de caminhos híbridos (<strong>X25519 + ML-KEM-768</strong>, <strong>ML-DSA</strong>), suporte de
-            HSM e métricas como <strong>+298B</strong> e <strong>p95/p99</strong> no contexto do ambiente.
-          </div>
-        </div>
+        <a href="#conversa-direta" class="btn-gold" data-lang="pt">Conversa Técnica</a>
+        <a href="#conversa-direta" class="btn-gold" data-lang="en">Technical Call</a>
       </div>
     </div>
+  </header>
 
-    <section class="block" id="escopo">
+  <main>
+    <section class="hero">
       <div class="container">
-        <span class="section-index">01 · Escopo Técnico</span>
-        <h2 class="section-title">Visibilidade real antes de alterar sistemas críticos.</h2>
-        <p class="section-lead">
-          A Qryptal organiza a preparação criptográfica pós-quântica com rastreabilidade: o que já está comprovado
-          por inspeção ou medição fica separado do que ainda depende de fornecedor, HSM ou teste em ambiente.
-        </p>
+        <p class="kicker" data-lang="pt">TRANSIÇÃO PÓS-QUÂNTICA &bull; LGPD &bull; CMN 4.893 &bull; ICP-BRASIL (IN ITI 35/2026)</p>
+        <p class="kicker" data-lang="en">POST-QUANTUM TRANSITION &bull; NIST IR 8547 &bull; FIPS 203 / 204 / 205 &bull; CNSA 2.0</p>
 
-        <div class="scope-grid">
-          <article class="scope-card">
-            <div>
-              <span class="scope-num">01 / INVENTÁRIO</span>
-              <h3>CBOM e Dependências</h3>
-              <p>
-                Mapeamento de ativos criptográficos, algoritmos, certificados e dependências para reduzir pontos cegos e
-                priorizar pontos de maior exposição.
-              </p>
-            </div>
-            <div class="scope-focus">Foco: visibilidade e inventário CBOM</div>
-          </article>
+        <h1 data-lang="pt">Governança criptográfica pós-quântica, do inventário à migração, com evidência verificável.</h1>
+        <h1 data-lang="en">Post-quantum cryptographic governance, from inventory to migration, with verifiable evidence.</h1>
 
-          <article class="scope-card">
-            <div>
-              <span class="scope-num">02 / GOVERNANÇA</span>
-              <h3>Controle de Evidências</h3>
-              <p>
-                Cada item recebe estado explícito — <strong>VERIFIED</strong>, <strong>PENDING_EVIDENCE</strong> ou
-                <strong>HYPOTHESIS</strong> — para sustentar decisões técnicas e trilhas de auditoria.
-              </p>
-            </div>
-            <div class="scope-focus">Foco: rastreabilidade e auditoria</div>
-          </article>
+        <p class="lead" data-lang="pt">Plataforma local de governança para bancos e ambientes regulados: inventário (CBOM), política como código, roadmap de migração em ondas, exceções com validade, evolução entre ciclos e relatórios selados. Reduz o risco de coleta antecipada para decifração futura (HNDL) sem tocar em sistemas ativos e sem tirar dados do seu ambiente.</p>
+        <p class="lead" data-lang="en">An on-premises governance platform for banks and regulated enterprises: inventory (CBOM), policy as code, a wave-based migration roadmap, time-boxed exceptions, cycle-over-cycle tracking, and sealed reports. It reduces Harvest Now, Decrypt Later (HNDL) risk without touching production systems or moving data out of your environment.</p>
 
-          <article class="scope-card">
-            <div>
-              <span class="scope-num">03 / TRANSIÇÃO</span>
-              <h3>Híbrido, HSM e Latência</h3>
-              <p>
-                Critérios para transição híbrida (<strong>X25519 + ML-KEM-768</strong> e <strong>ML-DSA</strong>),
-                verificação de suporte em HSM/KMS e análise de payload e latência (<strong>p95/p99</strong>) em teste.
-              </p>
-            </div>
-            <div class="scope-focus">Foco: validação controlada antes da produção</div>
-          </article>
+        <div class="leader-quote" data-lang="pt">
+          Arquitetura e execução conduzidas por <strong>Gabriel Patrick Berbeki</strong> &bull; Alinhado à <strong>LGPD</strong>, às normas de segurança cibernética do <strong>Banco Central</strong> e aos algoritmos pós-quânticos adotados pela <strong>ICP-Brasil</strong>.
         </div>
+        <div class="leader-quote" data-lang="en">
+          Architecture and execution led by <strong>Gabriel Patrick Berbeki</strong> &bull; Aligned with <strong>NIST IR 8547</strong>, <strong>FIPS 203/204/205</strong>, and <strong>NSA CNSA 2.0</strong>.
+        </div>
+
+        <div class="hero-actions">
+          <a href="#conversa-direta" class="btn-gold" data-lang="pt">Agendar Conversa Técnica (15–20 min)</a>
+          <a href="#conversa-direta" class="btn-gold" data-lang="en">Schedule Technical Call (15–20 min)</a>
+
+          <a href="#escopo-entregas" class="btn-outline" data-lang="pt">Ver Escopo &amp; Entregas</a>
+          <a href="#escopo-entregas" class="btn-outline" data-lang="en">View Scope &amp; Deliverables</a>
+        </div>
+
+        <div class="chips-wrap">
+          <div class="chips-row">
+            <span class="chip">X25519 + ML-KEM-768</span>
+            <span class="chip">ML-DSA</span>
+            <span class="chip">CBOM</span>
+          </div>
+          <div class="chips-row" data-lang="pt">
+            <span class="chip">LGPD</span>
+            <span class="chip">CMN 4.893</span>
+            <span class="chip">ICP-Brasil</span>
+            <span class="chip">Ambientes Regulados</span>
+          </div>
+          <div class="chips-row" data-lang="en">
+            <span class="chip">NIST IR 8547</span>
+            <span class="chip">CNSA 2.0</span>
+            <span class="chip">GLBA &middot; NYDFS 500</span>
+            <span class="chip">Regulated Environments</span>
+          </div>
+        </div>
+
+        <ul class="trust" data-lang="pt">
+          <li><strong>Execução local</strong> &middot; nenhum dado sai do banco</li>
+          <li><strong>Evidência SHA-384 + ML-DSA-87</strong> verificável pelo próprio banco</li>
+          <li><strong>Sem promessa</strong> além do que é entregue (diagnóstico L1 supervisionado)</li>
+        </ul>
+        <ul class="trust" data-lang="en">
+          <li><strong>Runs on-premises</strong> &middot; zero data egress</li>
+          <li><strong>SHA-384 + ML-DSA-87 evidence</strong> your team verifies independently</li>
+          <li><strong>No claims</strong> beyond what ships (supervised L1 diagnostic)</li>
+        </ul>
       </div>
     </section>
 
-    <section class="block" id="camadas">
+    <section>
       <div class="container">
-        <span class="section-index">02 · Taxonomia Operacional</span>
-        <h2 class="section-title">Quatro camadas para operações financeiras.</h2>
-        <p class="section-lead">
-          Cada camada reúne controles, dependências de infraestrutura e critérios próprios para validação de evidências.
-        </p>
-
-        <div class="layers-grid">
-          <article class="layer-card">
-            <div>
-              <span class="layer-code">CAMADA 01</span>
-              <h3>Credentials</h3>
-              <p>
-                Identidades, certificados, chaves, sessões e políticas de KMS/signers sob governança de rotação,
-                controle de acesso e diretrizes da <strong>ICP-Brasil (IN ITI nº 35/2026)</strong>.
-              </p>
-            </div>
-            <div class="layer-meta">Critério VERIFIED: inventário e configuração inspecionados</div>
-          </article>
-
-          <article class="layer-card">
-            <div>
-              <span class="layer-code">CAMADA 02</span>
-              <h3>Settlement</h3>
-              <p>
-                Liquidação financeira e confiança criptográfica, verificando suporte efetivo de HSMs a esquemas como
-                <strong>ML-KEM</strong> e <strong>ML-DSA</strong> antes de assumir prontidão.
-              </p>
-            </div>
-            <div class="layer-meta">Critério VERIFIED: confirmação técnica e documental do HSM</div>
-          </article>
-
-          <article class="layer-card">
-            <div>
-              <span class="layer-code">CAMADA 03</span>
-              <h3>Financial Transaction</h3>
-              <p>
-                Integridade transacional e impacto de payload e latência (<strong>p95/p99</strong>), tratando
-                referências como <strong>+298B</strong> como medição contextual no protocolo e na rede.
-              </p>
-            </div>
-            <div class="layer-meta">Critério VERIFIED: medição registrada em teste ou homologação</div>
-          </article>
-
-          <article class="layer-card">
-            <div>
-              <span class="layer-code">CAMADA 04</span>
-              <h3>Ledger</h3>
-              <p>
-                Integridade de registros, trilha de auditoria e retenção de longo prazo frente a horizontes de
-                exposição e diretrizes de <strong>Bacen/CMN</strong> e <strong>ABIN</strong>.
-              </p>
-            </div>
-            <div class="layer-meta">Critério VERIFIED: conferência de integridade e retenção</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="evidencias">
-      <div class="container">
-        <span class="section-index">03 · Disciplina de Evidências</span>
-        <h2 class="section-title">Separação estrita entre fato, pendência e hipótese.</h2>
-
-        <div class="scope-grid">
-          <article class="scope-card">
-            <div>
-              <span class="evidence-badge">VERIFIED</span>
-              <h3>Evidência Verificada</h3>
-              <p>
-                Comprovada por inspeção direta, conferência formal ou medição registrada dentro do escopo e do período
-                avaliados.
-              </p>
-            </div>
-            <div class="scope-focus">Base factual auditável</div>
-          </article>
-
-          <article class="scope-card">
-            <div>
-              <span class="evidence-badge">PENDING_EVIDENCE</span>
-              <h3>Evidência Pendente</h3>
-              <p>
-                Aguarda retorno de fabricante ou fornecedor de HSM, coleta de configuração ou execução de medição em
-                ambiente de teste.
-              </p>
-            </div>
-            <div class="scope-focus">Pendência explícita sem suposições</div>
-          </article>
-
-          <article class="scope-card">
-            <div>
-              <span class="evidence-badge">HYPOTHESIS</span>
-              <h3>Hipótese de Trabalho</h3>
-              <p>
-                Premissa inicial de análise adotada até que evidência direta confirme ou ajuste o diagnóstico.
-              </p>
-            </div>
-            <div class="scope-focus">Sujeita a validação empírica</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-section" id="contato">
-      <div class="container">
-        <div class="cta-box">
-          <span class="section-index">04 · Próximo Passo</span>
-          <h2>Comece pelo que é verificável. Avance com critério.</h2>
-          <p>
-            Se a sua equipe busca estruturar inventário CBOM, critérios de evidência por camada e roteiro de
-            validação PQC sem ruído comercial, fale diretamente com a Qryptal.
-          </p>
-
-          <div class="cta-actions">
-            <a href="mailto:gabrielberbeki@qryptal.com.br?subject=Diagn%C3%B3stico%20PQC%20%E2%80%94%20Qryptal" class="btn btn-gold">
-              Solicitar diagnóstico técnico
-            </a>
-            <div class="email-pill">
-              <span id="contactEmail">gabrielberbeki@qryptal.com.br</span>
-              <button type="button" class="copy-btn" id="copyEmailBtn" aria-live="polite">Copiar</button>
-            </div>
+        <div class="stack cols-3">
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">ICP-Brasil &middot; IN ITI nº 35/2026</div>
+            <div class="card-title-gold" data-lang="en">NIST IR 8547 &middot; Final</div>
+            <p data-lang="pt">A ICP-Brasil incluiu os algoritmos pós-quânticos ML-DSA e ML-KEM nos seus padrões criptográficos (DOC-ICP-01.01). Certificados e assinaturas do país já estão em transição.</p>
+            <p data-lang="en">Final version: RSA and ECC, including 128-bit strength, are deprecated after 2030 and disallowed after 2035. This is the reference timeline for the transition.</p>
           </div>
 
-          <p class="cta-note">
-            Nota de governança: evidências têm validade vinculada ao contexto; alterações de firmware, KMS/HSM ou
-            parâmetros de rede exigem nova verificação para manter o status VERIFIED.
-          </p>
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">CBOM &amp; Risco HNDL</div>
+            <div class="card-title-gold" data-lang="en">CBOM &amp; HNDL Risk</div>
+            <p data-lang="pt">Visibilidade de ativos criptográficos e priorização por retenção de longo prazo antes de alterar rotas.</p>
+            <p data-lang="en">Visibility of cryptographic assets, prioritized by long-term data retention, before any route is changed.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">Híbrido Controlado</div>
+            <div class="card-title-gold" data-lang="en">Controlled Hybrid</div>
+            <p data-lang="pt">Validação de X25519 + ML-KEM-768 e ML-DSA em laboratório para medir payloads e latência com segurança.</p>
+            <p data-lang="en">Lab validation of X25519 + ML-KEM-768 and ML-DSA to measure payload size and latency safely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <p class="sec-kicker" data-lang="pt">01 // RISCO &amp; CONFORMIDADE</p>
+        <p class="sec-kicker" data-lang="en">01 // RISK &amp; COMPLIANCE</p>
+
+        <h2 data-lang="pt">Trocar algoritmos sem inventário prévio expõe a operação.</h2>
+        <h2 data-lang="en">Changing algorithms without a prior inventory exposes operations.</h2>
+
+        <p class="sec-p" data-lang="pt">Dados e fluxos protegidos hoje por RSA e ECC podem ser capturados agora para decifração futura (HNDL &mdash; Harvest Now, Decrypt Later), o que afeta informações com longo horizonte de sigilo. No Brasil, a ICP-Brasil já incorporou algoritmos pós-quânticos e o Banco Central estuda a regulação do tema, inclusive com estudo de criptografia pós-quântica para o Pix.</p>
+        <p class="sec-p" data-lang="en">Under the final NIST IR 8547, RSA and ECC are deprecated after 2030 and disallowed after 2035. Data and traffic protected today by classical public-key cryptography can be captured now and decrypted later (HNDL &mdash; Harvest Now, Decrypt Later), which puts long-retention records at risk.</p>
+
+        <p class="sec-p" data-lang="pt">Ao mesmo tempo, alterar chaves, certificados e bibliotecas sem conhecer dependências em aplicações, APIs e módulos de segurança gera indisponibilidade e falhas de conformidade. A transição segura começa pelo diagnóstico.</p>
+        <p class="sec-p" data-lang="en">At the same time, changing keys, certificates, and libraries without mapping dependencies across applications, APIs, and security modules causes outages and compliance gaps. A safe transition starts with a diagnostic.</p>
+
+        <p class="sub-kicker" data-lang="pt">Contexto regulatório &mdash; Brasil</p>
+        <p class="sub-kicker" data-lang="en">Regulatory context &mdash; United States</p>
+
+        <div class="stack cols-2" data-lang="pt">
+          <div class="card">
+            <div class="card-title-gold">LGPD &middot; Lei nº 13.709/2018</div>
+            <p>O art. 46 exige medidas de segurança técnicas e administrativas para proteger dados pessoais. Dados com retenção longa protegidos por RSA ou ECC são o ponto de exposição HNDL.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">Resolução CMN nº 4.893/2021 &middot; Resolução BCB nº 85/2021</div>
+            <p>Política de segurança cibernética para instituições financeiras (CMN 4.893) e de pagamento (BCB 85), com as alterações de 2025. O CBOM e o pacote de evidências alimentam a gestão de risco documentada que essas normas cobram.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">ICP-Brasil &middot; Instrução Normativa ITI nº 35/2026</div>
+            <p>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Assinaturas e certificados usados por bancos, Pix e governo passam a ter caminho pós-quântico definido no país.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">Banco Central &middot; Pix</div>
+            <p>O Banco Central estuda a regulação de segurança diante da computação quântica e já analisou criptografia pós-quântica para o Pix. Inventário prévio é o primeiro passo para estar pronto quando a norma vier.</p>
+          </div>
+        </div>
+
+        <div class="stack cols-2" data-lang="en">
+          <div class="card">
+            <div class="card-title-gold">NIST IR 8547 &middot; FIPS 203 / 204 / 205</div>
+            <p>Final transition report. Quantum-vulnerable RSA and ECC are deprecated after 2030 and disallowed after 2035, with ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205) as the targets.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">NSA CNSA 2.0 &middot; EO 14412 &middot; OMB M-26-15</div>
+            <p>CNSA 2.0 sets ML-KEM-1024 and ML-DSA-87 for national security systems. EO 14412 (June 2026) requires federal high-value assets to move to post-quantum key establishment by December 31, 2030. These deadlines set the pace for vendors and counterparties.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">GLBA &middot; NYDFS 23 NYCRR 500 &middot; FFIEC</div>
+            <p>Financial institutions must safeguard customer information and document how cryptographic risk is managed. Our CBOM and evidence package give your security program auditable documentation.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold">SEC &middot; Reg S-K Item 106 &middot; Form 8-K Item 1.05</div>
+            <p>Public companies describe cybersecurity risk management in the annual 10-K and disclose material incidents within four business days. A documented cryptographic inventory strengthens that risk-management record.</p>
+          </div>
+        </div>
+
+        <p class="fine" data-lang="pt">A Qryptal produz evidência técnica para o seu programa de risco e conformidade. Não emite parecer jurídico nem declara conformidade regulatória.</p>
+        <p class="fine" data-lang="en">Qryptal produces technical evidence for your risk and compliance program. We do not provide legal opinions or certify regulatory compliance.</p>
+      </div>
+    </section>
+
+    <section id="escopo-entregas">
+      <div class="container">
+        <p class="sec-kicker" data-lang="pt">02 // ESCOPO &amp; ENTREGAS</p>
+        <p class="sec-kicker" data-lang="en">02 // SCOPE &amp; DELIVERABLES</p>
+
+        <h2 data-lang="pt">Plataforma de governança PQC: o que existe e roda hoje</h2>
+        <h2 data-lang="en">PQC governance platform: what exists and runs today</h2>
+
+        <p class="sec-p" data-lang="pt">Seis módulos que rodam hoje na estação do banco, em Python puro, sem nuvem e sem envio de dados. Cada saída é verificável pelo próprio banco.</p>
+        <p class="sec-p" data-lang="en">Six modules that run today on your own workstation, in pure Python, with no cloud and no data egress. Every output is independently verifiable.</p>
+
+        <div class="stack cols-2 modules">
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 01</div>
+            <div class="card-kicker" data-lang="en">MODULE 01</div>
+            <h3 data-lang="pt">Inventário &amp; CBOM</h3>
+            <h3 data-lang="en">Inventory &amp; CBOM</h3>
+            <p data-lang="pt">Varredura estática somente leitura de código, configuração e certificados. CBOM CycloneDX 1.6 com camada de negócio, estado de evidência e lacunas declaradas.</p>
+            <p data-lang="en">Read-only static scanning of code, configuration, and certificates. CycloneDX 1.6 CBOM with business layer, evidence state, and declared coverage gaps.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 02</div>
+            <div class="card-kicker" data-lang="en">MODULE 02</div>
+            <h3 data-lang="pt">Política como código</h3>
+            <h3 data-lang="en">Policy as code</h3>
+            <p data-lang="pt">Perfil Brasil (LGPD, CMN 4.893, BCB 85, ICP-Brasil) e perfil EUA (NIST IR 8547, CNSA 2.0, GLBA, NYDFS, SEC). Regras em JSON validado que o banco pode ajustar.</p>
+            <p data-lang="en">U.S. profile (NIST IR 8547, CNSA 2.0, GLBA, NYDFS, SEC) and Brazil profile (LGPD, CMN 4.893, ICP-Brasil). Rules in validated JSON your team can tune.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 03</div>
+            <div class="card-kicker" data-lang="en">MODULE 03</div>
+            <h3 data-lang="pt">Roadmap de migração</h3>
+            <h3 data-lang="en">Migration roadmap</h3>
+            <p data-lang="pt">Violações priorizadas em 4 ondas, do imediato ao nível CNSA 2.0, com prazo e ação recomendada por item.</p>
+            <p data-lang="en">Prioritized violations in 4 waves, from immediate to CNSA 2.0 level, each with a due date and recommended action.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 04</div>
+            <div class="card-kicker" data-lang="en">MODULE 04</div>
+            <h3 data-lang="pt">Exceções &amp; risco aceito</h3>
+            <h3 data-lang="en">Exceptions &amp; accepted risk</h3>
+            <p data-lang="pt">Exceções com responsável, aprovador e validade máxima. Vencidas ou acima do limite voltam a contar automaticamente.</p>
+            <p data-lang="en">Exceptions with owner, approver, and maximum validity. Expired or over-limit exceptions count again automatically.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 05</div>
+            <div class="card-kicker" data-lang="en">MODULE 05</div>
+            <h3 data-lang="pt">Índice &amp; evolução</h3>
+            <h3 data-lang="en">Readiness index &amp; trend</h3>
+            <p data-lang="pt">Índice de prontidão PQC de 0 a 100 com fórmula aberta e comparação entre ciclos: novas, resolvidas e persistentes.</p>
+            <p data-lang="en">A 0&ndash;100 PQC readiness index with an open formula, plus cycle-over-cycle comparison: new, resolved, and persisting.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">MÓDULO 06</div>
+            <div class="card-kicker" data-lang="en">MODULE 06</div>
+            <h3 data-lang="pt">Evidência selada &amp; painel do CISO</h3>
+            <h3 data-lang="en">Sealed evidence &amp; CISO dashboard</h3>
+            <p data-lang="pt">Relatórios com SHA-384 e selo ML-DSA-87. Painel local em 127.0.0.1 que reprova evidência adulterada na hora.</p>
+            <p data-lang="en">Reports hashed with SHA-384 and sealed with ML-DSA-87. A local 127.0.0.1 dashboard that flags tampered evidence immediately.</p>
+          </div>
+        </div>
+
+        <p class="sub-kicker" data-lang="pt">Implantação supervisionada</p>
+        <p class="sub-kicker" data-lang="en">Supervised deployment</p>
+
+        <div class="stack cols-3">
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">FRENTE 01</div>
+            <div class="card-kicker" data-lang="en">WORKSTREAM 01</div>
+            <h3 data-lang="pt">Mapeamento de Exposição &amp; CBOM</h3>
+            <h3 data-lang="en">Exposure Mapping &amp; CBOM</h3>
+            <p data-lang="pt">Levantamento de onde chaves, certificados, protocolos e fluxos sensíveis estão distribuídos, com prioridade por criticidade e tempo de retenção do dado.</p>
+            <p data-lang="en">Mapping of where keys, certificates, protocols, and sensitive flows live, prioritized by criticality and data retention horizon.</p>
+            <div class="card-foot" data-lang="pt">Base: Inventário CBOM &amp; Priorização de Risco</div>
+            <div class="card-foot" data-lang="en">Basis: CBOM Inventory &amp; Risk Prioritization</div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">FRENTE 02</div>
+            <div class="card-kicker" data-lang="en">WORKSTREAM 02</div>
+            <h3 data-lang="pt">Arquitetura Híbrida &amp; Padrões</h3>
+            <h3 data-lang="en">Hybrid Architecture &amp; Standards</h3>
+            <p data-lang="pt">Desenho de troca de chaves híbrida (X25519 + ML-KEM-768) e assinaturas pós-quânticas (ML-DSA) das mesmas famílias adotadas pela ICP-Brasil (padronizadas nos FIPS 203/204), preservando compatibilidade durante a transição.</p>
+            <p data-lang="en">Design of hybrid key establishment (X25519 + ML-KEM-768) and post-quantum signatures (ML-DSA) aligned with NIST IR 8547 and FIPS 203/204, preserving compatibility during the transition.</p>
+            <div class="card-foot" data-lang="pt">Foco: Coexistência Clássica + PQC</div>
+            <div class="card-foot" data-lang="en">Focus: Classical + PQC Coexistence</div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker" data-lang="pt">FRENTE 03</div>
+            <div class="card-kicker" data-lang="en">WORKSTREAM 03</div>
+            <h3 data-lang="pt">Protótipo &amp; Validação em Laboratório</h3>
+            <h3 data-lang="en">Prototype &amp; Lab Validation</h3>
+            <p data-lang="pt">Protótipo de referência e medição de tamanho de payload e latência em ambiente controlado do cliente, antes de qualquer mudança em produção.</p>
+            <p data-lang="en">Reference prototype plus payload-size and latency measurement in the client's controlled environment, before any production change.</p>
+            <div class="card-foot" data-lang="pt">Foco: Medição Real em Laboratório</div>
+            <div class="card-foot" data-lang="en">Focus: Real Lab Measurement</div>
+          </div>
+        </div>
+
+        <p class="sub-kicker" data-lang="pt">O que você recebe na implantação L1</p>
+        <p class="sub-kicker" data-lang="en">What you receive in the L1 deployment</p>
+
+        <div class="card">
+          <ul class="list" data-lang="pt">
+            <li><strong>CBOM CycloneDX 1.6</strong> com algoritmos, certificados, protocolos e material criptográfico encontrados.</li>
+            <li>Achados classificados por <strong>camada operacional</strong> (Credenciais, Liquidação, Transação Financeira, Ledger), <strong>estado de evidência</strong> (Verificado, Evidência Pendente, Hipótese), prioridade P1&ndash;P5 e exposição HNDL.</li>
+            <li><strong>Alvo pós-quântico recomendado</strong> por achado (ML-KEM-768/1024, ML-DSA-65/87), as mesmas famílias de algoritmos adotadas pela ICP-Brasil.</li>
+            <li><strong>Pacote de evidências</strong> com SHA-384 por artefato e selo ML-DSA-87, que a sua equipe verifica sozinha com a impressão digital fixada.</li>
+            <li><strong>Relatório de governança selado</strong> no perfil Brasil ou EUA: violações priorizadas, roadmap em 4 ondas com prazos, exceções com validade, índice de prontidão e evolução entre ciclos.</li>
+            <li><strong>Resumo executivo</strong>, briefing de reunião e painel local para o CISO.</li>
+            <li><strong>Lacunas declaradas:</strong> contadores do que não foi analisado (links simbólicos, arquivos grandes, extensões não suportadas, arquivos ilegíveis, limite de arquivos).</li>
+            <li><strong>Prova de laboratório:</strong> troca híbrida X25519 + ML-KEM-768 e perfil CNSA 2.0 (ML-KEM-1024 + ML-DSA-87), com tamanhos reais de chaves e ciphertext.</li>
+          </ul>
+          <ul class="list" data-lang="en">
+            <li><strong>CycloneDX 1.6 CBOM</strong> listing the algorithms, certificates, protocols, and cryptographic material found.</li>
+            <li>Findings classified by <strong>operational layer</strong> (Credentials, Settlement, Financial Transaction, Ledger), <strong>evidence state</strong> (Verified, Pending Evidence, Hypothesis), P1&ndash;P5 priority, and HNDL exposure.</li>
+            <li><strong>Recommended post-quantum target</strong> per finding (ML-KEM-768/1024, ML-DSA-65/87), per NIST IR 8547 and CNSA 2.0.</li>
+            <li><strong>Evidence package</strong> with a SHA-384 hash per artifact and an ML-DSA-87 seal that your team verifies independently against a pinned fingerprint.</li>
+            <li><strong>Sealed governance report</strong> under the U.S. or Brazil profile: prioritized violations, a 4-wave roadmap with due dates, time-boxed exceptions, readiness index, and cycle-over-cycle trend.</li>
+            <li><strong>Executive summary</strong>, meeting briefing, and a local dashboard for the CISO.</li>
+            <li><strong>Declared gaps:</strong> counters for everything not analyzed (symbolic links, oversized files, unsupported extensions, unreadable files, file limit).</li>
+            <li><strong>Lab proof:</strong> hybrid X25519 + ML-KEM-768 key exchange and a CNSA 2.0 profile (ML-KEM-1024 + ML-DSA-87), with real key and ciphertext sizes.</li>
+          </ul>
+          <div class="card-foot" data-lang="pt">Execução local na sua estação &bull; nenhum dado sai do ambiente</div>
+          <div class="card-foot" data-lang="en">Runs locally on your workstation &bull; no data leaves your environment</div>
+        </div>
+
+        <p class="sub-kicker" data-lang="pt">O que o Diagnóstico L1 não é</p>
+        <p class="sub-kicker" data-lang="en">What the L1 Diagnostic is not</p>
+
+        <div class="card card-limits">
+          <ul class="list" data-lang="pt">
+            <li>Não é validação FIPS 140-3 nem certificação CNSA 2.0.</li>
+            <li>Não altera sistemas nem migra algoritmos automaticamente.</li>
+            <li>Não analisa tráfego nem uso em tempo de execução: a análise é estática (código, configuração e certificados).</li>
+            <li>As bibliotecas pós-quânticas usadas são implementações de referência, para selar evidências e demonstrar. Não protegem tráfego de produção.</li>
+            <li>Latência em produção só é medida no seu laboratório, na Frente 03.</li>
+            <li>Não substitui gestão de ciclo de vida de certificados (CLM) nem HSM: o roadmap indica onde eles entram.</li>
+          </ul>
+          <ul class="list" data-lang="en">
+            <li>It is not a FIPS 140-3 validation or a CNSA 2.0 certification.</li>
+            <li>It does not change systems or migrate algorithms automatically.</li>
+            <li>It does not inspect live traffic or runtime use: analysis is static (code, configuration, and certificates).</li>
+            <li>The post-quantum libraries used are reference implementations for sealing evidence and demonstration. They do not protect production traffic.</li>
+            <li>Production latency is only measured in your lab, in Workstream 03.</li>
+            <li>It does not replace certificate lifecycle management (CLM) or HSMs: the roadmap shows where they fit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="conversa-direta">
+      <div class="container">
+        <div class="direct-box">
+          <p class="sec-kicker" data-lang="pt">03 // CONVERSA DIRETA</p>
+          <p class="sec-kicker" data-lang="en">03 // DIRECT BRIEFING</p>
+
+          <h2 data-lang="pt">Avaliação técnica de 15 a 20 minutos</h2>
+          <h2 data-lang="en">15 to 20-minute technical assessment</h2>
+
+          <p class="sec-p" data-lang="pt">Se você atua em segurança da informação, arquitetura ou conformidade e quer revisar os pontos de exposição do seu ambiente, podemos fazer uma conversa objetiva &mdash; sem apresentação comercial longa.</p>
+          <p class="sec-p" data-lang="en">If you lead security, architecture, or compliance and want to review your environment's exposure points, we can hold a focused call &mdash; no long sales deck.</p>
+
+          <p class="sub-kicker first" data-lang="pt">Como trabalhamos no Brasil</p>
+          <p class="sub-kicker first" data-lang="en">How we engage in the United States</p>
+
+          <ol class="steps" data-lang="pt">
+            <li><strong>Conversa técnica</strong> de 15 a 20 minutos com segurança e arquitetura.</li>
+            <li><strong>Proposta de Diagnóstico L1 supervisionado</strong> com escopo fechado (frentes, repositórios, responsáveis), valor em reais, NDA e alinhamento com CISO, Risco, Compliance e DPO.</li>
+            <li><strong>Execução na estação do banco</strong>, sem dados saindo do ambiente, e revisão dos achados com o seu time.</li>
+            <li><strong>Entrega do pacote verificável</strong> e decisão conjunta sobre arquitetura híbrida e validação em laboratório.</li>
+          </ol>
+          <ol class="steps" data-lang="en">
+            <li><strong>Architecture briefing</strong> of 15 to 20 minutes. No sales deck.</li>
+            <li><strong>Fixed-scope, paid Proof of Value</strong> under a statement of work: named repositories, owners, deliverables, and acceptance criteria.</li>
+            <li><strong>On-premises execution</strong> on your workstation with zero data egress, and a findings review with your team.</li>
+            <li><strong>Verifiable evidence package</strong> (SHA-384, CycloneDX CBOM, ML-DSA-87 seal), then a go/no-go on hybrid lab validation and an ongoing governance engagement.</li>
+          </ol>
+
+          <a href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Avalia%C3%A7%C3%A3o%20T%C3%A9cnica%20(15%E2%80%9320%20min)" class="btn-gold btn-mail" data-lang="pt">Agendar por e-mail</a>
+          <a href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Technical%20Assessment%20(15%E2%80%9320%20min)" class="btn-gold btn-mail" data-lang="en">Schedule via email</a>
+
+          <div class="email-bar">
+            <span class="email-addr">gabrielberbeki@qryptal.com.br</span>
+            <button type="button" class="copy-btn" data-copy-email data-lang="pt">Copiar</button>
+            <button type="button" class="copy-btn" data-copy-email data-lang="en">Copy</button>
+          </div>
+          <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+
+          <div class="direct-note" data-lang="pt">
+            Para aproveitar melhor os 20 minutos: informe na mensagem o tipo de ambiente (API, mensageria, PKI ou dados em repouso), o horizonte de retenção das informações sensíveis e o foco principal da avaliação.
+          </div>
+          <div class="direct-note" data-lang="en">
+            To make the most of the 20 minutes, include in your message the environment type (API, messaging, PKI, or data at rest), the retention horizon for sensitive data, and your main assessment focus.
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>Qryptal · Diagnóstico Criptográfico Pós-Quântico (qryptal.com.br)</span>
-      <span>NIST IR 8547 · FIPS 203 · FIPS 204 · Bacen/CMN · ICP-Brasil (IN ITI nº 35/2026) · ABIN</span>
-    </div>
+    <p data-lang="pt">&copy; 2026 Qryptal &bull; Segurança Criptográfica &amp; Transição Pós-Quântica</p>
+    <p data-lang="en">&copy; 2026 Qryptal &bull; Cryptographic Security &amp; Post-Quantum Transition</p>
+    <p class="footer-email">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
+    <p class="footer-note" data-lang="pt">Este site não usa cookies, rastreadores nem formulários. Vulnerabilidades: <a href="/.well-known/security.txt">security.txt</a></p>
+    <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a></p>
   </footer>
 
-  <div class="modal-backdrop" id="checklistModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="modalTitle">Critério de Evidências na Qryptal</h3>
-        <button type="button" class="modal-close" id="closeChecklistBtn" aria-label="Fechar janela">ESC</button>
-      </div>
-      <p>Como cada item é classificado antes de consolidar o diagnóstico:</p>
-      <ul class="checklist">
-        <li><span aria-hidden="true">[VERIFIED]</span> Comprovado por inspeção direta, registro conferido ou medição formal.</li>
-        <li><span aria-hidden="true">[PENDING_EVIDENCE]</span> Dependente de retorno de fornecedor/HSM ou teste em ambiente.</li>
-        <li><span aria-hidden="true">[HYPOTHESIS]</span> Premissa inicial de análise até comprovação em escopo real.</li>
-      </ul>
-      <button type="button" class="btn btn-gold btn-sm" id="closeChecklistBottomBtn">Entendido</button>
-    </div>
-  </div>
-
   <script>
-    (function () {
-      const modal = document.getElementById("checklistModal");
-      const openBtn = document.getElementById("openChecklistBtn");
-      const closeBtn = document.getElementById("closeChecklistBtn");
-      const closeBottomBtn = document.getElementById("closeChecklistBottomBtn");
-      const copyBtn = document.getElementById("copyEmailBtn");
-      const emailEl = document.getElementById("contactEmail");
-      let copyTimer = null;
+(function () {
+  "use strict";
+  var META = {
+    pt: { title: "Qryptal | Governança criptográfica pós-quântica",
+          desc: "Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." },
+    en: { title: "Qryptal | Post-quantum cryptographic governance",
+          desc: "On-premises post-quantum cryptographic governance for banks: CBOM inventory, policy as code, migration roadmap, and sealed evidence. NIST IR 8547 and CNSA 2.0." }
+  };
+  var EMAIL = "gabrielberbeki@qryptal.com.br";
 
-      function openModal() {
-        if (!modal) return;
-        modal.classList.add("active");
-        if (closeBtn) closeBtn.focus();
-      }
+  function store(lang) { try { window.localStorage.setItem("qryptal-lang", lang); } catch (e) { /* sem storage */ } }
+  function saved() { try { return window.localStorage.getItem("qryptal-lang"); } catch (e) { return null; } }
 
-      function closeModal() {
-        if (!modal) return;
-        modal.classList.remove("active");
-        if (openBtn) openBtn.focus();
-      }
+  function setLang(lang, persist) {
+    var en = lang === "en";
+    document.body.classList.toggle("lang-en", en);
+    document.documentElement.lang = en ? "en-US" : "pt-BR";
+    document.title = META[en ? "en" : "pt"].title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) { d.setAttribute("content", META[en ? "en" : "pt"].desc); }
+    var bpt = document.getElementById("btn-pt"), ben = document.getElementById("btn-en");
+    bpt.classList.toggle("active", !en); bpt.setAttribute("aria-pressed", String(!en));
+    ben.classList.toggle("active", en); ben.setAttribute("aria-pressed", String(en));
+    document.getElementById("copy-feedback").textContent = "";
+    if (persist) { store(en ? "en" : "pt"); }
+  }
 
-      function fallbackCopy(text) {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        let copied = false;
-        try {
-          copied = document.execCommand("copy");
-        } catch (err) {
-          copied = false;
-        }
-        document.body.removeChild(textarea);
-        return Promise.resolve(copied);
-      }
+  function initialLang() {
+    var q = /[?&]lang=(pt|en)\b/.exec(window.location.search);
+    if (q) { return q[1]; }
+    var s = saved();
+    if (s === "pt" || s === "en") { return s; }
+    return "pt"; /* qryptal.com.br abre sempre em portugues; ingles so por escolha (bandeira ou ?lang=en) */
+  }
 
-      function setCopiedFeedback() {
-        if (!copyBtn) return;
-        const original = copyBtn.dataset.originalLabel || copyBtn.textContent;
-        copyBtn.dataset.originalLabel = original;
-        copyBtn.textContent = "Copiado";
-        if (copyTimer) clearTimeout(copyTimer);
-        copyTimer = setTimeout(function () {
-          copyBtn.textContent = original;
-        }, 1600);
-      }
+  function copyEmail() {
+    var en = document.body.classList.contains("lang-en");
+    var fb = document.getElementById("copy-feedback");
+    var ok = function () { fb.textContent = (en ? "Copied: " : "Copiado: ") + EMAIL; };
+    var fail = function () { fb.textContent = EMAIL; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(ok, fail);
+    } else {
+      fail();
+    }
+  }
 
-      if (openBtn) openBtn.addEventListener("click", openModal);
-      if (closeBtn) closeBtn.addEventListener("click", closeModal);
-      if (closeBottomBtn) closeBottomBtn.addEventListener("click", closeModal);
-
-      if (modal) {
-        modal.addEventListener("click", function (event) {
-          if (event.target === modal) closeModal();
-        });
-      }
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && modal && modal.classList.contains("active")) {
-          closeModal();
-        }
-      });
-
-      if (copyBtn && emailEl) {
-        copyBtn.addEventListener("click", function () {
-          const text = emailEl.textContent.trim();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(setCopiedFeedback).catch(function () {
-              fallbackCopy(text).then(function (ok) {
-                if (ok) setCopiedFeedback();
-              });
-            });
-          } else {
-            fallbackCopy(text).then(function (ok) {
-              if (ok) setCopiedFeedback();
-            });
-          }
-        });
-      }
-    })();
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
+  document.querySelectorAll("[data-copy-email]").forEach(function (b) {
+    b.addEventListener("click", copyEmail);
+  });
+  setLang(initialLang(), false);
+})();
   </script>
 </body>
 </html>
