@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qAPD9o5sMXi+8SrYZ9rvtjiWVnWYNQufvsOpuZ2j2UU='; script-src 'sha256-8cee3/T9/QtFchnQ2rGAyLu1MvqedEsWfnzj7YtnZ7E='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dDMyTCtG8fcOTUNvEy+dvGYse6MFpw6lkAi/Iu2LeQo='; script-src 'sha256-8cee3/T9/QtFchnQ2rGAyLu1MvqedEsWfnzj7YtnZ7E='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
@@ -419,6 +419,30 @@
     body.lang-en .trust[data-lang="pt"] { display: none; }
     body.lang-en ul.trust[data-lang="en"] { display: grid; }
     .modules .card h3 { font-size: 1rem; }
+    .trustgrid .list { margin-top: 2px; }
+    a.inline { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
+    .fp-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 9px;
+      background: var(--surface);
+    }
+    .fp, .cmd {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+    }
+    .fp { color: var(--gold); font-size: 0.84rem; line-height: 1.5; margin-top: 6px; }
+    .cmd { color: var(--ink); font-size: 0.76rem; word-break: normal; overflow-wrap: anywhere; }
+    .cmd[data-lang="en"] { display: none; }
+    body.lang-en .cmd[data-lang="pt"] { display: none; }
+    body.lang-en code.cmd[data-lang="en"] { display: block; }
+    .fp-note { font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
     @media (min-width: 960px) {
       .nav { max-width: 1040px; }
       .container { max-width: 960px; }
@@ -463,8 +487,8 @@
           </button>
         </div>
 
-        <a href="#escopo-entregas" class="btn-outline" data-lang="pt">Checklist Técnico</a>
-        <a href="#escopo-entregas" class="btn-outline" data-lang="en">Technical Checklist</a>
+        <a href="#confianca" class="btn-outline" data-lang="pt">Central de Confiança</a>
+        <a href="#confianca" class="btn-outline" data-lang="en">Trust Center</a>
 
         <a href="#conversa-direta" class="btn-gold" data-lang="pt">Conversa Técnica</a>
         <a href="#conversa-direta" class="btn-gold" data-lang="en">Technical Call</a>
@@ -674,8 +698,8 @@
           <div class="card">
             <div class="card-kicker" data-lang="pt">MÓDULO 06</div>
             <div class="card-kicker" data-lang="en">MODULE 06</div>
-            <h3 data-lang="pt">Evidência selada &amp; painel do CISO</h3>
-            <h3 data-lang="en">Sealed evidence &amp; CISO dashboard</h3>
+            <h3 data-lang="pt">Evidência selada &amp; Painel do Cliente</h3>
+            <h3 data-lang="en">Sealed evidence &amp; Client Dashboard</h3>
             <p data-lang="pt">Relatórios com SHA-384 e selo ML-DSA-87. Painel local em 127.0.0.1 que reprova evidência adulterada na hora.</p>
             <p data-lang="en">Reports hashed with SHA-384 and sealed with ML-DSA-87. A local 127.0.0.1 dashboard that flags tampered evidence immediately.</p>
           </div>
@@ -729,7 +753,7 @@
             <li><strong>Alvo pós-quântico recomendado</strong> por achado (ML-KEM-768/1024, ML-DSA-65/87), as mesmas famílias de algoritmos adotadas pela ICP-Brasil.</li>
             <li><strong>Pacote de evidências</strong> com SHA-384 por artefato e selo ML-DSA-87, que a sua equipe verifica sozinha com a impressão digital fixada.</li>
             <li><strong>Relatório de governança selado</strong> no perfil Brasil ou EUA: violações priorizadas, roadmap em 4 ondas com prazos, exceções com validade, índice de prontidão e evolução entre ciclos.</li>
-            <li><strong>Resumo executivo</strong>, briefing de reunião e painel local para o CISO.</li>
+            <li><strong>Resumo executivo</strong>, briefing de reunião e Painel do Cliente, que roda no seu ambiente.</li>
             <li><strong>Lacunas declaradas:</strong> contadores do que não foi analisado (links simbólicos, arquivos grandes, extensões não suportadas, arquivos ilegíveis, limite de arquivos).</li>
             <li><strong>Prova de laboratório:</strong> troca híbrida X25519 + ML-KEM-768 e perfil CNSA 2.0 (ML-KEM-1024 + ML-DSA-87), com tamanhos reais de chaves e ciphertext.</li>
           </ul>
@@ -739,7 +763,7 @@
             <li><strong>Recommended post-quantum target</strong> per finding (ML-KEM-768/1024, ML-DSA-65/87), per NIST IR 8547 and CNSA 2.0.</li>
             <li><strong>Evidence package</strong> with a SHA-384 hash per artifact and an ML-DSA-87 seal that your team verifies independently against a pinned fingerprint.</li>
             <li><strong>Sealed governance report</strong> under the U.S. or Brazil profile: prioritized violations, a 4-wave roadmap with due dates, time-boxed exceptions, readiness index, and cycle-over-cycle trend.</li>
-            <li><strong>Executive summary</strong>, meeting briefing, and a local dashboard for the CISO.</li>
+            <li><strong>Executive summary</strong>, meeting briefing, and a Client Dashboard that runs in your environment.</li>
             <li><strong>Declared gaps:</strong> counters for everything not analyzed (symbolic links, oversized files, unsupported extensions, unreadable files, file limit).</li>
             <li><strong>Lab proof:</strong> hybrid X25519 + ML-KEM-768 key exchange and a CNSA 2.0 profile (ML-KEM-1024 + ML-DSA-87), with real key and ciphertext sizes.</li>
           </ul>
@@ -771,11 +795,71 @@
       </div>
     </section>
 
+    <section id="confianca">
+      <div class="container">
+        <p class="sec-kicker" data-lang="pt">03 // CENTRAL DE CONFIANÇA</p>
+        <p class="sec-kicker" data-lang="en">03 // TRUST CENTER</p>
+
+        <h2 data-lang="pt">Confiança que o seu time verifica, sem depender da nossa palavra.</h2>
+        <h2 data-lang="en">Trust your team can verify, without taking our word for it.</h2>
+
+        <p class="sec-p" data-lang="pt">Tudo o que a Qryptal entrega pode ser conferido pelo próprio cliente. É assim que a confiança se prova ao longo do tempo.</p>
+        <p class="sec-p" data-lang="en">Everything Qryptal delivers can be checked by the client. That is how trust is proven over time.</p>
+
+        <div class="stack cols-2 trustgrid">
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">Seus dados ficam com você</div>
+            <div class="card-title-gold" data-lang="en">Your data stays with you</div>
+            <p data-lang="pt">A plataforma roda na estação do cliente, em 127.0.0.1, sem nuvem e sem envio de dados. Segredos encontrados aparecem mascarados nos relatórios. Nenhum código ou artefato sai do ambiente sem autorização por escrito.</p>
+            <p data-lang="en">The platform runs on your own workstation at 127.0.0.1, with no cloud and no data egress. Secrets found are masked in reports. No code or artifact leaves your environment without written authorization.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">Verifique cada entrega</div>
+            <div class="card-title-gold" data-lang="en">Verify every delivery</div>
+            <p data-lang="pt">Cada versão e cada relatório trazem SHA-384 e selo ML-DSA-87 (FIPS 204). Confira o pacote com a impressão digital publicada abaixo, por um canal diferente do arquivo recebido.</p>
+            <p data-lang="en">Every release and report carries SHA-384 hashes and an ML-DSA-87 seal (FIPS 204). Check the package against the fingerprint published below, through a channel separate from the file you received.</p>
+          </div>
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">O que nunca fazemos</div>
+            <div class="card-title-gold" data-lang="en">What we never do</div>
+            <ul class="list" data-lang="pt">
+              <li>Alterar sistemas do cliente.</li>
+              <li>Pedir senhas ou chaves privadas.</li>
+              <li>Declarar certificação ou conformidade que não temos.</li>
+              <li>Marcar como verificado o que não foi provado.</li>
+            </ul>
+            <ul class="list" data-lang="en">
+              <li>Change client systems.</li>
+              <li>Ask for passwords or private keys.</li>
+              <li>Claim certifications or compliance we do not hold.</li>
+              <li>Mark as verified anything that was not proven.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title-gold" data-lang="pt">Reporte uma falha</div>
+            <div class="card-title-gold" data-lang="en">Report a vulnerability</div>
+            <p data-lang="pt">Encontrou uma vulnerabilidade na Qryptal? Use o canal publicado em <a class="inline" href="/.well-known/security.txt">security.txt</a> (RFC 9116). Confirmamos o recebimento em até 2 dias úteis e corrigimos de forma coordenada.</p>
+            <p data-lang="en">Found a vulnerability in Qryptal? Use the channel published in <a class="inline" href="/.well-known/security.txt">security.txt</a> (RFC 9116). We acknowledge within 2 business days and fix in coordination with you.</p>
+          </div>
+        </div>
+
+        <div class="fp-box">
+          <div class="card-kicker" data-lang="pt">IMPRESSÃO DIGITAL DE ASSINATURA DAS VERSÕES (ML-DSA-87 &middot; SHA-384)</div>
+          <div class="card-kicker" data-lang="en">RELEASE SIGNING FINGERPRINT (ML-DSA-87 &middot; SHA-384)</div>
+          <code class="fp">1c374192749eb01252d0aaaae6982653907b610635d0d7399305b0faa4a7c7d64a9a2756c9cacdeb2d86abdf2a17d0a7</code>
+          <p class="fp-note" data-lang="pt">Para conferir um pacote recebido, antes de extrair:</p>
+          <p class="fp-note" data-lang="en">To check a package you received, before extracting it:</p>
+          <code class="cmd" data-lang="pt">python -m qryptal.release verify-package --zip &lt;pacote.zip&gt; --pin &lt;impressão digital acima&gt; --sha384 &lt;valor recebido&gt;</code>
+          <code class="cmd" data-lang="en">python -m qryptal.release verify-package --zip &lt;package.zip&gt; --pin &lt;fingerprint above&gt; --sha384 &lt;value received&gt;</code>
+        </div>
+      </div>
+    </section>
+
     <section id="conversa-direta">
       <div class="container">
         <div class="direct-box">
-          <p class="sec-kicker" data-lang="pt">03 // CONVERSA DIRETA</p>
-          <p class="sec-kicker" data-lang="en">03 // DIRECT BRIEFING</p>
+          <p class="sec-kicker" data-lang="pt">04 // CONVERSA DIRETA</p>
+          <p class="sec-kicker" data-lang="en">04 // DIRECT BRIEFING</p>
 
           <h2 data-lang="pt">Avaliação técnica de 15 a 20 minutos</h2>
           <h2 data-lang="en">15 to 20-minute technical assessment</h2>
@@ -788,7 +872,7 @@
 
           <ol class="steps" data-lang="pt">
             <li><strong>Conversa técnica</strong> de 15 a 20 minutos com segurança e arquitetura.</li>
-            <li><strong>Proposta de Diagnóstico L1 supervisionado</strong> com escopo fechado (frentes, repositórios, responsáveis), valor em reais, NDA e alinhamento com CISO, Risco, Compliance e DPO.</li>
+            <li><strong>Proposta de Diagnóstico L1 supervisionado</strong> com escopo fechado (frentes, repositórios, responsáveis), valor em reais, NDA e alinhamento com a liderança de segurança, risco, compliance e o encarregado de dados (DPO).</li>
             <li><strong>Execução na estação do banco</strong>, sem dados saindo do ambiente, e revisão dos achados com o seu time.</li>
             <li><strong>Entrega do pacote verificável</strong> e decisão conjunta sobre arquitetura híbrida e validação em laboratório.</li>
           </ol>
