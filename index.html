@@ -660,8 +660,8 @@
             <div class="card-kicker" data-lang="en">MODULE 01</div>
             <h3 data-lang="pt">Inventário &amp; CBOM</h3>
             <h3 data-lang="en">Inventory &amp; CBOM</h3>
-            <p data-lang="pt">Varredura estática somente leitura de código, configuração e certificados. CBOM CycloneDX 1.6 com camada de negócio, estado de evidência e lacunas declaradas.</p>
-            <p data-lang="en">Read-only static scanning of code, configuration, and certificates. CycloneDX 1.6 CBOM with business layer, evidence state, and declared coverage gaps.</p>
+            <p data-lang="pt">Varredura estática somente leitura de código, configuração e certificados. CBOM CycloneDX 1.6 com camada de negócio, estado de evidência e lacunas declaradas. Lê certificados em DER e registra keystores (JKS, PKCS#12) sem abrir o conteúdo.</p>
+            <p data-lang="en">Read-only static scanning of code, configuration, and certificates. CycloneDX 1.6 CBOM with business layer, evidence state, and declared coverage gaps. Reads DER certificates and records keystores (JKS, PKCS#12) without opening them.</p>
           </div>
           <div class="card">
             <div class="card-kicker" data-lang="pt">MÓDULO 02</div>
@@ -754,6 +754,7 @@
             <li><strong>Pacote de evidências</strong> com SHA-384 por artefato e selo ML-DSA-87, que a sua equipe verifica sozinha com a impressão digital fixada.</li>
             <li><strong>Relatório de governança selado</strong> no perfil Brasil ou EUA: violações priorizadas, roadmap em 4 ondas com prazos, exceções com validade, índice de prontidão e evolução entre ciclos.</li>
             <li><strong>Resumo executivo</strong>, briefing de reunião e Painel do Cliente, que roda no seu ambiente.</li>
+            <li><strong>Relatório executivo de uma página</strong>, imprimível em PDF, gerado só a partir de evidência aprovada na verificação estrita.</li>
             <li><strong>Lacunas declaradas:</strong> contadores do que não foi analisado (links simbólicos, arquivos grandes, extensões não suportadas, arquivos ilegíveis, limite de arquivos).</li>
             <li><strong>Prova de laboratório:</strong> troca híbrida X25519 + ML-KEM-768 e perfil CNSA 2.0 (ML-KEM-1024 + ML-DSA-87), com tamanhos reais de chaves e ciphertext.</li>
           </ul>
@@ -764,6 +765,7 @@
             <li><strong>Evidence package</strong> with a SHA-384 hash per artifact and an ML-DSA-87 seal that your team verifies independently against a pinned fingerprint.</li>
             <li><strong>Sealed governance report</strong> under the U.S. or Brazil profile: prioritized violations, a 4-wave roadmap with due dates, time-boxed exceptions, readiness index, and cycle-over-cycle trend.</li>
             <li><strong>Executive summary</strong>, meeting briefing, and a Client Dashboard that runs in your environment.</li>
+            <li><strong>One-page executive report</strong>, printable to PDF, generated only from evidence that passed strict verification.</li>
             <li><strong>Declared gaps:</strong> counters for everything not analyzed (symbolic links, oversized files, unsupported extensions, unreadable files, file limit).</li>
             <li><strong>Lab proof:</strong> hybrid X25519 + ML-KEM-768 key exchange and a CNSA 2.0 profile (ML-KEM-1024 + ML-DSA-87), with real key and ciphertext sizes.</li>
           </ul>
