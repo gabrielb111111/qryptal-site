@@ -3,457 +3,546 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dDMyTCtG8fcOTUNvEy+dvGYse6MFpw6lkAi/Iu2LeQo='; script-src 'sha256-8cee3/T9/QtFchnQ2rGAyLu1MvqedEsWfnzj7YtnZ7E='; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1h5HUPqcix21nKuw4pt5gKo9Rh+Z1olaO4oi51Vg77I='; script-src 'sha256-Ks+fcUNkKVDlTc1Hx5SH3lVngefDRPO319blTyDmacY='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
   <title>Qryptal | Governança criptográfica pós-quântica</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Gabriel Patrick Berbeki" />
+  <link rel="canonical" href="https://qryptal.com.br/" />
   <link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/?lang=pt" />
   <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/?lang=en" />
-  <style>
+  <link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="https://qryptal.com.br/llms.txt" />
+  <link rel="icon" type="image/svg+xml" href="https://qryptal.com.br/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://qryptal.com.br/favicon-32.png" />
+  <link rel="apple-touch-icon" href="https://qryptal.com.br/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Qryptal" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://qryptal.com.br/" />
+  <meta property="og:title" content="Qryptal | Governança criptográfica pós-quântica" />
+  <meta property="og:description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
+  <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Qryptal: governança criptográfica pós-quântica, do inventário à migração, com evidência verificável." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qryptal | Governança criptográfica pós-quântica" />
+  <meta name="twitter:description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada." />
+  <meta name="twitter:image" content="https://qryptal.com.br/og-qryptal.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://qryptal.com.br/#org",
+   "name": "Qryptal",
+   "url": "https://qryptal.com.br/",
+   "logo": "https://qryptal.com.br/apple-touch-icon.png",
+   "image": "https://qryptal.com.br/og-qryptal.png",
+   "email": "gabrielberbeki@qryptal.com.br",
+   "description": "Governança criptográfica pós-quântica para bancos e ambientes regulados: inventário criptográfico (CBOM CycloneDX 1.6), política como código, roadmap de migração em etapas e evidência selada (SHA-384 e ML-DSA-87). Diagnóstico local, supervisionado e somente leitura; nenhum dado sai da instituição.",
+   "founder": {
+    "@id": "https://qryptal.com.br/#fundador"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Curitiba",
+    "addressRegion": "PR",
+    "addressCountry": "BR"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    {
+     "@type": "Country",
+     "name": "Estados Unidos"
+    }
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "conversa técnica",
+    "email": "gabrielberbeki@qryptal.com.br",
+    "availableLanguage": [
+     "pt-BR",
+     "en-US"
+    ]
+   },
+   "knowsAbout": [
+    "criptografia pós-quântica",
+    "CBOM",
+    "CycloneDX",
+    "ML-KEM",
+    "ML-DSA",
+    "NIST IR 8547",
+    "CNSA 2.0",
+    "Resolução CMN 4.893",
+    "Resolução BCB 85",
+    "ICP-Brasil",
+    "LGPD",
+    "HNDL"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://qryptal.com.br/#fundador",
+   "name": "Gabriel Patrick Berbeki",
+   "jobTitle": "Fundador",
+   "worksFor": {
+    "@id": "https://qryptal.com.br/#org"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://qryptal.com.br/#diagnostico-l1",
+   "name": "Diagnóstico L1 supervisionado",
+   "serviceType": "Diagnóstico de criptografia pós-quântica",
+   "provider": {
+    "@id": "https://qryptal.com.br/#org"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Brasil"
+    },
+    {
+     "@type": "Country",
+     "name": "Estados Unidos"
+    }
+   ],
+   "description": "Execução local na estação da instituição, somente leitura e sem envio de dados. Entrega CBOM CycloneDX 1.6, achados por camada operacional e estado de evidência, roadmap em 4 etapas e pacote de evidências com SHA-384 e selo ML-DSA-87. Não é validação FIPS 140-3, não é certificação CNSA 2.0 e não declara conformidade regulatória."
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://qryptal.com.br/#site",
+   "url": "https://qryptal.com.br/",
+   "name": "Qryptal",
+   "inLanguage": [
+    "pt-BR",
+    "en-US"
+   ],
+   "publisher": {
+    "@id": "https://qryptal.com.br/#org"
+   }
+  }
+ ]
+}
+  </script>
+  <style>    @font-face { font-family: "Inter"; src: url("/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --bg: #07090F;
       --surface: #0C1018;
       --surface-2: #111722;
       --cyan: #38BDF8;
-      --cyan-soft: rgba(56, 189, 248, 0.11);
+      --cyan-soft: rgba(56, 189, 248, 0.10);
       --gold: #D4AF37;
       --gold-hover: #E3C14B;
-      --ink: #F8FAFC;
-      --muted: #94A3B8;
-      --line: rgba(148, 163, 184, 0.15);
+      --ink: #F4F6F8;
+      --ink-2: #CBD3DD;
+      --muted: #96A3B4;
+      --dim: #8592A6;
+      --line: rgba(148, 163, 184, 0.13);
+      --line-2: rgba(148, 163, 184, 0.24);
       --line-cyan: rgba(56, 189, 248, 0.45);
+      --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
+      font-feature-settings: "kern", "calt";
+      font-optical-sizing: auto;
       background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 1rem;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
     a { color: inherit; text-decoration: none; }
+    strong { color: var(--ink); font-weight: 600; }
+    ::selection { background: rgba(212, 175, 55, 0.35); color: var(--ink); }
 
+    /* cabecalho */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(7, 9, 15, 0.96);
-      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(7, 9, 15, 0.92);
+      backdrop-filter: saturate(140%) blur(10px);
       border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      max-width: 1240px; margin: 0 auto; padding: 0 40px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
     .q-box {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      border: 1.5px solid var(--cyan);
-      background: var(--cyan-soft);
-      color: var(--cyan);
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1.5px solid var(--cyan); background: var(--cyan-soft); color: var(--cyan);
+      font-weight: 700; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .nav-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lang-box {
-      display: inline-flex;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 2px;
-    }
+    .brand-name { font-size: 1.02rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .nav-right { display: inline-flex; align-items: center; gap: 10px; }
+    .lang-box { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 6px; padding: 2px; }
     .lang-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 5px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; border: 0; color: var(--muted);
+      font: 600 0.74rem/1 var(--sans); padding: 6px 8px; border-radius: 4px; cursor: pointer;
     }
-    .lang-btn.active {
-      background: var(--cyan-soft);
-      border-color: var(--line-cyan);
-      color: var(--ink);
-    }
-    .flag-ico {
-      width: 16px;
-      height: 11px;
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      font-weight: 600;
-      font-size: 0.82rem;
-      line-height: 1.2;
-      padding: 8px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .btn-outline:hover {
-      border-color: var(--line-cyan);
-      color: var(--cyan);
-    }
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--gold);
-      color: #07090F;
-      border: 1px solid var(--gold);
-      font-weight: 700;
-      font-size: 0.82rem;
-      line-height: 1.2;
-      padding: 8px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    .btn-gold:hover { background: var(--gold-hover); }
+    .lang-btn.active { background: var(--surface-2); color: var(--ink); }
+    .flag-ico { width: 16px; height: 11px; border-radius: 2px; flex-shrink: 0; }
 
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 0 20px;
+    .btn-outline, .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center;
+      font: 600 0.84rem/1.2 var(--sans); padding: 9px 14px; border-radius: 6px; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
-    section {
-      padding: 52px 0;
-      border-bottom: 1px solid var(--line);
+    .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+    .btn-outline:hover { border-color: var(--muted); }
+    .btn-gold { background: var(--gold); color: #07090F; border: 1px solid var(--gold); }
+    .btn-gold:hover { background: var(--gold-hover); border-color: var(--gold-hover); }
+
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+    section { padding: 104px 0; border-bottom: 1px solid var(--line); }
+
+    /* abertura: texto a esquerda, produto a direita */
+    .hero { padding: 64px 0 0; border-bottom: 1px solid var(--line); }
+    .hero .container {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-rows: auto auto auto auto 1fr;
+      column-gap: 56px;
     }
-    .hero {
-      padding: 46px 0 42px;
-    }
+    .hero .container > * { grid-column: 1; }
     .kicker {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 16px;
-      line-height: 1.5;
+      font: 600 0.72rem/1.6 var(--sans); letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 22px;
     }
     h1 {
-      font-size: clamp(2rem, 6vw, 2.75rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 20px;
+      font-family: var(--sans); font-size: clamp(1.95rem, 2.8vw, 2.5rem); line-height: 1.12; letter-spacing: -0.022em;
+      font-weight: 600; color: var(--ink); margin-bottom: 22px;
     }
-    .lead {
-      font-size: 0.98rem;
-      color: var(--muted);
-      margin-bottom: 22px;
-    }
-    .leader-quote {
-      border-left: 2px solid var(--cyan);
-      padding-left: 14px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 24px;
-    }
-    .leader-quote strong { color: var(--ink); }
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: flex-start;
-      margin-bottom: 20px;
-    }
-    .hero-actions .btn-gold,
-    .hero-actions .btn-outline {
-      padding: 12px 18px;
-      font-size: 0.88rem;
-    }
-    .chips-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: flex-start;
-    }
-    .chips-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .chip {
-      font-size: 0.74rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
-      border-radius: 5px;
-    }
+    .lead { font-size: 1.02rem; line-height: 1.7; color: var(--muted); margin-bottom: 22px; }
+    .leader-quote { font-size: 0.86rem; line-height: 1.65; color: var(--dim); margin-bottom: 28px; padding-left: 14px; border-left: 1px solid var(--line-2); }
+    .leader-quote strong { color: var(--muted); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-self: start; margin-bottom: 32px; }
+    .hero-actions .btn-gold, .hero-actions .btn-outline { padding: 13px 20px; font-size: 0.9rem; }
 
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    /* faixa de normas e garantias sob a abertura */
+    .hero .container > .chips-wrap, .hero .container > .trust { grid-column: 1 / -1; }
+    .chips-wrap {
+      margin-top: 56px; padding: 22px 0; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: center;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 18px 20px;
+    .chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; }
+    .chip { font: 500 0.78rem/1.5 var(--mono); color: var(--muted); }
+    .chip + .chip::before { content: "/"; color: var(--dim); margin: 0 12px; }
+    .trust {
+      grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
     }
-    .card-title-gold {
-      font-size: 0.82rem;
-      font-weight: 700;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--gold);
-      margin-bottom: 6px;
+    .trust li { padding: 22px 24px 26px 0; font-size: 0.9rem; color: var(--muted); }
+    .trust li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+    .trust strong { color: var(--ink); }
+    section:has(> .container > .stack:first-child) { padding: 72px 0; }
+
+    /* secoes: rotulo e titulo a esquerda, conteudo a direita */
+    section:not(.hero) > .container, .direct-box {
+      display: grid; grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr); column-gap: 72px;
     }
-    .card-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 6px;
+    section:not(.hero) > .container > *, .direct-box > * { grid-column: 2; }
+    section:not(.hero) > .container > .sec-kicker, .direct-box > .sec-kicker { grid-column: 1; grid-row: 1; align-self: start; position: relative; z-index: 1; }
+    section:not(.hero) > .container > h2, .direct-box > h2 {
+      grid-column: 1; grid-row: 1 / span 40; margin-top: 38px; align-self: start; position: sticky; top: 104px;
     }
-    .card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .card-foot {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--cyan);
-    }
+    section:not(.hero) > .container > .stack:first-child, section:not(.hero) > .container > .direct-box { grid-column: 1 / -1; }
+    section#privacidade-sobre > .container > .stack { grid-row: 1; }
 
     .sec-kicker {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 8px;
+      font: 600 0.72rem/1.6 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
     }
-    h2 {
-      font-size: clamp(1.5rem, 4.5vw, 1.95rem);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-    .sec-p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
+    h2 { font-family: var(--sans); font-size: clamp(1.5rem, 2.3vw, 1.95rem); line-height: 1.2; letter-spacing: -0.018em; font-weight: 600; color: var(--ink); margin-bottom: 24px; }
+    .sec-p { font-size: 1.02rem; color: var(--ink-2); margin-bottom: 18px; max-width: 68ch; }
+    .sub-kicker { font: 600 0.95rem/1.4 var(--sans); color: var(--ink); margin: 56px 0 4px; }
+    .sub-kicker.first { margin-top: 32px; }
 
-    .direct-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 22px 20px;
-    }
-    .email-bar {
-      margin-top: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .email-addr {
-      font-size: 0.82rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--ink);
-    }
-    .copy-btn {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .copy-btn:hover {
-      border-color: var(--line-cyan);
-      color: var(--cyan);
-    }
-    .copy-feedback {
-      font-size: 0.78rem;
-      color: var(--cyan);
-      margin-top: 6px;
-      min-height: 16px;
-    }
-    .direct-note {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    /* blocos sem caixa: fio fino em cima */
+    .stack { display: flex; flex-direction: column; gap: 0; }
+    .stack.cols-2, .stack.cols-3 { display: grid; column-gap: 40px; }
+    .stack.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stack.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 22px 0 26px; border-top: 1px solid var(--line-2); }
+    .card h3 { font-size: 1.04rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; letter-spacing: -0.005em; }
+    .card p { font-size: 0.93rem; color: var(--muted); }
+    .card-title-gold { font-size: 0.98rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .card-kicker { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.06em; color: var(--gold); margin-bottom: 12px; }
+    .card-foot { margin-top: 14px; font-size: 0.8rem; color: var(--dim); }
+    section:not(.hero) > .container > .stack:first-child .card { border-top-color: var(--gold); }
 
-    footer {
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
+    /* listas */
+    .list, .steps { list-style: none; color: var(--muted); font-size: 0.94rem; }
+    .list li { position: relative; padding-left: 20px; margin-bottom: 10px; }
+    .list li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 8px; height: 1px; background: var(--gold); }
+    .list li:last-child { margin-bottom: 0; }
+    .card > .list { margin-top: 4px; }
+    #escopo-entregas .container > .card:not(.card-limits) > .list { columns: 2; column-gap: 40px; }
+    #escopo-entregas .container > .card:not(.card-limits) > .list li { break-inside: avoid; }
+    .card-limits { border-top: 0; border-left: 2px solid var(--gold); padding: 6px 0 6px 24px; margin-top: 18px; }
+    .card-limits .list li { color: var(--ink-2); }
+    .steps { counter-reset: s; margin: 18px 0 0; }
+    .steps li { counter-increment: s; position: relative; padding: 14px 0 14px 44px; border-top: 1px solid var(--line); }
+    .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 15px; font: 500 0.8rem/1.6 var(--mono); color: var(--gold); }
+    .fine { margin-top: 22px; font-size: 0.84rem; color: var(--dim); font-style: italic; }
+    a.inline { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* central de confianca: impressao digital */
+    .fp-box { margin-top: 28px; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .fp-box .card-kicker { margin-bottom: 10px; }
+    .fp, .cmd { display: block; font-family: var(--mono); }
+    .fp { color: var(--ink); font-size: 0.86rem; line-height: 1.65; word-break: break-all; }
+    .cmd { color: var(--ink-2); font-size: 0.78rem; line-height: 1.6; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-wrap: anywhere; }
+    .fp-note { font-size: 0.84rem; color: var(--muted); margin: 18px 0 8px; }
+
+    /* conversa direta */
+    .direct-box { padding: 0; }
+    .direct-box > .list { margin-top: 10px; }
+    .btn-mail { justify-self: start; margin-top: 36px; padding: 14px 22px; font-size: 0.92rem; }
+    .email-bar { display: flex; align-items: center; gap: 14px; margin-top: 18px; flex-wrap: wrap; }
+    .email-addr { font: 500 0.95rem/1.4 var(--mono); color: var(--ink); }
+    .copy-btn { background: transparent; border: 1px solid var(--line-2); color: var(--ink); font: 600 0.78rem/1 var(--sans); padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--muted); }
+    .copy-feedback { font-size: 0.8rem; color: var(--cyan); margin-top: 8px; min-height: 18px; }
+    .direct-note { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--muted); max-width: 70ch; }
+
+    /* rodape */
+    footer { max-width: 1240px; margin: 0 auto; padding: 44px 40px 56px; color: var(--muted); font-size: 0.84rem; }
     footer p { margin-bottom: 6px; }
-    .footer-email {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--muted);
+    .footer-email { font: 400 0.8rem/1.6 var(--mono); color: var(--ink-2); }
+    .footer-note { font-size: 0.8rem; color: var(--dim); margin-top: 12px; }
+    .footer-note a { color: var(--gold); }
+
+    .lang-btn:focus-visible, .btn-gold:focus-visible, .btn-outline:focus-visible, .copy-btn:focus-visible, a.inline:focus-visible,
+    .tab:focus-visible, .seg:focus-visible, .stage-btn:focus-visible, .link-btn:focus-visible, .cx-row:focus-visible, .tour-btn:focus-visible, .brand:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 2px;
     }
 
-    [data-lang="en"] { display: none; }
-    body.lang-en [data-lang="pt"] { display: none; }
-    body.lang-en [data-lang="en"] { display: block; }
-    body.lang-en span[data-lang="en"],
-    body.lang-en a[data-lang="en"],
-    body.lang-en button[data-lang="en"] { display: inline-flex; }
-    body.lang-en .chips-row[data-lang="en"] { display: flex; }
-    body.lang-en .chips-row[data-lang="pt"] { display: none; }
-
-    /* Adicoes (padrao Qryptal preservado acima) */
-    .sub-kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin: 26px 0 10px;
-    }
-    .sub-kicker.first { margin-top: 6px; }
-    .list, .steps {
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .list li, .steps li { margin-bottom: 8px; }
-    .list li:last-child, .steps li:last-child { margin-bottom: 0; }
-    .list strong, .steps strong { color: var(--ink); }
-    .list li::marker { color: var(--cyan); }
-    .steps { margin-bottom: 18px; }
-    .steps li::marker { color: var(--gold); font-weight: 700; }
-    .card-limits { border-color: rgba(212, 175, 55, 0.35); }
-    .card-limits .list li::marker { color: var(--gold); }
-    .fine {
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-    .btn-mail { padding: 11px 16px; font-size: 0.86rem; }
-    .sec-p:last-of-type { margin-bottom: 0; }
-    .lang-btn:focus-visible, .btn-gold:focus-visible, .btn-outline:focus-visible, .copy-btn:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 2px;
-    }
-    body.lang-en .stack[data-lang="en"] { display: flex; }
-    body.lang-en .stack[data-lang="pt"] { display: none; }
-    .footer-note { font-size: 0.74rem; color: var(--muted); margin-top: 10px; }
-    .footer-note a { color: var(--cyan); }
-    .trust {
-      list-style: none;
-      margin-top: 22px;
-      padding: 14px 16px;
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--gold);
-      border-radius: 8px;
-      background: var(--surface);
-      display: grid;
-      gap: 6px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .trust strong { color: var(--ink); }
+    /* idioma */
+    body:not(.lang-en) [data-lang="en"] { display: none !important; }
+    body.lang-en [data-lang="pt"] { display: none !important; }
+    .stack[data-lang="en"] { display: none; }
     .trust[data-lang="en"] { display: none; }
-    body.lang-en .trust[data-lang="pt"] { display: none; }
-    body.lang-en ul.trust[data-lang="en"] { display: grid; }
-    .modules .card h3 { font-size: 1rem; }
-    .trustgrid .list { margin-top: 2px; }
-    a.inline { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
-    .fp-box {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 9px;
-      background: var(--surface);
-    }
-    .fp, .cmd {
-      display: block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      word-break: break-all;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      padding: 10px 12px;
-    }
-    .fp { color: var(--gold); font-size: 0.84rem; line-height: 1.5; margin-top: 6px; }
-    .cmd { color: var(--ink); font-size: 0.76rem; word-break: normal; overflow-wrap: anywhere; }
+    .chips-row[data-lang="en"] { display: none; }
     .cmd[data-lang="en"] { display: none; }
+    body.lang-en .stack[data-lang="pt"] { display: none; }
+    body.lang-en .trust[data-lang="pt"] { display: none; }
+    body.lang-en .chips-row[data-lang="pt"] { display: none; }
     body.lang-en .cmd[data-lang="pt"] { display: none; }
-    body.lang-en code.cmd[data-lang="en"] { display: block; }
-    .fp-note { font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
-    @media (min-width: 960px) {
-      .nav { max-width: 1040px; }
-      .container { max-width: 960px; }
-      .hero h1 { max-width: 820px; font-size: 2.9rem; }
-      .hero .lead, .hero .leader-quote { max-width: 760px; }
-      .hero-actions { flex-direction: row; }
-      .trust { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .stack.cols-2, body.lang-en .stack.cols-2[data-lang="en"] { display: grid; grid-template-columns: repeat(2, 1fr); }
-      .stack.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); }
-      .stack.cols-2[data-lang="en"] { display: none; }
-      body.lang-en .stack.cols-2[data-lang="pt"] { display: none; }
+    body.lang-en .stack.cols-2[data-lang="en"] { display: grid; }
+    body.lang-en .trust[data-lang="en"] { display: grid; }
+    body.lang-en .chips-row[data-lang="en"] { display: flex; }
+    body.lang-en .cmd[data-lang="en"] { display: block; }
+    /* aplicativo (dados sinteticos) */
+    .app { border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); overflow: hidden; }
+    .app-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-size: 0.8rem; }
+    .app-name { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
+    .q-mini { width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); color: var(--cyan); font: 700 0.6rem/1 var(--sans); }
+    .app-host { font: 400 0.74rem/1 var(--mono); color: var(--dim); }
+    .app-syn { justify-self: end; font-size: 0.76rem; color: var(--gold); font-style: italic; }
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); padding: 0 8px; overflow-x: auto; }
+    .tab { background: transparent; border: 0; color: var(--muted); padding: 14px 14px 13px; font: 500 0.9rem/1 var(--sans); cursor: pointer; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color 0.2s ease, box-shadow 0.2s ease; }
+    .tab:hover { color: var(--ink); }
+    .tab.on { color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold); }
+    .tab-n { font: 500 0.72rem/1 var(--mono); color: var(--dim); margin-right: 8px; }
+    .tab.on .tab-n { color: var(--gold); }
+    .tabpane { display: none; }
+    .tabpane.on { display: block; animation: fadein 0.35s ease; }
+    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+    .pane-lead { padding: 16px 20px 0; font-size: 0.9rem; color: var(--muted); max-width: 820px; }
+    .pane-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 12px 20px 16px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
+    .pane-note { margin-left: auto; color: var(--ink-2); }
+    .pane-small { font-size: 0.78rem; color: var(--dim); margin-top: 14px; }
+    .app-under { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: baseline; margin-top: 14px; }
+    .app-caption { font-size: 0.82rem; color: var(--dim); }
+    .link-btn { background: none; border: 0; padding: 0; color: var(--gold); font: 600 0.9rem/1.4 var(--sans); cursor: pointer; }
+    .link-btn:hover { color: var(--gold-hover); }
+
+    /* grafo */
+    .graph-wrap { padding: 4px 12px 0; }
+    .graph { width: 100%; height: auto; max-height: 440px; }
+    .graph .edge { fill: none; stroke-width: 1.3; stroke-dasharray: 3 6; animation: flow 3.2s linear infinite; transition: opacity 0.3s ease, stroke-width 0.3s ease; }
+    .graph .e-risk { stroke: var(--gold); opacity: 0.5; }
+    .graph .e-pqc { stroke: var(--cyan); opacity: 0.55; }
+    .graph .e-sym { stroke: var(--muted); opacity: 0.3; }
+    .graph .edge.on { opacity: 1; stroke-width: 2; }
+    .graph .edge.dim { opacity: 0.07; }
+    @keyframes flow { to { stroke-dashoffset: -36; } }
+    .graph .node { cursor: pointer; outline: none; }
+    .graph .node text { fill: var(--ink-2); font: 400 13px var(--sans); }
+    .graph .n-fam text { font: 500 12.5px var(--mono); }
+    .graph .n-sys circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.4; }
+    .graph .n-fam rect { fill: var(--bg); stroke-width: 1.4; }
+    .graph .k-risk rect { stroke: var(--gold); }
+    .graph .k-pqc rect { stroke: var(--cyan); }
+    .graph .k-sym rect { stroke: var(--muted); }
+    .graph .node:hover text, .graph .node:focus-visible text, .graph .node.on text { fill: var(--ink); }
+    .graph .n-sys.on circle { fill: var(--gold); stroke: var(--gold); }
+    .graph .k-risk.on rect { fill: var(--gold); }
+    .graph .k-pqc.on rect { fill: var(--cyan); }
+    .graph .k-sym.on rect { fill: var(--muted); }
+    .legend { display: inline-flex; align-items: center; }
+    .lg { display: inline-block; width: 14px; height: 2px; margin-right: 8px; }
+    .lg-risk { background: var(--gold); }
+    .lg-pqc { background: var(--cyan); }
+    .lg-sym { background: var(--muted); }
+
+    /* CBOM */
+    .cx-tools { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 16px 20px; }
+    .segs { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; }
+    .seg { background: transparent; border: 0; border-right: 1px solid var(--line-2); color: var(--muted); padding: 8px 12px; font: 500 0.8rem/1 var(--sans); cursor: pointer; }
+    .seg:last-child { border-right: 0; }
+    .seg.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 -2px 0 var(--gold); }
+    .cx-search input { background: var(--bg); border: 1px solid var(--line-2); border-radius: 6px; color: var(--ink); padding: 8px 10px; font: 400 0.82rem/1 var(--mono); width: 210px; }
+    .cx-search input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .cx-scope { display: none; padding: 0 20px 10px; font-size: 0.8rem; color: var(--gold); cursor: pointer; }
+    .cx-scope.on { display: block; }
+    .cx-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border-top: 1px solid var(--line); min-height: 360px; }
+    .cx-list { border-right: 1px solid var(--line); max-height: 400px; overflow-y: auto; }
+    .cx-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink-2); padding: 12px 20px; cursor: pointer; font: inherit; }
+    .cx-row:hover, .cx-row:focus-visible { background: var(--surface-2); outline: none; }
+    .cx-row.on { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--gold); }
+    .cx-name { font: 500 0.86rem/1.3 var(--mono); color: var(--ink); }
+    .cx-p { font: 500 0.78rem/1.3 var(--mono); color: var(--gold); }
+    .cx-where { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); }
+    .cx-st { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--ink-2); }
+    .cx-empty { padding: 18px 20px; color: var(--muted); font-size: 0.88rem; }
+    .cx-json { margin: 0; padding: 16px 20px; font: 400 0.76rem/1.65 var(--mono); color: var(--ink-2); background: var(--bg); overflow: auto; max-height: 400px; white-space: pre; }
+    .st { width: 7px; height: 7px; border-radius: 50%; flex: none; display: inline-block; }
+    .st-ok { background: var(--cyan); }
+    .st-pe { border: 1.5px solid var(--gold); }
+    .st-hy { background: var(--dim); }
+
+    /* verificador */
+    .vf-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; margin-top: 16px; border-top: 1px solid var(--line); }
+    .vf-file { padding: 12px 20px 0; font: 400 0.76rem/1 var(--mono); color: var(--dim); }
+    .vf-text { display: block; width: 100%; min-height: 220px; resize: vertical; background: transparent; color: var(--ink-2); border: 0; padding: 12px 20px 20px; font: 400 0.8rem/1.7 var(--mono); }
+    .vf-text:focus { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .vf-side { padding: 16px 20px 20px; border-left: 1px solid var(--line); }
+    .vf-k { font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; }
+    .vf-k:first-child { margin-top: 0; }
+    .vf-h { display: block; font-size: 0.74rem; line-height: 1.55; color: var(--ink-2); word-break: break-all; }
+    .vf-h.good { color: var(--cyan); }
+    .vf-h.bad { color: var(--gold); }
+    .vf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .vf-out { margin-top: 14px; min-height: 1.5em; font: 600 0.88rem/1.45 var(--sans); }
+    .vf-out.good { color: var(--cyan); }
+    .vf-out.bad { color: var(--gold); }
+
+    /* etapas */
+    .stages { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--line); }
+    .stage { border-bottom: 1px solid var(--line); }
+    .stage:last-child { border-bottom: 0; }
+    .stage-btn { display: grid; grid-template-columns: 110px minmax(0, 220px) minmax(0, 1fr); gap: 4px 20px; align-items: baseline; width: 100%; text-align: left; background: transparent; border: 0; padding: 18px 20px; color: var(--ink-2); cursor: pointer; font: inherit; }
+    .stage-btn:hover, .stage-btn:focus-visible { background: var(--surface-2); outline: none; }
+    .stage.on .stage-btn { background: var(--surface-2); box-shadow: inset 2px 0 0 var(--gold); }
+    .stage-n { font: 500 0.8rem/1.5 var(--mono); color: var(--gold); }
+    .stage-t { color: var(--ink); font-weight: 600; }
+    .stage-items { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 0.8rem/1.5 var(--mono); color: var(--muted); }
+    .stage-chip + .stage-chip::before { content: "·"; margin-right: 14px; color: var(--dim); }
+
+    /* demonstracao guiada */
+    .tour-bar { position: fixed; left: 50%; bottom: 20px; z-index: 30; width: min(860px, calc(100% - 32px)); display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px; background: #0E131C; border: 1px solid var(--line-2); border-radius: 8px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.9); transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; }
+    .tour-bar.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    .tour-step { font: 500 0.76rem/1 var(--mono); color: var(--gold); flex: none; }
+    .tour-text { flex: 1; font-size: 0.92rem; color: var(--ink); line-height: 1.45; }
+    .tour-btn { flex: none; background: transparent; border: 1px solid var(--line-2); color: var(--ink); border-radius: 6px; padding: 8px 11px; font: 600 0.8rem/1 var(--sans); cursor: pointer; }
+    .tour-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* produto na abertura */
+    .hero .container > .hero-demo { grid-column: 2; grid-row: 1 / span 5; align-self: start; }
+    .hero-demo .app { box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.02); }
+    .hero-demo .graph { max-height: 340px; overflow: visible; }
+    .hero-demo .graph .node text { font-size: 15.5px; }
+    .hero-demo .graph .n-fam text { font-size: 15px; font-weight: 600; }
+    @media (min-width: 1081px) {
+      .hero .kicker { white-space: nowrap; font-size: 0.68rem; letter-spacing: 0.045em; }
+    }
+    .hero-demo .app-top { grid-template-columns: auto 1fr auto; }
+    .hero-demo .app-host { justify-self: center; }
+    .hero-demo .app-syn { white-space: nowrap; }
+    .hero-demo .pane-lead { font-size: 0.86rem; }
+    .hero-demo .cx-grid, .hero-demo .vf-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-demo .cx-list { border-right: 0; max-height: 220px; }
+    .hero-demo .cx-json { max-height: 200px; border-top: 1px solid var(--line); }
+    .hero-demo .vf-text { min-height: 150px; }
+    .hero-demo .vf-side { border-left: 0; border-top: 1px solid var(--line); }
+    .hero-demo .stage-btn { grid-template-columns: 76px minmax(0, 1fr); }
+    .hero-demo .stage-items { grid-column: 2; }
+    .hero-demo .app-under { margin-bottom: 0; }
+
+    @media (max-width: 1080px) {
+      .hero .container { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+      .hero .container > .hero-demo { grid-column: 1; grid-row: auto; margin: 4px 0 36px; }
+      /* celular e tablet: o painel logo depois do titulo e dos botoes */
+      .hero .container > .kicker { order: 1; }
+      .hero .container > h1 { order: 2; }
+      .hero .container > .hero-actions { order: 3; }
+      .hero .container > .hero-demo { order: 4; }
+      .hero .container > .lead { order: 5; }
+      .hero .container > .leader-quote { order: 6; }
+      .hero .container > .chips-wrap { order: 7; }
+      .hero .container > .trust { order: 8; }
+      section:not(.hero) > .container, .direct-box { grid-template-columns: minmax(0, 1fr); }
+      section:not(.hero) > .container > *, .direct-box > *,
+      section:not(.hero) > .container > .sec-kicker, .direct-box > .sec-kicker,
+      section:not(.hero) > .container > h2, .direct-box > h2 { grid-column: 1; grid-row: auto; position: static; }
+      section#privacidade-sobre > .container > .stack { grid-row: auto; }
+      section:not(.hero) > .container > h2, .direct-box > h2 { margin-top: 0; }
+      section { padding: 80px 0; }
+    }
+    @media (max-width: 760px) {
+      .nav, .container { padding-left: 20px; padding-right: 20px; }
+      footer { padding-left: 20px; padding-right: 20px; }
+      .nav-right > a { display: none !important; }
+      .hero-demo .app-top { grid-template-columns: 1fr auto; }
+      .hero-demo .app-syn { font-size: 0.7rem; }
+      .hero { padding-top: 40px; }
+      .hero-actions a { flex: 1 1 100%; }
+      .stack.cols-2, .stack.cols-3, body.lang-en .stack.cols-2[data-lang="en"] { grid-template-columns: minmax(0, 1fr); }
+      #escopo-entregas .container > .card:not(.card-limits) > .list { columns: 1; }
+      .trust, body.lang-en .trust[data-lang="en"] { grid-template-columns: minmax(0, 1fr); }
+      .trust li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+      .trust li { padding: 16px 0; }
+      .chips-wrap { margin-top: 36px; }
+      .app-top { grid-template-columns: 1fr auto; }
+      .app-host { display: none; }
+      .tab { padding: 13px 8px 12px; font-size: 0.8rem; }
+      .tabs { padding: 0 4px; }
+      .hero-demo .graph .node text { font-size: 15px; }
+      .hero-demo .graph .n-fam text { font-size: 15px; }
+      .hero-demo .graph-wrap { padding-left: 4px; }
+      .tab-n { display: none; }
+      .cx-tools { padding: 14px 16px; }
+      .segs { flex-wrap: wrap; }
+      .cx-search, .cx-search input { width: 100%; }
+      .tour-bar { flex-wrap: wrap; bottom: 12px; gap: 8px 10px; }
+      .tour-text { flex: 1 1 100%; order: 2; font-size: 0.86rem; }
+      .tour-btn { order: 3; }
+      section { padding: 64px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .graph .edge { animation: none; }
+      .tabpane.on { animation: none; }
+      .tour-bar { transition: none; }
     }
   </style>
 </head>
@@ -505,8 +594,8 @@
         <h1 data-lang="pt">Governança criptográfica pós-quântica, do inventário à migração, com evidência verificável.</h1>
         <h1 data-lang="en">Post-quantum cryptographic governance, from inventory to migration, with verifiable evidence.</h1>
 
-        <p class="lead" data-lang="pt">Plataforma local de governança para bancos e ambientes regulados: inventário (CBOM), política como código, roadmap de migração em ondas, exceções com validade, evolução entre ciclos e relatórios selados. Reduz o risco de coleta antecipada para decifração futura (HNDL) sem tocar em sistemas ativos e sem tirar dados do seu ambiente.</p>
-        <p class="lead" data-lang="en">An on-premises governance platform for banks and regulated enterprises: inventory (CBOM), policy as code, a wave-based migration roadmap, time-boxed exceptions, cycle-over-cycle tracking, and sealed reports. It reduces Harvest Now, Decrypt Later (HNDL) risk without touching production systems or moving data out of your environment.</p>
+        <p class="lead" data-lang="pt">Plataforma local de governança para bancos e ambientes regulados: inventário (CBOM), política como código, roadmap de migração em etapas, exceções com validade, evolução entre ciclos e relatórios selados. Reduz o risco de coleta antecipada para decifração futura (HNDL) sem tocar em sistemas ativos e sem tirar dados do seu ambiente.</p>
+        <p class="lead" data-lang="en">An on-premises governance platform for banks and regulated enterprises: inventory (CBOM), policy as code, a staged migration roadmap, time-boxed exceptions, cycle-over-cycle tracking, and sealed reports. It reduces Harvest Now, Decrypt Later (HNDL) risk without touching production systems or moving data out of your environment.</p>
 
         <div class="leader-quote" data-lang="pt">
           Arquitetura e execução conduzidas por <strong>Gabriel Patrick Berbeki</strong> &bull; Alinhado à <strong>LGPD</strong>, às normas de segurança cibernética do <strong>Banco Central</strong> e aos algoritmos pós-quânticos adotados pela <strong>ICP-Brasil</strong>.
@@ -522,6 +611,48 @@
           <a href="#escopo-entregas" class="btn-outline" data-lang="pt">Ver Escopo &amp; Entregas</a>
           <a href="#escopo-entregas" class="btn-outline" data-lang="en">View Scope &amp; Deliverables</a>
         </div>
+
+        <div class="hero-demo">
+<div class="app" id="como-funciona">
+  <div class="app-top">
+    <span class="app-name"><span class="q-mini">Q</span><span data-lang="pt">Painel do Cliente</span><span data-lang="en">Client Dashboard</span></span>
+    <span class="app-host">127.0.0.1 &middot; <span data-lang="pt">somente leitura</span><span data-lang="en">read-only</span></span>
+    <span class="app-syn"><span data-lang="pt">Dados sintéticos de laboratório</span><span data-lang="en">Synthetic lab data</span></span>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Demonstração"><button type="button" class="tab on" role="tab" id="t-mapa" data-tab="mapa" aria-controls="p-mapa" aria-selected="true"><span class="tab-n">1</span><span data-lang="pt">Mapa do inventário</span><span data-lang="en">Inventory map</span></button><button type="button" class="tab" role="tab" id="t-cbom" data-tab="cbom" aria-controls="p-cbom" aria-selected="false"><span class="tab-n">2</span><span data-lang="pt">CBOM</span><span data-lang="en">CBOM</span></button><button type="button" class="tab" role="tab" id="t-evidencia" data-tab="evidencia" aria-controls="p-evidencia" aria-selected="false"><span class="tab-n">3</span><span data-lang="pt">Evidência</span><span data-lang="en">Evidence</span></button><button type="button" class="tab" role="tab" id="t-etapas" data-tab="etapas" aria-controls="p-etapas" aria-selected="false"><span class="tab-n">4</span><span data-lang="pt">Etapas</span><span data-lang="en">Stages</span></button></div>
+  <div class="tabpane on" role="tabpanel" id="p-mapa" aria-labelledby="t-mapa"><p class="pane-lead" data-lang="pt">Sistemas de um banco de laboratório ligados às famílias de algoritmos encontradas na varredura estática. Clique em um sistema ou em uma família.</p>
+<p class="pane-lead" data-lang="en">Systems of a lab bank linked to the algorithm families found by static scanning. Click a system or a family.</p><div class="graph-wrap"><svg id="graph" class="graph" viewBox="0 0 680 440" role="img" aria-label="Mapa criptográfico sintético"></svg></div>
+<div class="pane-foot"><span class="legend"><i class="lg lg-risk"></i><span data-lang="pt">vulnerável à computação quântica</span><span data-lang="en">quantum-vulnerable</span></span><span class="legend"><i class="lg lg-pqc"></i><span data-lang="pt">pós-quântico</span><span data-lang="en">post-quantum</span></span><span class="legend"><i class="lg lg-sym"></i><span data-lang="pt">simétrico ou hash</span><span data-lang="en">symmetric or hash</span></span><span class="pane-note" id="graph-note"></span></div></div><div class="tabpane" role="tabpanel" id="p-cbom" aria-labelledby="t-cbom"><p class="pane-lead" data-lang="pt">O inventário sai em CycloneDX 1.6: algoritmo, onde aparece, camada operacional, estado de evidência e prioridade.</p>
+<p class="pane-lead" data-lang="en">The inventory ships as CycloneDX 1.6: algorithm, where it appears, operational layer, evidence state, and priority.</p><div class="cx-tools"><div class="segs" role="group" aria-label="Estado de evidência"><button type="button" class="seg" data-f="all"><span data-lang="pt">Todos</span><span data-lang="en">All</span></button><button type="button" class="seg" data-f="VERIFIED"><span data-lang="pt">Verificado</span><span data-lang="en">Verified</span></button><button type="button" class="seg" data-f="PENDING_EVIDENCE"><span data-lang="pt">Evidência Pendente</span><span data-lang="en">Pending Evidence</span></button><button type="button" class="seg" data-f="HYPOTHESIS"><span data-lang="pt">Hipótese</span><span data-lang="en">Hypothesis</span></button></div>
+<label class="cx-search"><span class="sr"><span data-lang="pt">Buscar</span><span data-lang="en">Search</span></span><input id="cx-q" type="search" autocomplete="off" spellcheck="false" placeholder="RSA, ECDSA, ML-KEM" /></label></div>
+<div class="cx-scope" id="cx-scope"></div>
+<div class="cx-grid"><div class="cx-list" id="cx-list" role="listbox" aria-label="Componentes"></div><pre class="cx-json" id="cx-json" aria-live="polite"></pre></div></div><div class="tabpane" role="tabpanel" id="p-evidencia" aria-labelledby="t-evidencia"><p class="pane-lead" data-lang="pt">Cada artefato traz SHA-384. Mude um único caractere e a verificação reprova.</p>
+<p class="pane-lead" data-lang="en">Every artifact carries a SHA-384 hash. Change a single character and verification fails.</p><div class="vf-grid">
+<div><p class="vf-file">l1_executive_summary.md</p><textarea id="vf-text" class="vf-text" spellcheck="false" aria-label="Artefato"># Qryptal — Resumo executivo (laboratório, dados sintéticos)
+Sessão: LAB-SINTETICA-001
+Banco: Banco de laboratório (fictício)
+Modo: local, somente leitura, 127.0.0.1
+Cobertura: parcial (lacunas declaradas)
+Verificação estrita: APROVADA
+Limites: análise estática L1; não é validação FIPS 140-3.
+</textarea></div>
+<div class="vf-side">
+<p class="vf-k"><span data-lang="pt">SHA-384 registrado</span><span data-lang="en">Recorded SHA-384</span></p><code class="vf-h" id="vf-exp">b972ab41cc03435c1d8cacd391579c99c0bcc7d0b3cd2c5727179085a6f4676ca6e74b41516ea17520c1434fbab7f48d</code>
+<p class="vf-k"><span data-lang="pt">SHA-384 calculado agora</span><span data-lang="en">SHA-384 computed now</span></p><code class="vf-h" id="vf-got">—</code>
+<div class="vf-actions"><button type="button" class="btn-gold btn-sm" id="vf-run"><span data-lang="pt">Verificar no navegador</span><span data-lang="en">Verify in the browser</span></button>
+<button type="button" class="btn-outline btn-sm" id="vf-flip"><span data-lang="pt">Alterar 1 byte</span><span data-lang="en">Change 1 byte</span></button>
+<button type="button" class="btn-outline btn-sm" id="vf-reset"><span data-lang="pt">Restaurar</span><span data-lang="en">Restore</span></button></div>
+<p class="vf-out" id="vf-out" aria-live="polite"></p>
+<p class="pane-small"><span data-lang="pt">O navegador confere o SHA-384. O selo ML-DSA-87 é conferido na estação do cliente, pela ferramenta da Qryptal, com a impressão digital publicada na Central de Confiança.</span><span data-lang="en">The browser checks the SHA-384. The ML-DSA-87 seal is checked on the client workstation, with the Qryptal tool, against the fingerprint published in the Trust Center.</span></p>
+</div></div></div><div class="tabpane" role="tabpanel" id="p-etapas" aria-labelledby="t-etapas"><p class="pane-lead" data-lang="pt">Os achados viram um roadmap em 4 etapas, do imediato ao nível CNSA 2.0. Clique em uma etapa para ver os itens no CBOM.</p>
+<p class="pane-lead" data-lang="en">Findings become a 4-stage roadmap, from immediate to CNSA 2.0 level. Click a stage to see its items in the CBOM.</p><ol class="stages" id="stages"></ol></div>
+</div>
+<div class="app-under">
+  <p class="app-caption" data-lang="pt">Demonstração com dados sintéticos de um banco de laboratório fictício, não de clientes. Roda inteira no seu navegador; nada é enviado.</p>
+<p class="app-caption" data-lang="en">Demo with synthetic data from a fictitious lab bank, not client data. It runs entirely in your browser; nothing is sent.</p>
+  <button type="button" class="link-btn" id="tour-play"><span data-lang="pt">Assistir à demonstração guiada (1 min)</span><span data-lang="en">Watch the guided demo (1 min)</span> <span aria-hidden="true">→</span></button>
+</div>
+</div>
 
         <div class="chips-wrap">
           <div class="chips-row">
@@ -591,7 +722,7 @@
         <h2 data-lang="pt">Trocar algoritmos sem inventário prévio expõe a operação.</h2>
         <h2 data-lang="en">Changing algorithms without a prior inventory exposes operations.</h2>
 
-        <p class="sec-p" data-lang="pt">Dados e fluxos protegidos hoje por RSA e ECC podem ser capturados agora para decifração futura (HNDL &mdash; Harvest Now, Decrypt Later), o que afeta informações com longo horizonte de sigilo. No Brasil, a ICP-Brasil já incorporou algoritmos pós-quânticos e o Banco Central estuda a regulação do tema, inclusive com estudo de criptografia pós-quântica para o Pix.</p>
+        <p class="sec-p" data-lang="pt">Dados e fluxos protegidos hoje por RSA e ECC podem ser capturados agora para decifração futura (HNDL &mdash; Harvest Now, Decrypt Later), o que afeta informações com longo horizonte de sigilo. No Brasil, a ICP-Brasil já incorporou algoritmos pós-quânticos, e o tema está em estudo no Banco Central.</p>
         <p class="sec-p" data-lang="en">Under the final NIST IR 8547, RSA and ECC are deprecated after 2030 and disallowed after 2035. Data and traffic protected today by classical public-key cryptography can be captured now and decrypted later (HNDL &mdash; Harvest Now, Decrypt Later), which puts long-retention records at risk.</p>
 
         <p class="sec-p" data-lang="pt">Ao mesmo tempo, alterar chaves, certificados e bibliotecas sem conhecer dependências em aplicações, APIs e módulos de segurança gera indisponibilidade e falhas de conformidade. A transição segura começa pelo diagnóstico.</p>
@@ -607,7 +738,7 @@
           </div>
           <div class="card">
             <div class="card-title-gold">Resolução CMN nº 4.893/2021 &middot; Resolução BCB nº 85/2021</div>
-            <p>Política de segurança cibernética para instituições financeiras (CMN 4.893) e de pagamento (BCB 85), com as alterações de 2025. A Resolução CMN nº 5.274/2025 incluiu mecanismos de criptografia entre os controles mínimos da política. O CBOM e o pacote de evidências alimentam a gestão de risco documentada que essas normas cobram.</p>
+            <p>Política de segurança cibernética para instituições financeiras (CMN 4.893) e de pagamento (BCB 85), com as alterações de 2025. A Resolução CMN nº 5.274, de 18/12/2025, incluiu mecanismos de criptografia entre os controles mínimos da política, sem exigir criptografia pós-quântica. O CBOM e o pacote de evidências alimentam a gestão de risco documentada que essas normas cobram.</p>
           </div>
           <div class="card">
             <div class="card-title-gold">ICP-Brasil &middot; Instrução Normativa ITI nº 35/2026</div>
@@ -615,7 +746,7 @@
           </div>
           <div class="card">
             <div class="card-title-gold">Banco Central &middot; Pix</div>
-            <p>O Banco Central estuda a regulação de segurança diante da computação quântica e já analisou criptografia pós-quântica para o Pix. Inventário prévio é o primeiro passo para estar pronto quando a norma vier.</p>
+            <p>O tema está em estudo no Banco Central. Em 2022, um estudo com participação do Banco Central analisou a viabilidade de criptografia pós-quântica no Pix. Hoje não há exigência de criptografia pós-quântica nas normas citadas; o inventário prévio é o primeiro passo.</p>
           </div>
         </div>
 
@@ -676,8 +807,8 @@
             <div class="card-kicker" data-lang="en">MODULE 03</div>
             <h3 data-lang="pt">Roadmap de migração</h3>
             <h3 data-lang="en">Migration roadmap</h3>
-            <p data-lang="pt">Violações priorizadas em 4 ondas, do imediato ao nível CNSA 2.0, com prazo e ação recomendada por item.</p>
-            <p data-lang="en">Prioritized violations in 4 waves, from immediate to CNSA 2.0 level, each with a due date and recommended action.</p>
+            <p data-lang="pt">Violações priorizadas em 4 etapas, do imediato ao nível CNSA 2.0, com prazo e ação recomendada por item.</p>
+            <p data-lang="en">Prioritized violations in 4 stages, from immediate to CNSA 2.0 level, each with a due date and recommended action.</p>
           </div>
           <div class="card">
             <div class="card-kicker" data-lang="pt">MÓDULO 04</div>
@@ -752,7 +883,7 @@
             <li>Achados classificados por <strong>camada operacional</strong> (Credenciais, Liquidação, Transação Financeira, Ledger), <strong>estado de evidência</strong> (Verificado, Evidência Pendente, Hipótese), prioridade P1&ndash;P5 e exposição HNDL.</li>
             <li><strong>Alvo pós-quântico recomendado</strong> por achado (ML-KEM-768/1024, ML-DSA-65/87), as mesmas famílias de algoritmos adotadas pela ICP-Brasil.</li>
             <li><strong>Pacote de evidências</strong> com SHA-384 por artefato e selo ML-DSA-87, que a sua equipe verifica sozinha com a impressão digital fixada.</li>
-            <li><strong>Relatório de governança selado</strong> no perfil Brasil ou EUA: violações priorizadas, roadmap em 4 ondas com prazos, exceções com validade, índice de prontidão e evolução entre ciclos.</li>
+            <li><strong>Relatório de governança selado</strong> no perfil Brasil ou EUA: violações priorizadas, roadmap em 4 etapas com prazos, exceções com validade, índice de prontidão e evolução entre ciclos.</li>
             <li><strong>Resumo executivo</strong>, briefing de reunião e Painel do Cliente, que roda no seu ambiente.</li>
             <li><strong>Relatório executivo de uma página</strong>, imprimível em PDF, gerado só a partir de evidência aprovada na verificação estrita.</li>
             <li><strong>Lacunas declaradas:</strong> contadores do que não foi analisado (links simbólicos, arquivos grandes, extensões não suportadas, arquivos ilegíveis, limite de arquivos).</li>
@@ -763,7 +894,7 @@
             <li>Findings classified by <strong>operational layer</strong> (Credentials, Settlement, Financial Transaction, Ledger), <strong>evidence state</strong> (Verified, Pending Evidence, Hypothesis), P1&ndash;P5 priority, and HNDL exposure.</li>
             <li><strong>Recommended post-quantum target</strong> per finding (ML-KEM-768/1024, ML-DSA-65/87), per NIST IR 8547 and CNSA 2.0.</li>
             <li><strong>Evidence package</strong> with a SHA-384 hash per artifact and an ML-DSA-87 seal that your team verifies independently against a pinned fingerprint.</li>
-            <li><strong>Sealed governance report</strong> under the U.S. or Brazil profile: prioritized violations, a 4-wave roadmap with due dates, time-boxed exceptions, readiness index, and cycle-over-cycle trend.</li>
+            <li><strong>Sealed governance report</strong> under the U.S. or Brazil profile: prioritized violations, a 4-stage roadmap with due dates, time-boxed exceptions, readiness index, and cycle-over-cycle trend.</li>
             <li><strong>Executive summary</strong>, meeting briefing, and a Client Dashboard that runs in your environment.</li>
             <li><strong>One-page executive report</strong>, printable to PDF, generated only from evidence that passed strict verification.</li>
             <li><strong>Declared gaps:</strong> counters for everything not analyzed (symbolic links, oversized files, unsupported extensions, unreadable files, file limit).</li>
@@ -880,10 +1011,23 @@
           </ol>
           <ol class="steps" data-lang="en">
             <li><strong>Architecture briefing</strong> of 15 to 20 minutes. No sales deck.</li>
-            <li><strong>Fixed-scope, paid Proof of Value</strong> under a statement of work: named repositories, owners, deliverables, and acceptance criteria.</li>
+            <li><strong>Supervised L1 Diagnostic proposal</strong> with a fixed scope (workstreams, repositories, owners), NDA, and alignment with your security, risk, compliance, and privacy leadership.</li>
             <li><strong>On-premises execution</strong> on your workstation with zero data egress, and a findings review with your team.</li>
             <li><strong>Verifiable evidence package</strong> (SHA-384, CycloneDX CBOM, ML-DSA-87 seal), then a go/no-go on hybrid lab validation and an ongoing governance engagement.</li>
           </ol>
+
+          <p class="sub-kicker" data-lang="pt">Escopo do Diagnóstico L1</p>
+          <p class="sub-kicker" data-lang="en">L1 Diagnostic scope</p>
+          <ul class="list" data-lang="pt">
+            <li><strong>Essencial:</strong> 1 a 3 sistemas, 2 a 3 semanas.</li>
+            <li><strong>Completo:</strong> 4 a 6 sistemas, 3 a 4 semanas.</li>
+            <li><strong>Ampliado:</strong> 7 ou mais sistemas, em fases.</li>
+          </ul>
+          <ul class="list" data-lang="en">
+            <li><strong>Essential:</strong> 1 to 3 systems, 2 to 3 weeks.</li>
+            <li><strong>Complete:</strong> 4 to 6 systems, 3 to 4 weeks.</li>
+            <li><strong>Extended:</strong> 7 or more systems, in phases.</li>
+          </ul>
 
           <a href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Avalia%C3%A7%C3%A3o%20T%C3%A9cnica%20(15%E2%80%9320%20min)" class="btn-gold btn-mail" data-lang="pt">Agendar por e-mail</a>
           <a href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Technical%20Assessment%20(15%E2%80%9320%20min)" class="btn-gold btn-mail" data-lang="en">Schedule via email</a>
@@ -935,6 +1079,12 @@
         </div>
       </div>
     </section>
+  <div class="tour-bar" id="tour-bar" role="status" aria-live="polite">
+  <span class="tour-step" id="tour-step"></span>
+  <span class="tour-text" id="tour-text"></span>
+  <button type="button" class="tour-btn" id="tour-pause"><span data-lang="pt">Pausar</span><span data-lang="en">Pause</span></button>
+  <button type="button" class="tour-btn" id="tour-stop"><span data-lang="pt">Encerrar</span><span data-lang="en">End</span></button>
+</div>
   </main>
 
   <footer>
@@ -946,6 +1096,304 @@
   </footer>
 
   <script>
+(function () {
+  "use strict";
+  /* Demonstracoes da secao "Como funciona". DADOS SINTETICOS DE LABORATORIO: banco ficticio, nenhum dado real. */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function en() { return document.body.classList.contains("lang-en"); }
+  function t(o) { return typeof o === "string" ? o : (en() ? o.en : o.pt); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (txt != null) { e.textContent = txt; } return e; }
+
+  var SYS = [
+    { id: "web", pt: "Portal do cliente", en: "Customer portal" },
+    { id: "api", pt: "Gateway de APIs", en: "API gateway" },
+    { id: "pay", pt: "Pagamentos instantâneos", en: "Instant payments" },
+    { id: "core", pt: "Core bancário", en: "Core banking" },
+    { id: "msg", pt: "Mensageria", en: "Messaging" },
+    { id: "kms", pt: "Cofre de chaves", en: "Key vault" },
+    { id: "bkp", pt: "Backup", en: "Backup" }
+  ];
+  var FAM = [
+    { id: "RSA", k: "risk" }, { id: "ECC", k: "risk" }, { id: "TLS", k: "risk" },
+    { id: "AES", k: "sym" }, { id: "SHA", k: "sym" }, { id: "ML-KEM", k: "pqc" }, { id: "ML-DSA", k: "pqc" }
+  ];
+  var LAYER = { CREDENTIALS: { pt: "Credenciais", en: "Credentials" }, SETTLEMENT: { pt: "Liquidação", en: "Settlement" },
+    FINANCIAL_TRANSACTION: { pt: "Transação Financeira", en: "Financial Transaction" }, LEDGER: { pt: "Ledger", en: "Ledger" } };
+  var STATE = { VERIFIED: { pt: "Verificado", en: "Verified", c: "ok" }, PENDING_EVIDENCE: { pt: "Evidência Pendente", en: "Pending Evidence", c: "pe" },
+    HYPOTHESIS: { pt: "Hipótese", en: "Hypothesis", c: "hy" } };
+  var STAGES = [
+    { n: 0, pt: "Imediato", en: "Immediate" }, { n: 1, pt: "Exposição HNDL", en: "HNDL exposure" },
+    { n: 2, pt: "Assinaturas e PKI", en: "Signatures and PKI" }, { n: 3, pt: "Nível CNSA 2.0", en: "CNSA 2.0 level" }
+  ];
+  var C = [
+    ["RSA-2048", "RSA", "web", { pt: "certificado TLS", en: "TLS certificate" }, "certificate", "CREDENTIALS", "VERIFIED", "P1", 1],
+    ["RSA-1024", "RSA", "pay", { pt: "keystore JKS", en: "JKS keystore" }, "related-crypto-material", "SETTLEMENT", "HYPOTHESIS", "P1", 0],
+    ["ECDSA-P256", "ECC", "api", { pt: "assinatura de token", en: "token signature" }, "algorithm", "FINANCIAL_TRANSACTION", "VERIFIED", "P2", 2],
+    ["ECDH-P256", "ECC", "msg", { pt: "troca de chaves", en: "key exchange" }, "algorithm", "FINANCIAL_TRANSACTION", "PENDING_EVIDENCE", "P2", 1],
+    ["TLS-1.2", "TLS", "api", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "VERIFIED", "P3", 1],
+    ["TLS-1.2", "TLS", "web", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "VERIFIED", "P3", 1],
+    ["RSA-3072", "RSA", "core", { pt: "certificado interno", en: "internal certificate" }, "certificate", "CREDENTIALS", "VERIFIED", "P3", 2],
+    ["RSA-2048", "RSA", "bkp", { pt: "assinatura de lote", en: "batch signature" }, "algorithm", "SETTLEMENT", "PENDING_EVIDENCE", "P2", 2],
+    ["AES-128", "AES", "bkp", { pt: "dados em repouso", en: "data at rest" }, "algorithm", "LEDGER", "PENDING_EVIDENCE", "P4", 3],
+    ["SHA-256", "SHA", "core", { pt: "integridade de registros", en: "record integrity" }, "algorithm", "LEDGER", "VERIFIED", "P4", 3],
+    ["SHA-1", "SHA", "msg", { pt: "código legado", en: "legacy code" }, "algorithm", "LEDGER", "HYPOTHESIS", "P1", 0],
+    ["ML-KEM-1024", "ML-KEM", "kms", { pt: "biblioteca", en: "library" }, "algorithm", "CREDENTIALS", "VERIFIED", "P5", null],
+    ["ML-DSA-87", "ML-DSA", "kms", { pt: "selo de evidência", en: "evidence seal" }, "algorithm", "LEDGER", "VERIFIED", "P5", null],
+    ["X25519 + ML-KEM-768", "ML-KEM", "api", { pt: "laboratório híbrido", en: "hybrid lab" }, "algorithm", "FINANCIAL_TRANSACTION", "HYPOTHESIS", "P5", null]
+  ].map(function (r, i) {
+    return { i: i, name: r[0], fam: r[1], sys: r[2], where: r[3], type: r[4], layer: r[5], state: r[6], prio: r[7], stage: r[8] };
+  });
+
+  var sel = { sys: null, fam: null, state: "all", q: "", stage: null, pick: 0 };
+  function match(c) {
+    if (sel.sys && c.sys !== sel.sys) { return false; }
+    if (sel.fam && c.fam !== sel.fam) { return false; }
+    if (sel.stage !== null && c.stage !== sel.stage) { return false; }
+    if (sel.state !== "all" && c.state !== sel.state) { return false; }
+    if (sel.q && (c.name + " " + t(c.where)).toLowerCase().indexOf(sel.q.toLowerCase()) < 0) { return false; }
+    return true;
+  }
+  function sysName(id) { for (var k = 0; k < SYS.length; k++) { if (SYS[k].id === id) { return t(SYS[k]); } } return id; }
+
+  /* ---------- grafo ---------- */
+  var svg = document.getElementById("graph");
+  var gNodes = {}, gEdges = [];
+  function navAttrs() { var a = { role: "button" }; a["tab" + "index"] = "0"; return a; }
+  function svgEl(tag, attrs, cls) { var e = document.createElementNS(SVGNS, tag); for (var a in attrs) { e.setAttribute(a, attrs[a]); } if (cls) { e.setAttribute("class", cls); } return e; }
+  function buildGraph() {
+    if (!svg) { return; }
+    while (svg.firstChild) { svg.removeChild(svg.firstChild); }
+    var lx = 210, rx = 560, top = 40, step = 360 / (SYS.length - 1), fstep = 360 / (FAM.length - 1);
+    var edgesG = svgEl("g", {}, "edges"), nodesG = svgEl("g", {});
+    svg.appendChild(edgesG); svg.appendChild(nodesG);
+    gNodes = {}; gEdges = [];
+    SYS.forEach(function (s, i) { gNodes["s:" + s.id] = { x: lx, y: top + i * step }; });
+    FAM.forEach(function (f, i) { gNodes["f:" + f.id] = { x: rx, y: top + i * fstep }; });
+    var seen = {};
+    C.forEach(function (c) {
+      var key = c.sys + ">" + c.fam; if (seen[key]) { return; } seen[key] = 1;
+      var a = gNodes["s:" + c.sys], b = gNodes["f:" + c.fam], k = FAM.filter(function (f) { return f.id === c.fam; })[0].k;
+      var mx = (a.x + b.x) / 2;
+      var p = svgEl("path", { d: "M" + (a.x + 8) + "," + a.y + " C" + mx + "," + a.y + " " + mx + "," + b.y + " " + (b.x - 8) + "," + b.y }, "edge e-" + k);
+      edgesG.appendChild(p); gEdges.push({ el: p, sys: c.sys, fam: c.fam });
+    });
+    SYS.forEach(function (s) {
+      var n = gNodes["s:" + s.id], g = svgEl("g", navAttrs(), "node n-sys" + (sel.sys === s.id ? " on" : ""));
+      g.appendChild(svgEl("circle", { cx: n.x, cy: n.y, r: 7 }));
+      var tx = svgEl("text", { x: n.x - 16, y: n.y + 5, "text-anchor": "end" }); tx.textContent = t(s); g.appendChild(tx);
+      g.addEventListener("click", function () { sel.sys = sel.sys === s.id ? null : s.id; sel.fam = null; sel.stage = null; sel.pick = -1; renderAll(); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.dispatchEvent(new Event("click")); } });
+      nodesG.appendChild(g); s.g = g;
+    });
+    FAM.forEach(function (f) {
+      var n = gNodes["f:" + f.id], g = svgEl("g", navAttrs(), "node n-fam k-" + f.k + (sel.fam === f.id ? " on" : ""));
+      g.appendChild(svgEl("rect", { x: n.x - 7, y: n.y - 7, width: 14, height: 14, rx: 3 }));
+      var tx = svgEl("text", { x: n.x + 18, y: n.y + 5 }); tx.textContent = f.id; g.appendChild(tx);
+      g.addEventListener("click", function () { sel.fam = sel.fam === f.id ? null : f.id; sel.sys = null; sel.stage = null; sel.pick = -1; renderAll(); });
+      g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.dispatchEvent(new Event("click")); } });
+      nodesG.appendChild(g);
+    });
+  }
+  function paintGraph() {
+    if (!svg) { return; }
+    var any = sel.sys || sel.fam;
+    gEdges.forEach(function (e) {
+      var on = (sel.sys && e.sys === sel.sys) || (sel.fam && e.fam === sel.fam);
+      e.el.classList.toggle("on", !!on); e.el.classList.toggle("dim", !!any && !on);
+    });
+    var note = document.getElementById("graph-note");
+    if (note && any) {
+      var n = C.filter(match).length;
+      note.textContent = (sel.sys ? sysName(sel.sys) : sel.fam) + (en() ? " · " + n + (n === 1 ? " CBOM component (synthetic)" : " CBOM components (synthetic)") : " · " + n + (n === 1 ? " componente no CBOM (sintético)" : " componentes no CBOM (sintéticos)"));
+    } else if (note) {
+      note.textContent = en() ? "Click a system or an algorithm family." : "Clique em um sistema ou em uma família de algoritmos.";
+    }
+  }
+
+  /* ---------- explorador CBOM ---------- */
+  var list = document.getElementById("cx-list"), json = document.getElementById("cx-json"), scope = document.getElementById("cx-scope");
+  function cdx(c) {
+    var o = {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto:" + c.sys + ":" + c.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      "name": c.name,
+      "cryptoProperties": { "assetType": c.type },
+      "properties": [
+        { "name": "qryptal:system", "value": sysName(c.sys) },
+        { "name": "qryptal:location", "value": t(c.where) },
+        { "name": "qryptal:layer", "value": c.layer },
+        { "name": "qryptal:evidence_state", "value": c.state },
+        { "name": "qryptal:priority", "value": c.prio },
+        { "name": "qryptal:stage", "value": c.stage === null ? (en() ? "target (post-quantum)" : "alvo (pós-quântico)") : String(c.stage) },
+        { "name": "qryptal:data", "value": en() ? "synthetic lab" : "laboratório sintético" }
+      ]
+    };
+    return JSON.stringify(o, null, 2);
+  }
+  function renderList() {
+    if (!list) { return; }
+    var rows = C.filter(match);
+    if (sel.pick < 0 || !rows.some(function (r) { return r.i === sel.pick; })) { sel.pick = rows.length ? rows[0].i : -1; }
+    list.textContent = "";
+    if (!rows.length) { list.appendChild(el("p", "cx-empty", en() ? "No component matches the filter." : "Nenhum componente com esse filtro.")); }
+    rows.forEach(function (c) {
+      var b = el("button", "cx-row" + (c.i === sel.pick ? " on" : ""));
+      b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(c.i === sel.pick));
+      b.appendChild(el("span", "cx-name", c.name));
+      b.appendChild(el("span", "cx-where", sysName(c.sys) + " · " + t(c.where)));
+      var st = el("span", "cx-st"); st.appendChild(el("i", "st st-" + STATE[c.state].c)); st.appendChild(document.createTextNode(t(STATE[c.state]))); b.appendChild(st);
+      b.appendChild(el("span", "cx-p", c.prio));
+      b.addEventListener("click", function () { sel.pick = c.i; renderList(); });
+      list.appendChild(b);
+    });
+    var cur = C.filter(function (c) { return c.i === sel.pick; })[0];
+    if (json) { json.textContent = cur ? cdx(cur) : ""; }
+    if (scope) {
+      var parts = [];
+      if (sel.sys) { parts.push(sysName(sel.sys)); }
+      if (sel.fam) { parts.push(sel.fam); }
+      if (sel.stage !== null) { parts.push((en() ? "Stage " : "Etapa ") + sel.stage); }
+      scope.textContent = parts.length ? (en() ? "Filtered by: " : "Filtrado por: ") + parts.join(" · ") + (en() ? "  (clear)" : "  (limpar)") : "";
+      scope.classList.toggle("on", parts.length > 0);
+    }
+    document.querySelectorAll(".seg").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-f") === sel.state); });
+  }
+  document.querySelectorAll(".seg").forEach(function (b) {
+    b.addEventListener("click", function () { sel.state = b.getAttribute("data-f"); sel.pick = -1; renderList(); paintGraph(); });
+  });
+  var q = document.getElementById("cx-q");
+  if (q) { q.addEventListener("input", function () { sel.q = q.value.trim(); sel.pick = -1; renderList(); }); }
+  if (scope) { scope.addEventListener("click", function () { sel.sys = null; sel.fam = null; sel.stage = null; sel.pick = -1; renderAll(); }); }
+
+  /* ---------- abas do aplicativo ---------- */
+  function showTab(k) {
+    document.querySelectorAll(".tab").forEach(function (b) { var on = b.getAttribute("data-tab") === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+    document.querySelectorAll(".tabpane").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + k); });
+  }
+  document.querySelectorAll(".tab").forEach(function (b) { b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); }); });
+
+  /* ---------- etapas ---------- */
+  var stagesEl = document.getElementById("stages");
+  function renderStages() {
+    if (!stagesEl) { return; }
+    stagesEl.textContent = "";
+    STAGES.forEach(function (s) {
+      var items = C.filter(function (c) { return c.stage === s.n; });
+      var li = el("li", "stage" + (sel.stage === s.n ? " on" : ""));
+      var b = el("button", "stage-btn"); b.type = "button";
+      b.appendChild(el("span", "stage-n", (en() ? "Stage " : "Etapa ") + s.n));
+      b.appendChild(el("span", "stage-t", t(s)));
+      var chips = el("span", "stage-items");
+      var seenN = {}; items.forEach(function (c) { if (seenN[c.name]) { return; } seenN[c.name] = 1; chips.appendChild(el("span", "stage-chip", c.name)); });
+      b.appendChild(chips);
+      b.addEventListener("click", function () {
+        sel.stage = sel.stage === s.n ? null : s.n; sel.sys = null; sel.fam = null; sel.state = "all"; sel.pick = -1; renderAll();
+        if (sel.stage !== null) { showTab("cbom"); }
+      });
+      li.appendChild(b); stagesEl.appendChild(li);
+    });
+  }
+
+  /* ---------- verificador SHA-384 no navegador ---------- */
+  var ta = document.getElementById("vf-text"), exp = document.getElementById("vf-exp"), got = document.getElementById("vf-got"), out = document.getElementById("vf-out");
+  var original = ta ? ta.value : "";
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+  function verify() {
+    if (!ta || !window.crypto || !window.crypto.subtle) { if (out) { out.textContent = en() ? "This browser cannot compute SHA-384 here." : "Este navegador não calcula SHA-384 aqui."; } return; }
+    window.crypto.subtle.digest("SHA-384", new TextEncoder().encode(ta.value)).then(function (d) {
+      var h = hex(d), ok = h === exp.textContent.trim();
+      got.textContent = h; got.classList.toggle("bad", !ok); got.classList.toggle("good", ok);
+      out.className = "vf-out " + (ok ? "good" : "bad");
+      out.textContent = ok ? (en() ? "Intact: PASSED. The hash matches the recorded value." : "Íntegro: APROVADO. O hash confere com o registrado.")
+                           : (en() ? "Altered: FAILED, as expected. One changed byte breaks the hash." : "Alterado: REPROVADO, como esperado. Um byte mudado quebra o hash.");
+    });
+  }
+  var bRun = document.getElementById("vf-run"), bFlip = document.getElementById("vf-flip"), bReset = document.getElementById("vf-reset");
+  if (bRun) { bRun.addEventListener("click", verify); }
+  if (bFlip) { bFlip.addEventListener("click", function () {
+    var v = ta.value, i = v.indexOf("APROVADA"); if (i < 0) { i = Math.floor(v.length / 2); }
+    ta.value = v.slice(0, i) + (v.charAt(i) === "A" ? "4" : "A") + v.slice(i + 1); verify();
+  }); }
+  if (bReset) { bReset.addEventListener("click", function () { ta.value = original; verify(); }); }
+
+  /* ---------- trilho dos capitulos ---------- */
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) { document.documentElement.classList.add("calm"); }
+  var rail = document.querySelectorAll("[data-rail]");
+  if ("IntersectionObserver" in window && rail.length) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { rail.forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-rail") === e.target.id); }); }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll(".chapter").forEach(function (c) { ro.observe(c); });
+  }
+
+
+  /* ---------- demonstracao ao vivo (tour guiado; dados sinteticos) ---------- */
+  var bar = document.getElementById("tour-bar"), stepEl = document.getElementById("tour-step"), txtEl = document.getElementById("tour-text");
+  var bPlay = document.getElementById("tour-play"), bPause = document.getElementById("tour-pause"), bStop = document.getElementById("tour-stop");
+  var STEPS = [
+    { go: "mapa", t: { pt: "O inventário liga cada sistema às famílias de algoritmos. Em dourado, o que é vulnerável à computação quântica.", en: "The inventory links every system to its algorithm families. In gold, what is quantum-vulnerable." },
+      run: function () { sel.sys = null; sel.fam = null; sel.stage = null; sel.state = "all"; sel.q = ""; if (q) { q.value = ""; } renderAll(); } },
+    { go: "mapa", t: { pt: "Pagamentos instantâneos: uma chave RSA-1024 num keystore. É aqui que o problema aparece.", en: "Instant payments: an RSA-1024 key in a keystore. This is where the problem shows up." },
+      run: function () { sel.sys = "pay"; sel.fam = null; sel.pick = -1; renderAll(); } },
+    { go: "mapa", t: { pt: "A família RSA, em todos os sistemas do banco de laboratório.", en: "The RSA family, across every system of the lab bank." },
+      run: function () { sel.sys = null; sel.fam = "RSA"; sel.pick = -1; renderAll(); } },
+    { go: "cbom", t: { pt: "No CBOM, cada achado tem estado de evidência. Filtramos o que ainda é hipótese.", en: "In the CBOM, every finding has an evidence state. We filter what is still a hypothesis." },
+      run: function () { sel.sys = null; sel.fam = null; sel.state = "HYPOTHESIS"; sel.pick = 10; renderAll(); } },
+    { go: "evidencia", t: { pt: "Cada artefato traz SHA-384. Conferido agora, no seu navegador: APROVADO.", en: "Every artifact carries a SHA-384. Checked now, in your browser: PASSED." },
+      run: function () { if (ta) { ta.value = original; } verify(); } },
+    { go: "evidencia", t: { pt: "Um byte alterado e a verificação reprova. É assim que a evidência se defende sozinha.", en: "One byte changed and verification fails. That is how the evidence defends itself." },
+      run: function () { if (bFlip) { bFlip.click(); } } },
+    { go: "etapas", t: { pt: "Os achados viram um roadmap em etapas. A Etapa 0 reúne o que é imediato.", en: "Findings become a staged roadmap. Stage 0 gathers what is immediate." },
+      run: function () { if (ta) { ta.value = original; verify(); } sel.state = "all"; sel.stage = 0; sel.pick = -1; renderAll(); } },
+    { go: "cbom", t: { pt: "No CBOM, só os itens da Etapa 0. Fim da demonstração: tudo rodou no seu navegador, sem enviar nada.", en: "In the CBOM, only Stage 0 items. End of the demo: everything ran in your browser, sending nothing." },
+      run: function () { renderAll(); } }
+  ];
+  var tour = { i: -1, timer: null, paused: false };
+  function showStep() {
+    var s = STEPS[tour.i];
+    stepEl.textContent = (tour.i + 1) + "/" + STEPS.length;
+    txtEl.textContent = t(s.t);
+    showTab(s.go);
+    window.setTimeout(s.run, calm ? 0 : 350);
+  }
+  function next() {
+    if (tour.paused) { return; }
+    tour.i += 1;
+    if (tour.i >= STEPS.length) { endTour(true); return; }
+    showStep();
+    tour.timer = window.setTimeout(next, 6200);
+  }
+  function startTour() {
+    if (!bar) { return; }
+    window.clearTimeout(tour.timer); tour.i = -1; tour.paused = false;
+    document.body.classList.add("touring"); bar.classList.add("on");
+    var appEl = document.getElementById("como-funciona"); if (appEl) { appEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); }
+    bPause.querySelector('[data-lang="pt"]').textContent = "Pausar"; bPause.querySelector('[data-lang="en"]').textContent = "Pause";
+    next();
+  }
+  function endTour(done) {
+    window.clearTimeout(tour.timer); tour.paused = false;
+    if (done) { window.setTimeout(function () { bar.classList.remove("on"); document.body.classList.remove("touring"); }, 5200); }
+    else { bar.classList.remove("on"); document.body.classList.remove("touring"); }
+  }
+  if (bPlay) { bPlay.addEventListener("click", startTour); }
+  if (bStop) { bStop.addEventListener("click", function () { endTour(false); }); }
+  if (bPause) { bPause.addEventListener("click", function () {
+    tour.paused = !tour.paused;
+    bPause.querySelector('[data-lang="pt"]').textContent = tour.paused ? "Continuar" : "Pausar";
+    bPause.querySelector('[data-lang="en"]').textContent = tour.paused ? "Resume" : "Pause";
+    if (tour.paused) { window.clearTimeout(tour.timer); } else { tour.timer = window.setTimeout(next, 1200); }
+  }); }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar && bar.classList.contains("on")) { endTour(false); } });
+
+  function renderAll() { buildGraph(); paintGraph(); renderList(); renderStages(); }
+  window.__qrRender = function () { renderAll(); if (got && got.textContent !== "—") { verify(); } if (tour.i >= 0 && tour.i < STEPS.length && bar.classList.contains("on")) { txtEl.textContent = t(STEPS[tour.i].t); } };
+  renderAll();
+})();
+
 (function () {
   "use strict";
   var META = {
@@ -971,6 +1419,7 @@
     ben.classList.toggle("active", en); ben.setAttribute("aria-pressed", String(en));
     document.getElementById("copy-feedback").textContent = "";
     if (persist) { store(en ? "en" : "pt"); }
+    if (window.__qrRender) { window.__qrRender(); }
   }
 
   function initialLang() {

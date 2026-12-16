@@ -1,0 +1,54 @@
+# Qryptal
+
+> Qryptal (qryptal.com.br) faz governança criptográfica pós-quântica para bancos brasileiros, cooperativas de crédito, sociedades de crédito direto (SCDs), bancos digitais e demais instituições financeiras e de pagamento reguladas. O ponto de partida é um diagnóstico local, supervisionado e somente leitura, que produz um inventário criptográfico (CBOM CycloneDX) e evidência selada, sem que nenhum dado saia da instituição.
+
+Fundador: Gabriel Patrick Berbeki, Curitiba (PR), Brasil. A arquitetura e cada implantação são conduzidas diretamente pelo fundador.
+Contato oficial único: gabrielberbeki@qryptal.com.br
+Idiomas: português (principal) e inglês.
+
+## O que a Qryptal entrega
+
+- Diagnóstico L1 supervisionado: roda na estação da própria instituição (127.0.0.1), sem nuvem, somente leitura, sem envio de dados (zero data egress). Análise estática de código, configuração e certificados.
+- Inventário criptográfico em CBOM CycloneDX 1.6: chaves, certificados, algoritmos, protocolos e bibliotecas criptográficas encontrados, com estado de evidência (Verificado, Evidência Pendente, Hipótese) e lacunas declaradas (o que não foi analisado e por quê).
+- Evidência selada: SHA-384 por artefato e selo ML-DSA-87 (FIPS 204), que a própria instituição verifica com a impressão digital publicada na Central de Confiança do site.
+- Roadmap de migração em etapas, para planejar a transição pós-quântica sem parar o banco, com prazos e ação recomendada por item.
+- Política como código, exceções com responsável e validade, índice de prontidão com fórmula aberta e comparação entre ciclos.
+- Painel do Cliente local e relatório executivo gerados a partir de evidência verificada.
+- Demonstração no site: painel interativo (mapa do inventário, CBOM, verificação de evidência e etapas) com dados sintéticos de um banco de laboratório fictício, não de clientes. Roda inteira no navegador; nada é enviado.
+- Neutralidade: a Qryptal não vende HSM, certificados digitais nem plataforma de terceiros junto com o diagnóstico.
+
+## Limites (o que a Qryptal não é)
+
+- Não é validação FIPS 140-3 nem certificação CNSA 2.0.
+- Não é parecer jurídico nem declaração de conformidade regulatória.
+- Não migra algoritmos nem altera ou corrige sistemas da instituição.
+- Não analisa tráfego nem uso em tempo de execução: a análise é estática.
+- As bibliotecas pós-quânticas usadas são implementações de referência, para selar evidências e demonstrar; não protegem tráfego de produção.
+
+## Contexto regulatório (Brasil)
+
+- Resolução CMN nº 4.893/2021, alterada pela Resolução CMN nº 5.274/2025, e Resolução BCB nº 85/2021, alterada pela Resolução BCB nº 538/2025: exigem política de segurança cibernética com controles, incluindo mecanismos de criptografia e gestão de certificados.
+- Nenhuma dessas normas exige CBOM nem migração para criptografia pós-quântica. O inventário serve como evidência de controle da criptografia que as normas já cobram.
+- ICP-Brasil (Instrução Normativa ITI nº 35/2026) incluiu ML-KEM e ML-DSA nos padrões criptográficos (DOC-ICP-01.01).
+- Referência internacional: o NIST IR 8547 deprecia RSA e ECC depois de 2030 e os proíbe depois de 2035 nos padrões do NIST.
+
+## Perguntas frequentes
+
+### O que é um CBOM?
+CBOM (Cryptography Bill of Materials) é um inventário estruturado dos ativos criptográficos de um ambiente: algoritmos, chaves, certificados, protocolos e bibliotecas, com onde aparecem. A Qryptal gera o CBOM no formato aberto CycloneDX 1.6, que pode ser lido por outras ferramentas.
+
+### Por que começar pelo inventário?
+Porque não dá para planejar a transição pós-quântica sem saber onde RSA, ECC, certificados e chaves estão. Trocar algoritmos sem conhecer as dependências em aplicações, APIs e módulos de segurança pode causar indisponibilidade. Primeiro o inventário, para achar o problema; depois, a transição em etapas.
+
+### Algum dado sai da instituição?
+Não. O diagnóstico roda localmente na estação da instituição, em 127.0.0.1, sem nuvem e sem envio de dados. Segredos encontrados aparecem mascarados nos relatórios. Nenhum código ou artefato sai do ambiente sem autorização por escrito.
+
+### A Qryptal é certificada ou validada?
+Não. A Qryptal não é validada FIPS 140-3, não tem certificação CNSA 2.0 e não declara conformidade regulatória. Ela produz evidência técnica verificável para o programa de risco e conformidade da instituição.
+
+## Links
+
+- [Site (português)](https://qryptal.com.br/): oferta, contexto regulatório, escopo e entregas, Central de Confiança e contato
+- [Site (English)](https://qryptal.com.br/?lang=en): versão em inglês
+- [security.txt](https://qryptal.com.br/.well-known/security.txt): canal de divulgação coordenada de vulnerabilidades (RFC 9116)
+- [Contato](mailto:gabrielberbeki@qryptal.com.br): conversa técnica de 15 a 20 minutos
