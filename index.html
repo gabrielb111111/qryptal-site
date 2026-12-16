@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1h5HUPqcix21nKuw4pt5gKo9Rh+Z1olaO4oi51Vg77I='; script-src 'sha256-Ks+fcUNkKVDlTc1Hx5SH3lVngefDRPO319blTyDmacY='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-sSfk+3RLJl/FpFoodYP2HtnW3RNWps2KQ1OapsAMTyo='; script-src 'sha256-sWsnFTEKReLlEG3bTKd2oXrCEJhIX8jTSBOIGiYkas8='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
-  <meta name="description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
-  <title>Qryptal | Governança criptográfica pós-quântica</title>
+  <meta name="description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
+  <title>Qryptal | Criptografia pós-quântica para bancos no Brasil</title>
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Gabriel Patrick Berbeki" />
   <link rel="canonical" href="https://qryptal.com.br/" />
@@ -15,7 +15,10 @@
   <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/" />
   <link rel="alternate" type="text/plain" title="llms.txt" href="https://qryptal.com.br/llms.txt" />
+  <link rel="icon" href="https://qryptal.com.br/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="https://qryptal.com.br/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://qryptal.com.br/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://qryptal.com.br/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://qryptal.com.br/favicon-32.png" />
   <link rel="apple-touch-icon" href="https://qryptal.com.br/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
@@ -23,15 +26,15 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://qryptal.com.br/" />
-  <meta property="og:title" content="Qryptal | Governança criptográfica pós-quântica" />
-  <meta property="og:description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." />
+  <meta property="og:title" content="Qryptal | Criptografia pós-quântica para bancos no Brasil" />
+  <meta property="og:description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
   <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Qryptal: governança criptográfica pós-quântica, do inventário à migração, com evidência verificável." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Qryptal | Governança criptográfica pós-quântica" />
-  <meta name="twitter:description" content="Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada." />
+  <meta name="twitter:title" content="Qryptal | Criptografia pós-quântica para bancos no Brasil" />
+  <meta name="twitter:description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap em etapas e evidência selada, com execução local." />
   <meta name="twitter:image" content="https://qryptal.com.br/og-qryptal.png" />
   <script type="application/ld+json">
 {
@@ -190,6 +193,8 @@
     }
     .brand-name { font-size: 1.02rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
     .nav-right { display: inline-flex; align-items: center; gap: 10px; }
+    .toplink { color: var(--ink-2); font-size: 0.86rem; font-weight: 500; padding: 8px 6px; }
+    .toplink:hover { color: var(--ink); }
     .lang-box { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 6px; padding: 2px; }
     .lang-btn {
       display: inline-flex; align-items: center; gap: 6px;
@@ -575,6 +580,9 @@
             EN
           </button>
         </div>
+
+        <a href="https://qryptal.com.br/guia/" class="toplink" data-lang="pt">Guia</a>
+        <a href="https://qryptal.com.br/guia/" class="toplink" data-lang="en">Guide (PT)</a>
 
         <a href="#confianca" class="btn-outline" data-lang="pt">Central de Confiança</a>
         <a href="#confianca" class="btn-outline" data-lang="en">Trust Center</a>
@@ -1091,8 +1099,8 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     <p data-lang="pt">&copy; 2026 Qryptal &bull; Segurança Criptográfica &amp; Transição Pós-Quântica</p>
     <p data-lang="en">&copy; 2026 Qryptal &bull; Cryptographic Security &amp; Post-Quantum Transition</p>
     <p class="footer-email">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
-    <p class="footer-note" data-lang="pt">Este site não usa cookies, rastreadores nem formulários. <a href="#privacidade">Privacidade</a> &bull; <a href="#sobre">Sobre</a> &bull; Vulnerabilidades: <a href="/.well-known/security.txt">security.txt</a></p>
-    <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. <a href="#privacidade">Privacy</a> &bull; <a href="#sobre">About</a> &bull; Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a></p>
+    <p class="footer-note" data-lang="pt">Este site não usa cookies, rastreadores nem formulários. <a href="#privacidade">Privacidade</a> &bull; <a href="#sobre">Sobre</a> &bull; Vulnerabilidades: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/guia/">Guia de transição pós-quântica</a></p>
+    <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. <a href="#privacidade">Privacy</a> &bull; <a href="#sobre">About</a> &bull; Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/guia/">Post-quantum transition guide (Portuguese)</a></p>
   </footer>
 
   <script>
@@ -1397,8 +1405,8 @@ Limites: análise estática L1; não é validação FIPS 140-3.
 (function () {
   "use strict";
   var META = {
-    pt: { title: "Qryptal | Governança criptográfica pós-quântica",
-          desc: "Plataforma local de governança criptográfica pós-quântica para bancos: inventário (CBOM), política, roadmap de migração e evidência selada. LGPD, CMN 4.893 e ICP-Brasil." },
+    pt: { title: "Qryptal | Criptografia pós-quântica para bancos no Brasil",
+          desc: "Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." },
     en: { title: "Qryptal | Post-quantum cryptographic governance",
           desc: "On-premises post-quantum cryptographic governance for banks: CBOM inventory, policy as code, migration roadmap, and sealed evidence. NIST IR 8547 and CNSA 2.0." }
   };

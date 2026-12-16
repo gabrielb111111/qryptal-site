@@ -13,6 +13,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://qryptal.com.br/?lang=en"/>
   </url>
   <url>
+    <loc>https://qryptal.com.br/guia/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://qryptal.com.br/llms.txt</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
