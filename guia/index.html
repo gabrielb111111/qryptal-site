@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-cskhhXGMi5LlXlxtdEjwAVN+kp2PCK6uF1SINRnecFs='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#07090F" />
+  <title>Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal</title>
+  <meta name="description" content="Guia gratuito: o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje sobre criptografia, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Gabriel Patrick Berbeki" />
+  <link rel="canonical" href="https://qryptal.com.br/guia/" />
+  <link rel="icon" href="https://qryptal.com.br/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="https://qryptal.com.br/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://qryptal.com.br/icon-192.png" />
+  <link rel="apple-touch-icon" href="https://qryptal.com.br/apple-touch-icon.png" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Qryptal" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content="https://qryptal.com.br/guia/" />
+  <meta property="og:title" content="Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal" />
+  <meta property="og:description" content="Guia gratuito: o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje sobre criptografia, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
+  <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Transição pós-quântica no sistema financeiro brasileiro: o que as normas exigem hoje e por onde começar",
+   "inLanguage": "pt-BR",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@type": "Person",
+    "name": "Gabriel Patrick Berbeki",
+    "url": "https://qryptal.com.br/#fundador"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Qryptal",
+    "url": "https://qryptal.com.br/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://qryptal.com.br/apple-touch-icon.png"
+    }
+   },
+   "mainEntityOfPage": "https://qryptal.com.br/guia/",
+   "image": "https://qryptal.com.br/og-qryptal.png",
+   "about": [
+    "criptografia pós-quântica",
+    "CBOM",
+    "Resolução CMN 4.893",
+    "Resolução BCB 85",
+    "ICP-Brasil",
+    "NIST IR 8547",
+    "HNDL"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Meu banco é obrigado a migrar agora para criptografia pós-quântica?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. Hoje nenhuma norma brasileira exige a migração. As normas exigem controle da criptografia em uso, e o calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Por que começar pelo inventário criptográfico?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Porque não dá para planejar a transição sem saber onde RSA, ECC, certificados e chaves estão. Primeiro o inventário, para achar o problema; depois, a transição em etapas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Precisamos enviar código ou dados para fora para fazer o inventário?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não precisa. A análise pode rodar localmente, na estação da própria instituição, sem nuvem e sem envio de dados."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Comprar um HSM ou certificados novos resolve a transição pós-quântica?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não sozinho. HSM e certificados são parte da solução, mas sem inventário não se sabe onde trocar, em que ordem e com qual impacto."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <style>
+    @font-face { font-family: "Inter"; src: url("/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    :root { --bg: #07090F; --surface: #0C1018; --surface-2: #111722; --cyan: #38BDF8; --gold: #D4AF37; --gold-hover: #E3C14B;
+      --ink: #F4F6F8; --ink-2: #CBD3DD; --muted: #96A3B4; --dim: #8592A6; --line: rgba(148, 163, 184, 0.13); --line-2: rgba(148, 163, 184, 0.24);
+      --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink-2); font-family: var(--sans); font-size: 1.04rem; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    a { color: var(--gold); text-underline-offset: 3px; }
+    strong { color: var(--ink); font-weight: 600; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 600; }
+    .q-box { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(56,189,248,.1); font-weight: 700; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-gold { display: inline-flex; background: var(--gold); color: #07090F; border-radius: 6px; padding: 9px 14px; font: 600 .84rem/1.2 var(--sans); text-decoration: none; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 72px; }
+    .toc { position: sticky; top: 32px; align-self: start; padding-top: 64px; font-size: .86rem; }
+    .toc p { font: 600 .72rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .toc ol { list-style: none; padding-left: 0; border-left: 1px solid var(--line-2); }
+    .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); text-decoration: none; }
+    .toc li a:hover { color: var(--ink); }
+    article { padding: 64px 0 96px; max-width: 760px; }
+    .kicker { font: 600 .72rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); font-weight: 600; margin-bottom: 20px; }
+    .meta { font-size: .86rem; color: var(--dim); margin-bottom: 36px; }
+    h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); font-weight: 600; margin: 64px 0 16px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+    h3 { font-size: 1.05rem; color: var(--ink); font-weight: 600; margin: 28px 0 8px; }
+    p { margin-bottom: 16px; }
+    .summary { border-left: 2px solid var(--gold); padding: 4px 0 4px 22px; margin: 8px 0 8px; }
+    .summary li { margin-bottom: 8px; }
+    ul, ol { padding-left: 20px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: .94rem; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+    th { color: var(--ink); font-weight: 600; width: 34%; }
+    .steps { list-style: none; padding: 0; counter-reset: s; }
+    .steps li { counter-increment: s; position: relative; padding: 14px 0 14px 46px; border-top: 1px solid var(--line); margin: 0; }
+    .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 15px; font: 500 .8rem/1.6 var(--mono); color: var(--gold); }
+    .note { font-size: .88rem; color: var(--dim); font-style: italic; }
+    .cta { margin-top: 56px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .cta h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+    dl dt { color: var(--ink); font-weight: 600; margin-top: 14px; }
+    dl dd { margin: 2px 0 0; }
+    footer { border-top: 1px solid var(--line); }
+    footer .in { max-width: 1120px; margin: 0 auto; padding: 32px; font-size: .84rem; color: var(--muted); }
+    .ftmail { font-family: var(--mono); color: var(--ink-2); }
+    a:focus-visible, .btn-gold:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { position: static; padding-top: 32px; } article { padding-top: 32px; } }
+    @media (max-width: 600px) { .nav, .wrap, footer .in { padding-left: 20px; padding-right: 20px; } th { width: 40%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="https://qryptal.com.br/"><span class="q-box">Q</span>Qryptal</a>
+      <a class="btn-gold" href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Conversa%20t%C3%A9cnica%20sobre%20o%20guia">Conversa técnica</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="Neste guia">
+      <p>Neste guia</p>
+      <ol>
+        <li><a href="#resumo">Resumo</a></li>
+        <li><a href="#por-que-agora">Por que agora</a></li>
+        <li><a href="#o-que-exigem">O que as normas exigem</a></li>
+        <li><a href="#o-que-nao-exigem">O que elas não exigem</a></li>
+        <li><a href="#por-onde-comecar">Por onde começar</a></li>
+        <li><a href="#etapas">Roteiro em etapas</a></li>
+        <li><a href="#checklist">Checklist para o time</a></li>
+        <li><a href="#glossario">Glossário</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+        <li><a href="#fontes">Fontes</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <p class="kicker">Guia Qryptal · Sistema financeiro brasileiro</p>
+      <h1>Transição pós-quântica no sistema financeiro brasileiro: o que as normas exigem hoje e por onde começar</h1>
+      <p class="meta">Por Gabriel Patrick Berbeki, fundador da Qryptal · Atualizado em 16/12/2026</p>
+
+      <h2 id="resumo">Resumo</h2>
+      <ul class="summary">
+        <li>Dados protegidos hoje por RSA e ECC podem ser copiados agora e decifrados no futuro, quando existir computador quântico capaz disso. É o risco chamado <strong>HNDL</strong> (Harvest Now, Decrypt Later).</li>
+        <li>O <strong>NIST IR 8547</strong>, publicado em versão final em 27/10/2026, deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035 nos padrões do NIST.</li>
+        <li>No Brasil, a <strong>CMN 4.893</strong>, a <strong>BCB 85</strong> e a <strong>LGPD</strong> já cobram controles de segurança, incluindo criptografia. A <strong>ICP-Brasil</strong> já incluiu ML-DSA e ML-KEM nos seus padrões.</li>
+        <li>Nenhuma norma brasileira exige hoje migração para criptografia pós-quântica nem um inventário criptográfico (CBOM).</li>
+        <li>O primeiro passo seguro é o <strong>inventário</strong>: saber onde estão chaves, certificados e algoritmos antes de trocar qualquer coisa.</li>
+      </ul>
+
+      <h2 id="por-que-agora">Por que agora</h2>
+      <p>Um computador quântico de grande porte conseguiria quebrar os algoritmos de chave pública mais usados hoje, como RSA, ECDSA e ECDH. Esse computador ainda não existe, mas o risco já começou: quem captura tráfego e arquivos cifrados hoje pode guardá-los e decifrá-los depois. Para dados com longo horizonte de sigilo, como dados de clientes, contratos e registros financeiros, o problema é atual.</p>
+      <p>Em 27/10/2026, o NIST publicou a versão final do relatório <strong>NIST IR 8547</strong> (Transition to Post-Quantum Cryptography Standards). Ele define que os algoritmos de chave pública vulneráveis ficam <strong>depreciados depois de 2030</strong> e <strong>proibidos depois de 2035</strong> nos padrões do NIST, inclusive tamanhos de chave hoje considerados fortes, como RSA-3072 e P-256. Os substitutos já estão padronizados: <strong>ML-KEM</strong> (FIPS 203) para troca de chaves, e <strong>ML-DSA</strong> (FIPS 204) e <strong>SLH-DSA</strong> (FIPS 205) para assinaturas.</p>
+      <p>O próprio NIST lembra que transições criptográficas anteriores levaram de 10 a 20 anos. Para um banco, 2030 está perto.</p>
+      <p>Nos Estados Unidos, a Executive Order 14412 e o memorando OMB M-26-15 obrigam sistemas federais de alto valor a usar troca de chaves pós-quântica até 31/12/2030. Instituições brasileiras com contrapartes, fornecedores ou operações nos EUA devem acompanhar esses prazos.</p>
+
+      <h2 id="o-que-exigem">O que as normas brasileiras exigem hoje</h2>
+      <table>
+        <tr><th>LGPD · Lei nº 13.709/2018</th><td>O art. 46 exige medidas de segurança técnicas e administrativas para proteger dados pessoais. Dados com retenção longa protegidos por RSA ou ECC são o ponto de exposição HNDL.</td></tr>
+        <tr><th>Resolução CMN nº 4.893/2021</th><td>Política de segurança cibernética para instituições financeiras. Alterada pela Resolução CMN nº 5.274, de 18/12/2025, que incluiu mecanismos de criptografia entre os controles mínimos da política.</td></tr>
+        <tr><th>Resolução BCB nº 85/2021</th><td>Regra equivalente para instituições de pagamento, alterada pela Resolução BCB nº 538/2025. Bancos digitais seguem a CMN 4.893 ou a BCB 85, conforme a licença.</td></tr>
+        <tr><th>ICP-Brasil · IN ITI nº 35/2026</th><td>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Certificados e assinaturas usados por bancos, Pix e governo passam a ter caminho pós-quântico definido no país.</td></tr>
+        <tr><th>Banco Central · Pix</th><td>O tema está em estudo. Em 2022, um estudo com participação do Banco Central analisou a viabilidade de criptografia pós-quântica no Pix.</td></tr>
+      </table>
+
+      <h2 id="o-que-nao-exigem">O que elas não exigem</h2>
+      <p>Hoje, nenhuma dessas normas exige migração para criptografia pós-quântica, um prazo para essa migração ou um inventário criptográfico em formato CBOM. Quem disser o contrário está exagerando.</p>
+      <p>O que as normas cobram é <strong>controle documentado</strong> da criptografia que a instituição já usa. Um inventário criptográfico serve exatamente para isso: é evidência de controle hoje e a base para planejar a transição amanhã.</p>
+
+      <h2 id="por-onde-comecar">Por onde começar</h2>
+      <p>Trocar algoritmos sem conhecer as dependências em aplicações, APIs, mensageria e módulos de segurança causa indisponibilidade. A ordem segura é:</p>
+      <ol class="steps">
+        <li><strong>Inventariar.</strong> Levantar onde aparecem chaves, certificados, protocolos e bibliotecas criptográficas: código, configuração, certificados e keystores. O formato aberto recomendado é o CBOM CycloneDX 1.6.</li>
+        <li><strong>Classificar.</strong> Ligar cada achado ao sistema e à camada operacional (credenciais, liquidação, transação financeira, registros) e ao tempo de retenção do dado.</li>
+        <li><strong>Separar o que é fato do que é suposição.</strong> Marcar cada achado como verificado, com evidência pendente ou hipótese, e declarar o que não foi analisado.</li>
+        <li><strong>Priorizar em etapas.</strong> Transformar os achados num roteiro com prazo e ação por item, começando pelo que é fraco hoje.</li>
+        <li><strong>Validar em laboratório.</strong> Testar troca de chaves híbrida (por exemplo, X25519 + ML-KEM-768) e assinaturas ML-DSA num ambiente controlado, medindo tamanho de mensagens e latência, antes de qualquer mudança em produção.</li>
+      </ol>
+
+      <h2 id="etapas">Roteiro em etapas</h2>
+      <table>
+        <tr><th>Etapa 0 · Imediato</th><td>O que já é fraco hoje, sem relação com computação quântica: RSA-1024, SHA-1, protocolos legados e segredos expostos em código.</td></tr>
+        <tr><th>Etapa 1 · Exposição HNDL</th><td>Troca de chaves e cifragem de dados com retenção longa: TLS, VPN, mensageria entre sistemas e backups.</td></tr>
+        <tr><th>Etapa 2 · Assinaturas e PKI</th><td>Certificados, assinatura de tokens, lotes e documentos, alinhados à ICP-Brasil e ao ML-DSA.</td></tr>
+        <tr><th>Etapa 3 · Nível CNSA 2.0</th><td>Parâmetros mais fortes (ML-KEM-1024, ML-DSA-87) onde o risco ou a contraparte exigirem.</td></tr>
+      </table>
+      <p class="note">A criptografia simétrica com chaves adequadas, como AES-256, e os hashes SHA-2 e SHA-3 continuam em uso. O foco da transição é a criptografia de chave pública.</p>
+
+      <h2 id="checklist">Checklist para o time de segurança</h2>
+      <ol>
+        <li>Sabemos quais sistemas usam RSA, ECDSA ou ECDH, e onde?</li>
+        <li>Temos a lista de certificados, com algoritmo, tamanho de chave e validade?</li>
+        <li>Sabemos quais dados precisam continuar sigilosos depois de 2030?</li>
+        <li>Existe RSA-1024, SHA-1 ou protocolo legado ainda em uso?</li>
+        <li>Nossos fornecedores de HSM, bibliotecas e certificados têm plano pós-quântico com data?</li>
+        <li>Conseguimos provar ao auditor como a criptografia é controlada, com evidência e não só com política escrita?</li>
+        <li>Temos um ambiente de laboratório para testar troca de chaves híbrida sem tocar a produção?</li>
+        <li>Quem é o responsável interno pela transição, e qual é o prazo?</li>
+      </ol>
+
+      <h2 id="glossario">Glossário</h2>
+      <dl>
+        <dt>CBOM</dt><dd>Cryptography Bill of Materials: inventário estruturado dos ativos criptográficos de um ambiente (algoritmos, chaves, certificados, protocolos e bibliotecas), com onde aparecem.</dd>
+        <dt>HNDL</dt><dd>Harvest Now, Decrypt Later: capturar dados cifrados hoje para decifrá-los quando houver computador quântico capaz.</dd>
+        <dt>ML-KEM</dt><dd>Mecanismo pós-quântico de troca de chaves, padronizado no FIPS 203.</dd>
+        <dt>ML-DSA e SLH-DSA</dt><dd>Algoritmos pós-quânticos de assinatura digital, padronizados nos FIPS 204 e 205.</dd>
+        <dt>Híbrido</dt><dd>Uso conjunto de um algoritmo clássico e um pós-quântico durante a transição, para manter compatibilidade e segurança.</dd>
+      </dl>
+
+      <h2 id="perguntas">Perguntas frequentes</h2>
+      <h3>Meu banco é obrigado a migrar agora?</h3>
+      <p>Não. Hoje nenhuma norma brasileira exige a migração. As normas exigem controle da criptografia em uso, e o calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030.</p>
+      <h3>Por que começar pelo inventário?</h3>
+      <p>Porque não dá para planejar a transição sem saber onde RSA, ECC, certificados e chaves estão. Primeiro o inventário, para achar o problema; depois, a transição em etapas.</p>
+      <h3>Precisamos enviar código ou dados para fora para fazer o inventário?</h3>
+      <p>Não precisa. A análise pode rodar localmente, na estação da própria instituição, sem nuvem e sem envio de dados.</p>
+      <h3>Comprar um HSM ou certificados novos resolve?</h3>
+      <p>Não sozinho. HSM e certificados são parte da solução, mas sem inventário não se sabe onde trocar, em que ordem e com qual impacto.</p>
+
+      <h2 id="fontes">Fontes</h2>
+      <ul>
+        <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards (versão final, 2026): <a href="https://csrc.nist.gov/pubs/ir/8547/final">csrc.nist.gov/pubs/ir/8547/final</a></li>
+        <li>Lei nº 13.709/2018 (LGPD): <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">planalto.gov.br</a></li>
+        <li>Resoluções CMN e BCB citadas: <a href="https://www.bcb.gov.br/estabilidadefinanceira/buscanormas">busca de normas do Banco Central</a></li>
+        <li>ICP-Brasil e Instruções Normativas do ITI: <a href="https://www.gov.br/iti/pt-br">gov.br/iti</a></li>
+      </ul>
+      <p class="note">Material informativo, com base nas normas e publicações citadas até a data de atualização. Não é parecer jurídico nem declaração de conformidade regulatória.</p>
+
+      <div class="cta">
+        <h2>Quer saber onde o seu ambiente está?</h2>
+        <p>A Qryptal faz um diagnóstico local, supervisionado e somente leitura: inventário criptográfico em CBOM CycloneDX 1.6, roteiro em etapas e evidência selada que o seu time verifica. Nenhum dado sai da instituição. Não é validação FIPS 140-3 nem certificação CNSA 2.0.</p>
+        <p><a class="btn-gold" href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Conversa%20t%C3%A9cnica%20sobre%20o%20guia">Agendar conversa técnica (15–20 min)</a></p>
+        <p class="note">Ou veja como funciona no <a href="https://qryptal.com.br/">site da Qryptal</a>, com uma demonstração interativa com dados sintéticos de laboratório.</p>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <div class="in">
+      <p>&copy; 2026 Qryptal &bull; Segurança Criptográfica &amp; Transição Pós-Quântica</p>
+      <p class="ftmail">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
+    </div>
+  </footer>
+</body>
+</html>
