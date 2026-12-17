@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SnKYGnwxHdXHbEKNzoNKrX9VUT9ohi7KZpLnm0IKi/4='; script-src 'sha256-0AzUGTHEGEQZq9jvDNH2KgQ8z505bYBtKSEKONAFGLw='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-uPCWynwvfrhUm9yV7XuJskHtznGTmV5GOiCUG32QTnc='; script-src 'sha256-9MPP8stgBwZ5LM4+y6VGdkbDPfYIrbJck03ajqeZ1hU='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
@@ -609,7 +609,7 @@
     .l1-faixa.js .l1-caso { opacity: 0; pointer-events: none; }
     .l1-faixa.js .l1-caso.is-on { opacity: 1; pointer-events: auto; }
     .l1-faixa.js .l1-caso.is-leaving { opacity: 0; }
-    .l1-palco { display: block; width: 100%; height: 190px; margin-top: 18px; border-top: 1px solid var(--line); }
+    .l1-palco { display: block; width: 100%; height: 236px; margin-top: 18px; border-top: 1px solid var(--line); }
     .l1-c { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .l1-c code { font: inherit; background: none; padding: 0; overflow-wrap: anywhere; }
     .l1-path { color: var(--muted); }
@@ -660,7 +660,7 @@
       .l1-lbl { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; display: block; font: 600 0.64rem/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); }
       .l1-prog { display: none; }
     }
-    @media (max-width: 760px) { .l1-palco { height: 230px; } }
+    @media (max-width: 760px) { .l1-palco { height: 250px; } }
     @media (max-width: 560px) {
       .l1-grid { grid-template-columns: 1fr; }
       .l1-code { white-space: normal; }
@@ -691,9 +691,9 @@
     }
     .btn-gold:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #07090F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     a.inline:focus-visible { outline: none; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
-    .brand:focus-visible { outline: none; text-decoration: none; }
-    .brand:focus-visible .brand-name { text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-    .brand:focus-visible .q-box { background: rgba(56, 189, 248, 0.28); }
+    /* Logo Qryptal: so a palavra e o simbolo, sem risco embaixo nem contorno em nenhum estado (pedido do Gabriel). */
+    .brand, .brand:hover, .brand:focus, .brand:focus-visible, .brand:active { outline: none !important; box-shadow: none !important; text-decoration: none !important; border: 0; }
+    .brand .brand-name, .brand:focus .brand-name, .brand:focus-visible .brand-name, .brand:hover .brand-name { text-decoration: none !important; }
     .lang-btn:focus-visible, .tab:focus-visible, .seg:focus-visible { color: var(--ink); }
     .cx-row:focus-visible, .stage-btn:focus-visible { outline: none; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--cyan); }
     .l1-dot:focus-visible { outline: none; }
@@ -1793,7 +1793,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   "use strict";
   /* Palco 3D da faixa L1: mapa em perspectiva do inventario dos 4 exemplos (mesmos dados do HTML, saida real do motor
      L1 sobre arquivos sinteticos de laboratorio). Ensina o fluxo, em sincronia com a faixa:
-     ativo encontrado (cinza) -> classificado vulneravel a quantico (dourado, como na legenda do Painel do Cliente)
+     varredura somente leitura -> ativo encontrado sobe do piso (cinza) -> classificado vulneravel a quantico (dourado, como na legenda do Painel do Cliente)
      -> alvo pos-quantico recomendado pelo motor (ciano) -> evidencia selada SHA-384 no CBOM.
      Decorativo para leitores de tela (o mesmo conteudo esta no HTML). Sem rede, sem entrada de dados.
      Celular: quadro parado, redesenhado so quando o exemplo muda. Movimento reduzido: mapa completo, parado. */
@@ -1855,27 +1855,28 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   function pos(u, z) {
     var k = 1 / (1 + z * 1.7);
     var x0 = 24 + (W - 48) * u;
-    return { x: vx + (x0 - vx) * (0.42 + 0.58 * k), y: H * 0.97 - (1 - k) * H * 1.05, k: k };
+    return { x: vx + (x0 - vx) * (0.42 + 0.58 * k), y: H * 0.95 - (1 - k) * H * 0.98, k: k };
   }
-  function linha(a, b, rgb, al, w, dash) {
+  function linha(a, b, rgb, al, w) {
     if (al <= 0.004) { return; }
     ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
     ctx.lineWidth = w || 1;
-    ctx.setLineDash(dash || []);
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    ctx.setLineDash([]);
+  }
+  function bez(a, c, b, q) {
+    var m = 1 - q;
+    return { x: m * m * a.x + 2 * m * q * c.x + q * q * b.x, y: m * m * a.y + 2 * m * q * c.y + q * q * b.y };
   }
   function curva(a, b, alt, rgb, al, w, f) {
-    if (al <= 0.004 || f <= 0) { return; }
-    var mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - alt;
+    if (al <= 0.004 || f <= 0) { return null; }
+    var c = { x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - alt };
     ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
     ctx.lineWidth = w;
     ctx.beginPath(); ctx.moveTo(a.x, a.y);
-    var q = clamp(f), x1 = a.x + (mx - a.x) * q, y1 = a.y + (my - a.y) * q;
-    var x2 = (1 - q) * (1 - q) * a.x + 2 * (1 - q) * q * mx + q * q * b.x;
-    var y2 = (1 - q) * (1 - q) * a.y + 2 * (1 - q) * q * my + q * q * b.y;
-    ctx.quadraticCurveTo(x1, y1, x2, y2); ctx.stroke();
-    return { x: x2, y: y2 };
+    var n = 24, q = clamp(f);
+    for (var j = 1; j <= n; j++) { var pt = bez(a, c, b, q * j / n); ctx.lineTo(pt.x, pt.y); }
+    ctx.stroke();
+    return { c: c, ponta: bez(a, c, b, q) };
   }
   function brilho(p, r, rgb, al) {
     if (al <= 0.004) { return; }
@@ -1883,24 +1884,50 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     g.addColorStop(0, "rgba(" + rgb + "," + al.toFixed(3) + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
   }
-  function forma(p, tipo, r, rgb, al, cheio) {
-    ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
-    ctx.fillStyle = "rgba(" + rgb + "," + (al * 0.18).toFixed(3) + ")";
-    ctx.lineWidth = 1.4;
+  /* contorno da base de cada tipo de ativo, visto de cima e achatado pela perspectiva do piso */
+  function base(tipo) {
+    var v = [], i, a;
+    if (tipo === "chave") { return [[0, -1], [1, 0], [0, 1], [-1, 0]]; }
+    if (tipo === "cert") { return [[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]]; }
+    for (i = 0; i < 6; i++) { a = i * 1.0472; v.push([Math.cos(a), Math.sin(a)]); }
+    return v;
+  }
+  function caminho(pts) {
     ctx.beginPath();
-    if (tipo === "chave") {
-      ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x + r, p.y); ctx.lineTo(p.x, p.y + r); ctx.lineTo(p.x - r, p.y); ctx.closePath();
-    } else if (tipo === "cert") {
-      var s = r * 0.82; ctx.rect(p.x - s, p.y - s, s * 2, s * 2);
-    } else {
-      for (var i = 0; i < 6; i++) {
-        var a = i * 1.0472 + 0.5236, x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r;
-        if (i === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
-      }
-      ctx.closePath();
+    for (var i = 0; i < pts.length; i++) { if (i === 0) { ctx.moveTo(pts[i].x, pts[i].y); } else { ctx.lineTo(pts[i].x, pts[i].y); } }
+    ctx.closePath();
+  }
+  /* ativo como prisma que sobe do piso quando o motor o encontra; altura = quanto ja foi lido */
+  function prisma(P, tipo, r, h, rgb, al) {
+    var v = base(tipo), achata = 0.42, baixo = [], cima = [], i;
+    for (i = 0; i < v.length; i++) {
+      baixo.push({ x: P.x + v[i][0] * r, y: P.y + v[i][1] * r * achata });
+      cima.push({ x: P.x + v[i][0] * r, y: P.y + v[i][1] * r * achata - h });
     }
-    if (cheio) { ctx.fill(); }
-    ctx.stroke();
+    /* sombra no piso */
+    ctx.fillStyle = "rgba(0,0,0," + (0.35 * al).toFixed(3) + ")";
+    ctx.beginPath(); ctx.ellipse(P.x + 3, P.y + 2, r * 1.25, r * 0.5, 0, 0, 6.2832); ctx.fill();
+    if (h > 0.5) {
+      /* faces laterais visiveis (as de frente), mais escuras para dar volume */
+      for (i = 0; i < v.length; i++) {
+        var j = (i + 1) % v.length;
+        if (v[i][1] + v[j][1] < -0.05) { continue; }
+        var luz = 0.16 + 0.22 * clamp((v[i][0] + v[j][0] + 2) / 4);
+        caminho([baixo[i], baixo[j], cima[j], cima[i]]);
+        ctx.fillStyle = "rgba(" + rgb + "," + (luz * al).toFixed(3) + ")"; ctx.fill();
+        ctx.strokeStyle = "rgba(" + rgb + "," + (0.55 * al).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.stroke();
+      }
+    } else {
+      caminho(baixo);
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = "rgba(" + rgb + "," + (0.45 * al).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.setLineDash([]);
+      return { x: P.x, y: P.y };
+    }
+    caminho(cima);
+    ctx.fillStyle = "rgba(" + rgb + "," + (0.42 * al).toFixed(3) + ")"; ctx.fill();
+    ctx.strokeStyle = "rgba(" + rgb + "," + (0.95 * al).toFixed(3) + ")"; ctx.lineWidth = 1.3; ctx.stroke();
+    return { x: P.x, y: P.y - h };
   }
   function texto(s, x, y, rgb, al, px, alin, peso) {
     if (al <= 0.01) { return; }
@@ -1909,15 +1936,29 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     ctx.fillStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
     ctx.fillText(s, x, y);
   }
-
-  /* estado visual de cada ativo: 0 inventariado, 1 classificado vulneravel, 2 alvo pos-quantico, 3 selado */
-  function fase(i, e) {
-    if (i < e.cur || (e.calm && i === e.cur)) { return { v: 1, a: 1, s: 1, ativo: false }; }
-    if (i > e.cur) { return { v: 0, a: 0, s: 0, ativo: false }; }
-    var t = e.completo ? 99 : e.clock;
-    return { v: win(t, T.cls, T.cls + 0.5), a: win(t, T.alvo, T.alvo + 0.6), s: win(t, T.selo, T.selo + 0.9), ativo: true, t: t };
+  /* etiqueta com fundo escuro, para o nome do algoritmo nao se perder sobre o piso */
+  function etiqueta(s, x, y, rgb, al, px) {
+    if (al <= 0.01) { return; }
+    ctx.font = "600 " + px.toFixed(1) + "px " + MONO;
+    var w = ctx.measureText(s).width + 10, hh = px + 6;
+    ctx.fillStyle = "rgba(7,9,15," + (0.78 * al).toFixed(3) + ")";
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x - w / 2, y - px - 2, w, hh, 4); } else { ctx.rect(x - w / 2, y - px - 2, w, hh); }
+    ctx.fill();
+    ctx.strokeStyle = "rgba(" + rgb + "," + (0.35 * al).toFixed(3) + ")"; ctx.lineWidth = 1; ctx.stroke();
+    texto(s, x, y, rgb, al, px, "center", 600);
   }
 
+  /* estado visual de cada ativo: subida (lido), classificado vulneravel, alvo pos-quantico, selado */
+  function fase(i, e) {
+    if (i < e.cur || (e.calm && i === e.cur)) { return { h: 1, v: 1, a: 1, s: 1, ativo: false }; }
+    if (i > e.cur) { return { h: 0, v: 0, a: 0, s: 0, ativo: false }; }
+    var t = e.completo ? 99 : e.clock;
+    return { h: win(t, T.hit - 0.7, T.hit + 0.2), v: win(t, T.cls, T.cls + 0.5), a: win(t, T.alvo, T.alvo + 0.6),
+             s: win(t, T.selo, T.selo + 0.9), ativo: true, t: t };
+  }
+
+  var seladosAntes = -1, carimbo = -9;
   function desenhar(agora) {
     var e = box.__estado();
     var L = lang();
@@ -1925,54 +1966,104 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     vx = W / 2 + (e.ativo && !leve ? Math.sin(t * 0.18) * W * 0.05 : 0);
     ctx.clearRect(0, 0, W, H);
 
-    /* piso em perspectiva */
-    for (var g = 0; g <= 16; g++) { linha(pos(g / 16, -0.12), pos(g / 16, 1.5), CYAN, 0.07, 1); }
+    /* horizonte e piso em perspectiva, que somem na distancia */
+    var hz = pos(0.5, 1.5).y;
+    var gh = ctx.createLinearGradient(0, hz - 26, 0, hz + 30);
+    gh.addColorStop(0, "rgba(" + CYAN + ",0)"); gh.addColorStop(0.5, "rgba(" + CYAN + ",0.07)"); gh.addColorStop(1, "rgba(" + CYAN + ",0)");
+    ctx.fillStyle = gh; ctx.fillRect(0, hz - 26, W, 56);
+    for (var g = 0; g <= 16; g++) {
+      var g0 = pos(g / 16, -0.12), g1 = pos(g / 16, 1.5), gl = ctx.createLinearGradient(g0.x, g0.y, g1.x, g1.y);
+      gl.addColorStop(0, "rgba(" + CYAN + ",0.15)"); gl.addColorStop(1, "rgba(" + CYAN + ",0)");
+      ctx.strokeStyle = gl; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(g0.x, g0.y); ctx.lineTo(g1.x, g1.y); ctx.stroke();
+    }
     var zs = [-0.12, 0.08, 0.3, 0.56, 0.88, 1.25];
-    for (var z = 0; z < zs.length; z++) { linha(pos(-0.02, zs[z]), pos(1.02, zs[z]), CYAN, 0.1 - z * 0.012, 1); }
+    for (var z = 0; z < zs.length; z++) { linha(pos(-0.02, zs[z]), pos(1.02, zs[z]), CYAN, 0.12 - z * 0.018, 1); }
 
-    var SL = leve ? SELO_M : SELO, S = pos(SL.u, SL.z), selados = 0;
-    for (var i = 0; i < N; i++) { var f0 = fase(i, e); if (f0.s >= 1) { selados++; } }
+    var SL = leve ? SELO_M : SELO, S = pos(SL.u, SL.z), selados = 0, i, A, f, Q, P;
+    for (i = 0; i < N; i++) { if (fase(i, e).s >= 1) { selados++; } }
+    if (seladosAntes >= 0 && selados > seladosAntes) { carimbo = t; }
+    seladosAntes = selados;
 
-    /* fios de evidencia: cada ativo com alvo definido entra no CBOM e no selo SHA-384 */
-    for (i = 0; i < N; i++) {
-      var A = ATIVOS[i], f = fase(i, e), Q = leve ? A.pm : A.p, P = pos(Q.u, Q.z);
-      if (f.s > 0) {
-        var ponta = curva(P, S, 18 + i * 4, CYAN, 0.38 * (f.ativo ? 1 : 0.6), 1, f.s);
-        if (f.ativo && f.s < 1 && ponta) { brilho(ponta, 9, CYAN, 0.7); }
+    /* varredura: o motor le o piso da esquerda ate o arquivo do exemplo atual (somente leitura) */
+    if (e.cur < N) {
+      var fc = fase(e.cur, e);
+      if (fc.ativo && fc.t < T.hit + 0.25) {
+        var Qc = leve ? ATIVOS[e.cur].pm : ATIVOS[e.cur].p, uu = Qc.u * win(fc.t, 0.15, T.hit);
+        var b0 = pos(uu, 0), b1 = pos(uu, 1.4), fora = 1 - win(fc.t, T.hit, T.hit + 0.25);
+        var alto = leve ? 46 : 70, cortina = ctx.createLinearGradient(0, b0.y, 0, b0.y - alto);
+        cortina.addColorStop(0, "rgba(" + CYAN + "," + (0.26 * fora).toFixed(3) + ")"); cortina.addColorStop(1, "rgba(" + CYAN + ",0)");
+        ctx.fillStyle = cortina;
+        ctx.beginPath(); ctx.moveTo(b0.x, b0.y); ctx.lineTo(b1.x, b1.y); ctx.lineTo(b1.x, b1.y - alto * b1.k); ctx.lineTo(b0.x, b0.y - alto * b0.k); ctx.closePath(); ctx.fill();
+        linha({ x: b0.x, y: b0.y - alto * b0.k }, { x: b1.x, y: b1.y - alto * b1.k }, CYAN, 0.18 * fora, 1);
+        if (!leve) { texto(L === "en" ? "read-only scan" : "varredura só leitura", b0.x + 8, b0.y - 8, CYAN, 0.8 * fora, 9, "left"); }
+        linha(b0, b1, CYAN, 0.75 * fora, 1.4);
       }
     }
 
-    /* ativos */
-    for (i = 0; i < N; i++) {
-      A = ATIVOS[i]; f = fase(i, e); Q = leve ? A.pm : A.p; P = pos(Q.u, Q.z);
-      var r = 8 + 8 * P.k;
+    /* ativos (de tras para frente) */
+    var ordem = [];
+    for (i = 0; i < N; i++) { ordem.push(i); }
+    ordem.sort(function (x, y) { var px = leve ? ATIVOS[x].pm : ATIVOS[x].p, py = leve ? ATIVOS[y].pm : ATIVOS[y].p; return py.z - px.z; });
+    var topos = [], rotulos = [];
+    for (var o = 0; o < N; o++) {
+      i = ordem[o]; A = ATIVOS[i]; f = fase(i, e); Q = leve ? A.pm : A.p; P = pos(Q.u, Q.z);
+      var r = (leve ? 9 : 11) + 8 * P.k, alt = f.h * (leve ? 18 : 28) * (0.6 + 0.4 * P.k);
       var cor = f.a > 0 ? mix(GOLD, CYAN, f.a) : mix(SLATE, GOLD, f.v);
-      var forca = f.ativo ? 1 : (i < e.cur || e.calm ? 0.85 : 0.55);
-      if (f.ativo) {
+      var forca = f.ativo ? 1 : (i < e.cur || e.calm ? 0.85 : 0.5);
+      if (f.ativo && f.h > 0) {
         var pulso = e.completo ? 0.5 : 0.5 + 0.5 * Math.sin(t * 4);
-        brilho(P, r * 4.5, f.a > 0 ? CYAN : f.v > 0 ? GOLD : SLATE, 0.16 + 0.1 * pulso);
-        if (!e.completo && f.t < T.cls) {
-          ctx.strokeStyle = "rgba(" + CYAN + "," + (0.5 * (1 - ((t * 0.8) % 1))).toFixed(3) + ")";
-          ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(P.x, P.y, r + 4 + 14 * ((t * 0.8) % 1), 0, 6.2832); ctx.stroke();
+        brilho({ x: P.x, y: P.y - alt / 2 }, r * 4, f.a > 0 ? CYAN : f.v > 0 ? GOLD : SLATE, (0.14 + 0.08 * pulso) * f.h);
+      }
+      var tp = prisma(P, A.tipo, r, alt, cor, 0.95 * forca);
+      topos[i] = tp;
+      rotulos.push({ i: i, A: A, f: f, P: P, r: r, tp: tp, forca: forca });
+    }
+
+    /* fios de evidencia: cada ativo com alvo definido entra no CBOM e no selo SHA-384; pacotes andam no fio */
+    for (i = 0; i < N; i++) {
+      A = ATIVOS[i]; f = fase(i, e);
+      if (f.s <= 0 || !topos[i]) { continue; }
+      var fio = curva(topos[i], S, 22 + i * 5, CYAN, 0.42 * (f.ativo ? 1 : 0.55), 1.1, f.s);
+      if (!fio) { continue; }
+      if (f.ativo && f.s < 1) { brilho(fio.ponta, 10, CYAN, 0.8); }
+      if (!leve && e.ativo && f.s >= 1) {
+        for (var pk = 0; pk < 2; pk++) {
+          var q = (t * 0.35 + i * 0.27 + pk * 0.5) % 1, pt = bez(topos[i], fio.c, S, q);
+          ctx.fillStyle = "rgba(" + CYAN + "," + (0.75 * Math.sin(q * 3.1416)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.8, 0, 6.2832); ctx.fill();
         }
       }
-      forma(P, A.tipo, r, cor, 0.95 * forca, f.v > 0 || f.a > 0);
-      var px = 10 + 1.6 * P.k, topo = P.y - r - 10;
-      texto(A.alg, P.x, topo - (f.a > 0 ? 14 * f.a : 0), f.v > 0 ? mix(INK, GOLD, f.v * (1 - f.a)) : INK, (0.92 - 0.45 * f.a) * forca, px, "center", 600);
-      if (f.a > 0) { texto("→ " + A.alvo, P.x, topo, CYAN, f.a * forca, px, "center", 600); }
-      if (!leve) { texto(A.camada, P.x, P.y + r + 15, DIM, 0.85 * forca, 9, "center"); }
     }
 
-    /* selo de evidencia */
-    var sr = 10 + 4 * S.k;
-    brilho(S, 34, CYAN, 0.12 + 0.06 * selados);
-    ctx.lineWidth = 1.3;
-    ctx.strokeStyle = "rgba(" + CYAN + ",0.85)"; ctx.beginPath(); ctx.arc(S.x, S.y, sr, 0, 6.2832); ctx.stroke();
-    ctx.strokeStyle = "rgba(" + CYAN + ",0.35)"; ctx.beginPath();
-    ctx.ellipse(S.x, S.y, sr + 7, (sr + 7) * 0.36, 0, e.ativo ? t * 0.9 : 0, (e.ativo ? t * 0.9 : 0) + 4.4); ctx.stroke();
-    ctx.fillStyle = "rgba(" + CYAN + ",0.9)"; ctx.beginPath(); ctx.arc(S.x, S.y, 2.4, 0, 6.2832); ctx.fill();
-    texto(L === "en" ? "Sealed evidence" : "Evidência selada", S.x, S.y - sr - 22, INK, 0.9, 10.5, "center", 600);
-    texto("SHA-384 · CBOM " + selados + "/" + N, S.x, S.y - sr - 9, SLATE, 0.95, 9.5, "center");
+    /* rotulos por cima dos fios, para o nome do algoritmo e o alvo ficarem sempre legiveis */
+    for (var ro = 0; ro < rotulos.length; ro++) {
+      var R = rotulos[ro]; A = R.A; f = R.f; P = R.P; var r = R.r, tp = R.tp, forca = R.forca;
+      var px = (leve ? 9.5 : 10) + 1.6 * P.k, y0 = tp.y - r * 0.42 - 9;
+      if (f.h > 0) {
+        etiqueta(A.alg, P.x, y0 - (f.a > 0 ? 19 * f.a : 0), f.v > 0 ? mix(INK, GOLD, f.v * (1 - f.a)) : INK, (0.95 - 0.35 * f.a) * forca * Math.max(f.h, 0.4), px);
+        if (f.a > 0) { etiqueta("→ " + A.alvo, P.x, y0 + 1, CYAN, f.a * forca, px); }
+      } else if (!leve) {
+        texto(L === "en" ? "not read yet" : "ainda não lido", P.x, P.y - 8, DIM, 0.6, 9, "center");
+      }
+      if (!leve && f.h > 0) { texto(A.camada, P.x, P.y + r * 0.42 + 14, DIM, 0.85 * forca, 9, "center"); }
+    }
+
+    /* selo de evidencia: cofre de aneis empilhados; cada ativo selado acende um anel e da um carimbo */
+    var sr = 11 + 4 * S.k, dc = t - carimbo;
+    brilho(S, 40, CYAN, 0.1 + 0.05 * selados);
+    for (var an = 0; an < N; an++) {
+      var yy = S.y + 6 - an * 5, aceso = an < selados;
+      ctx.strokeStyle = "rgba(" + CYAN + "," + (aceso ? 0.8 : 0.18).toFixed(3) + ")"; ctx.lineWidth = aceso ? 1.4 : 1;
+      ctx.beginPath(); ctx.ellipse(S.x, yy, sr + 4, (sr + 4) * 0.34, 0, 0, 6.2832); ctx.stroke();
+    }
+    var topoSelo = S.y + 6 - (N - 1) * 5;
+    ctx.fillStyle = "rgba(" + CYAN + ",0.92)"; ctx.beginPath(); ctx.arc(S.x, topoSelo, 2.6, 0, 6.2832); ctx.fill();
+    if (dc >= 0 && dc < 0.9 && !leve) {
+      ctx.strokeStyle = "rgba(" + CYAN + "," + (0.7 * (1 - dc / 0.9)).toFixed(3) + ")"; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(S.x, topoSelo, sr + 6 + 26 * dc, (sr + 6 + 26 * dc) * 0.34, 0, 0, 6.2832); ctx.stroke();
+    }
+    texto(L === "en" ? "Sealed evidence" : "Evidência selada", S.x, topoSelo - sr - 16, INK, 0.92, 10.5, "center", 600);
+    texto("SHA-384 · CBOM " + selados + "/" + N, S.x, topoSelo - sr - 3, SLATE, 0.95, 9.5, "center");
 
     /* legenda, com as mesmas cores do Painel do Cliente */
     var leg = L === "en" ? ["found", leve ? "vulnerable" : "quantum-vulnerable", "post-quantum target"]
@@ -1993,7 +2084,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     if (leve) {
       /* celular: so redesenha quando muda a etapa do exemplo (sem camera nem pulso) */
       var t = e.completo ? 99 : e.clock;
-      var k = [e.cur, t >= T.cls, t >= T.alvo, t >= T.selo, e.completo, lang()].join("|");
+      var k = [e.cur, t >= T.hit - 0.7, t >= T.hit, t >= T.cls, t >= T.alvo, t >= T.selo, e.completo, lang()].join("|");
       if (k === chave) { return; }
       chave = k;
       desenhar(0);
