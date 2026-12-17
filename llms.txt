@@ -49,7 +49,8 @@ Não. A Qryptal não é validada FIPS 140-3, não tem certificação CNSA 2.0 e 
 ## Links
 
 - [Site (português)](https://qryptal.com.br/): oferta, contexto regulatório, escopo e entregas, Central de Confiança e contato
-- [Site (English)](https://qryptal.com.br/?lang=en): versão em inglês
+- [Site (English)](https://qryptal.com.br/en/): versão em inglês
 - [Guia: transição pós-quântica no sistema financeiro brasileiro](https://qryptal.com.br/guia/): o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje, o que não exigem, o que muda com o NIST IR 8547 e um roteiro em etapas para começar
+- [Guide (English): post-quantum transition in the Brazilian financial system](https://qryptal.com.br/en/guide/): versão em inglês do guia
 - [security.txt](https://qryptal.com.br/.well-known/security.txt): canal de divulgação coordenada de vulnerabilidades (RFC 9116)
 - [Contato](mailto:gabrielberbeki@qryptal.com.br): conversa técnica de 15 a 20 minutos

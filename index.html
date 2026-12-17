@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-sSfk+3RLJl/FpFoodYP2HtnW3RNWps2KQ1OapsAMTyo='; script-src 'sha256-sWsnFTEKReLlEG3bTKd2oXrCEJhIX8jTSBOIGiYkas8='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-SnKYGnwxHdXHbEKNzoNKrX9VUT9ohi7KZpLnm0IKi/4='; script-src 'sha256-0AzUGTHEGEQZq9jvDNH2KgQ8z505bYBtKSEKONAFGLw='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
@@ -11,8 +11,8 @@
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Gabriel Patrick Berbeki" />
   <link rel="canonical" href="https://qryptal.com.br/" />
-  <link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/?lang=pt" />
-  <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/?lang=en" />
+  <link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/" />
+  <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/" />
   <link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/" />
   <link rel="alternate" type="text/plain" title="llms.txt" href="https://qryptal.com.br/llms.txt" />
   <link rel="icon" href="https://qryptal.com.br/favicon.ico" sizes="48x48" />
@@ -21,6 +21,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="https://qryptal.com.br/favicon-48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="https://qryptal.com.br/favicon-32.png" />
   <link rel="apple-touch-icon" href="https://qryptal.com.br/apple-touch-icon.png" />
+  <link rel="manifest" href="https://qryptal.com.br/manifest.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Qryptal" />
   <meta property="og:locale" content="pt_BR" />
@@ -90,6 +91,9 @@
     "ICP-Brasil",
     "LGPD",
     "HNDL"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/company/qryptal-br/"
    ]
   },
   {
@@ -99,7 +103,10 @@
    "jobTitle": "Fundador",
    "worksFor": {
     "@id": "https://qryptal.com.br/#org"
-   }
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/gabriel-berbeki-b90438453/"
+   ]
   },
   {
    "@type": "Service",
@@ -133,11 +140,24 @@
    "publisher": {
     "@id": "https://qryptal.com.br/#org"
    }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://qryptal.com.br/#pagina",
+   "url": "https://qryptal.com.br/",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://qryptal.com.br/#site"
+   },
+   "about": {
+    "@id": "https://qryptal.com.br/#org"
+   },
+   "dateModified": "2026-12-17"
   }
  ]
 }
   </script>
-  <style>    @font-face { font-family: "Inter"; src: url("/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  <style>    @font-face { font-family: "Inter"; src: url("/InterQryptal-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
     :root {
       --bg: #07090F;
       --surface: #0C1018;
@@ -549,9 +569,148 @@
       .tabpane.on { animation: none; }
       .tour-bar { transition: none; }
     }
+    /* faixa informativa: como o diagnostico L1 le uma linha de configuracao (saida real do motor, dados sinteticos) */
+    .hero .container > .l1-faixa { grid-column: 1 / -1; }
+    .l1-faixa { margin-top: 48px; font: 500 0.75rem/1.55 var(--mono); color: var(--muted); }
+    .l1-faixa + .chips-wrap { margin-top: 28px; }
+    .l1-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
+    .l1-cap { margin: 0; font: 600 0.72rem/1.5 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+    .l1-cap .l1-note { display: block; margin-top: 2px; color: var(--dim); font-weight: 500; text-transform: none; letter-spacing: 0; }
+    .l1-ctrl { display: flex; align-items: center; gap: 14px; }
+    .l1-cbom { display: flex; align-items: center; gap: 6px; color: var(--dim); font-weight: 600; letter-spacing: 0.04em; }
+    .l1-dot {
+      width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer;
+      display: inline-grid; place-items: center; border-radius: 3px;
+    }
+    .l1-dot::before { content: ""; width: 9px; height: 9px; border: 1px solid var(--dim); border-radius: 1px; transition: background 0.3s, border-color 0.3s; }
+    .l1-dot.is-done::before { background: var(--cyan); border-color: var(--cyan); }
+    .l1-dot[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--cyan-soft); border-color: var(--cyan); }
+    .l1-count { min-width: 2.6em; color: var(--ink-2); }
+    .l1-pause {
+      font: 600 0.7rem/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2);
+      background: transparent; border: 1px solid var(--line-2); border-radius: 4px; padding: 6px 10px; cursor: pointer;
+    }
+    .l1-pause:hover { border-color: var(--line-cyan); color: var(--ink); }
+    .l1-dot:focus-visible, .l1-pause:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .l1-pause .l1-play, .l1-pause[aria-pressed="true"] .l1-stop { display: none; }
+    .l1-pause[aria-pressed="true"] .l1-play { display: inline; }
+    .l1-faixa:not(.js) .l1-ctrl, .l1-faixa.static .l1-pause { display: none; }
+    .l1-faixa.static .l1-ctrl { display: flex; }
+
+    .l1-grid { display: grid; grid-template-columns: 24fr 13fr 23fr 23fr 17fr; column-gap: 18px; }
+    .l1-headwrap { position: relative; border-bottom: 1px solid var(--line); }
+    .l1-heads { list-style: none; margin: 0; padding: 0 0 8px; }
+    .l1-heads li { font: 600 0.66rem/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); transition: color 0.3s; }
+    .l1-heads li.is-lit { color: var(--cyan); }
+    .l1-prog { position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--cyan); box-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+    .l1-casos { list-style: none; margin: 0; padding: 0; display: grid; }
+    .l1-caso { grid-area: 1 / 1; padding-top: 10px; transition: opacity 0.35s; }
+    .l1-caso + .l1-caso { opacity: 0; }
+    .l1-faixa.js .l1-caso { opacity: 0; pointer-events: none; }
+    .l1-faixa.js .l1-caso.is-on { opacity: 1; pointer-events: auto; }
+    .l1-faixa.js .l1-caso.is-leaving { opacity: 0; }
+    .l1-palco { display: block; width: 100%; height: 190px; margin-top: 18px; border-top: 1px solid var(--line); }
+    .l1-c { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .l1-c code { font: inherit; background: none; padding: 0; overflow-wrap: anywhere; }
+    .l1-path { color: var(--muted); }
+    .l1-code { color: var(--ink); white-space: nowrap; }
+    .l1-typed { display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; }
+    .l1-code mark { background: rgba(56, 189, 248, 0.14); color: var(--cyan); box-shadow: inset 0 -1px 0 var(--cyan); border-radius: 1px; }
+    .l1-rule { color: var(--ink); font-weight: 600; }
+    .l1-strong { color: var(--ink); }
+    .l1-target { color: var(--cyan); font-weight: 600; }
+    .l1-seal { white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+    .l1-seal::before { content: ""; flex: none; width: 8px; height: 8px; border: 1px solid var(--gold); border-radius: 50%; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 4px var(--cyan); }
+    .l1-lbl, .l1-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* animacao (so com JS e sem movimento reduzido): colunas entram em ordem, o fio leva o achado ate a evidencia */
+    .l1-faixa.run .l1-caso.is-on .l1-typed { animation: l1-type 1.1s steps(var(--len, 24), end) 0.35s both; }
+    .l1-faixa.run .l1-caso.is-on mark { animation: l1-hit 0.35s ease-out 1.6s both; }
+    .l1-faixa.run .l1-caso.is-on .l1-c { animation: l1-in 0.45s ease-out both; }
+    .l1-faixa.run .l1-caso.is-on .l1-c1 { animation-delay: 0.1s; }
+    .l1-faixa.run .l1-caso.is-on .l1-c2 { animation-delay: 2.1s; }
+    .l1-faixa.run .l1-caso.is-on .l1-c3 { animation-delay: 2.8s; }
+    .l1-faixa.run .l1-caso.is-on .l1-c4 { animation-delay: 3.5s; }
+    .l1-faixa.run .l1-caso.is-on .l1-c5 { animation-delay: 4.2s; }
+    .l1-faixa.run .l1-prog { animation: l1-prog 7.5s linear both; }
+    .l1-faixa.paused .l1-caso *, .l1-faixa.paused .l1-prog { animation-play-state: paused !important; }
+    .l1-faixa.static .l1-prog, .l1-faixa.frozen .l1-prog { width: 100%; box-shadow: none; opacity: 0.5; }
+    .l1-faixa.frozen .l1-caso *, .l1-faixa.frozen .l1-prog { animation: none !important; }
+    @keyframes l1-type { from { width: 0; } to { width: calc(var(--len, 24) * 1ch); } }
+    @keyframes l1-hit { from { background: transparent; box-shadow: none; color: var(--ink); } }
+    @keyframes l1-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    @keyframes l1-prog {
+      0%, 21.3% { width: 0; opacity: 1; }
+      28% { width: calc(24% + 0.7px); }
+      37.3% { width: calc(37% + 9.4px); }
+      46.7% { width: calc(60% + 10.8px); }
+      56% { width: calc(83% + 12.2px); }
+      63%, 88% { width: 100%; opacity: 1; }
+      94%, 100% { width: 100%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .l1-faixa .l1-caso *, .l1-faixa .l1-prog { animation: none !important; }
+    }
+    @media (max-width: 1080px) {
+      .hero .container > .l1-faixa { order: 7; margin-top: 8px; }
+      .l1-grid { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+      .l1-headwrap { display: none; }
+      .l1-casos { border-top: 1px solid var(--line); }
+      .l1-c1 { grid-column: 1 / -1; }
+      .l1-lbl { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; display: block; font: 600 0.64rem/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); }
+      .l1-prog { display: none; }
+    }
+    @media (max-width: 760px) { .l1-palco { height: 230px; } }
+    @media (max-width: 560px) {
+      .l1-grid { grid-template-columns: 1fr; }
+      .l1-code { white-space: normal; }
+      .l1-typed { white-space: normal; }
+      .l1-faixa.run .l1-caso.is-on .l1-typed { animation: none; }
+    }
+    @media print {
+      .l1-ctrl { display: none !important; }
+      .l1-faixa .l1-caso { opacity: 1 !important; grid-area: auto; }
+    }
+    /* acessibilidade: atalho para o conteudo e foco visivel em qualquer controle (regras especificas continuam valendo) */
+    .skip-link {
+      position: absolute; left: 16px; top: -120px; z-index: 1000; background: var(--gold); color: #07090F;
+      padding: 10px 14px; border-radius: 6px; font: 600 0.9rem/1.2 var(--sans); text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    main:focus { outline: none; }
+
+    /* foco do teclado SEM contorno (pedido do Gabriel): o controle focado ganha sublinhado ciano no texto, ou cor
+       ciano no icone/marcador. So com :focus-visible (teclado); nunca no clique do mouse nem no toque. */
+    :focus-visible { outline: none; }
+    .cx-search input:focus, .vf-text:focus { outline: none; }
+    a:focus-visible, button:focus-visible, .lang-btn:focus-visible, .tab:focus-visible, .seg:focus-visible,
+    .link-btn:focus-visible, .copy-btn:focus-visible, .tour-btn:focus-visible, .l1-pause:focus-visible,
+    .btn-outline:focus-visible, .toplink:focus-visible {
+      outline: none; text-decoration: underline; text-decoration-color: var(--cyan);
+      text-decoration-thickness: 2px; text-underline-offset: 5px;
+    }
+    .btn-gold:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #07090F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a.inline:focus-visible { outline: none; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
+    .brand:focus-visible { outline: none; text-decoration: none; }
+    .brand:focus-visible .brand-name { text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    .brand:focus-visible .q-box { background: rgba(56, 189, 248, 0.28); }
+    .lang-btn:focus-visible, .tab:focus-visible, .seg:focus-visible { color: var(--ink); }
+    .cx-row:focus-visible, .stage-btn:focus-visible { outline: none; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--cyan); }
+    .l1-dot:focus-visible { outline: none; }
+    .l1-dot:focus-visible::before { border-color: var(--cyan); background: rgba(56, 189, 248, 0.45); }
+    .cx-search input:focus-visible { outline: none; border-color: var(--cyan); }
+    .vf-text:focus-visible { outline: none; background: rgba(56, 189, 248, 0.05); }
+    .graph .node:focus-visible { outline: none; }
+    .graph .node:focus-visible text { fill: var(--cyan); text-decoration: underline; }
+    .graph .node:focus-visible circle, .graph .node:focus-visible rect { stroke: var(--cyan); stroke-width: 2.2; }
+
+    /* desempenho: secoes abaixo da abertura so sao desenhadas quando chegam perto da tela */
+    main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+    @media print { main > section:not(.hero) { content-visibility: visible; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#conteudo"><span data-lang="pt">Pular para o conteúdo</span><span data-lang="en">Skip to content</span></a>
   <header>
     <div class="nav">
       <a href="#topo" class="brand" id="topo">
@@ -559,7 +718,7 @@
         <span class="brand-name">Qryptal</span>
       </a>
 
-      <div class="nav-right">
+      <nav class="nav-right" aria-label="Principal / Main">
         <div class="lang-box" role="group" aria-label="Idioma / Language">
           <button type="button" class="lang-btn active" id="btn-pt" data-set-lang="pt" aria-pressed="true" title="Português (Brasil)">
             <svg class="flag-ico" viewBox="0 0 24 16" aria-hidden="true">
@@ -582,18 +741,18 @@
         </div>
 
         <a href="https://qryptal.com.br/guia/" class="toplink" data-lang="pt">Guia</a>
-        <a href="https://qryptal.com.br/guia/" class="toplink" data-lang="en">Guide (PT)</a>
+        <a href="https://qryptal.com.br/en/guide/" class="toplink" data-lang="en">Guide</a>
 
         <a href="#confianca" class="btn-outline" data-lang="pt">Central de Confiança</a>
         <a href="#confianca" class="btn-outline" data-lang="en">Trust Center</a>
 
         <a href="#conversa-direta" class="btn-gold" data-lang="pt">Conversa Técnica</a>
         <a href="#conversa-direta" class="btn-gold" data-lang="en">Technical Call</a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <section class="hero">
       <div class="container">
         <p class="kicker" data-lang="pt">TRANSIÇÃO PÓS-QUÂNTICA &bull; LGPD &bull; CMN 4.893 &bull; ICP-BRASIL (IN ITI 35/2026)</p>
@@ -661,6 +820,48 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   <button type="button" class="link-btn" id="tour-play"><span data-lang="pt">Assistir à demonstração guiada (1 min)</span><span data-lang="en">Watch the guided demo (1 min)</span> <span aria-hidden="true">→</span></button>
 </div>
 </div>
+
+        <div class="l1-faixa" id="l1-faixa" role="region" aria-labelledby="l1-faixa-titulo">
+          <div class="l1-top">
+            <p class="l1-cap" id="l1-faixa-titulo"><span data-lang="pt">Como o diagnóstico L1 lê uma linha de configuração</span><span data-lang="en">How the L1 diagnostic reads one configuration line</span> <span class="l1-note"><span data-lang="pt">Saída real do motor L1 sobre arquivos sintéticos de laboratório, não de clientes.</span><span data-lang="en">Real L1 engine output on synthetic lab files, not client data.</span></span></p>
+            <div class="l1-ctrl">
+              <span class="l1-cbom" role="group" aria-label="CBOM">CBOM <button type="button" class="l1-dot" aria-pressed="true" aria-label="FINANCIAL_TRANSACTION"></button><button type="button" class="l1-dot" aria-pressed="false" aria-label="CREDENTIALS"></button><button type="button" class="l1-dot" aria-pressed="false" aria-label="SETTLEMENT"></button><button type="button" class="l1-dot" aria-pressed="false" aria-label="LEDGER"></button><span class="l1-count" aria-hidden="true">1/4</span></span>
+              <button type="button" class="l1-pause" aria-pressed="false"><span class="l1-stop"><span data-lang="pt">Pausar</span><span data-lang="en">Pause</span></span><span class="l1-play"><span data-lang="pt">Continuar</span><span data-lang="en">Play</span></span></button>
+            </div>
+          </div>
+          <div class="l1-headwrap" aria-hidden="true"><ol class="l1-heads l1-grid"><li><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></li><li><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></li><li><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></li><li><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></li><li><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></li></ol><span class="l1-prog"></span></div>
+          <ol class="l1-casos">
+          <li class="l1-caso l1-grid">
+            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">pagamentos/pix/assinatura.yaml:1</code><code class="l1-code"><span class="l1-typed">signature_algorithm: <mark>RSA-2048</mark></span></code></div>
+            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-RSA-001</code><span>→ RSA-2048 · P1</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>FINANCIAL_TRANSACTION</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-DSA-87 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
+            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 8df297b0a2ae63bfe25f3dc72bfbc8cd2b709e8fbeb02b00e773bb1bd8a780ebbaa474d4fc6db6e3d369dbafde4a3b87">SHA-384 8df297b0…3b87</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
+          </li>
+          <li class="l1-caso l1-grid">
+            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">gateway/tls/nginx.conf:1</code><code class="l1-code"><span class="l1-typed">ssl_protocols <mark>TLSv1.2</mark>;</span></code></div>
+            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">PROTO-TLS-001</code><span>→ TLS-1.2 · P1</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>CREDENTIALS</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">TLS 1.3 + X25519MLKEM768</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
+            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 9b01f24d249b4ddbc79a243434874d66907d450566464cf52642cae54a01075b231801280a1e2c2e9585f7d7b3107c31">SHA-384 9b01f24d…7c31</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
+          </li>
+          <li class="l1-caso l1-grid">
+            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">liquidacao/hsm/canal.conf:1</code><code class="l1-code"><span class="l1-typed">key_agreement = <mark>ECDH-P256</mark></span></code></div>
+            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-ECDH-001</code><span>→ ECDH-P256 · P1</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>SETTLEMENT</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-KEM-1024 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
+            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 29de53aa48e3f0e385b8c181660a80d2fa539d09dafd3a971c88e2962b75939af5adb27e9feb5ba7239d75fc0b75f539">SHA-384 29de53aa…f539</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
+          </li>
+          <li class="l1-caso l1-grid">
+            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">razao/auditoria/selo.properties:1</code><code class="l1-code"><span class="l1-typed">sign.alg=<mark>ECDSA-P384</mark></span></code></div>
+            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-ECDSA-001</code><span>→ ECDSA-P384 · P1</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>LEDGER</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-DSA-87 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
+            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 bbb54f18b02c97adce33dd6c9a6567765b5c697701710fd326d13cbbfb54a17e87006fbb6b952ad89697732eea0671c1">SHA-384 bbb54f18…71c1</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
+          </li>
+          </ol>
+          <canvas class="l1-palco" aria-hidden="true"></canvas>
+        </div>
 
         <div class="chips-wrap">
           <div class="chips-row">
@@ -1099,8 +1300,10 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     <p data-lang="pt">&copy; 2026 Qryptal &bull; Segurança Criptográfica &amp; Transição Pós-Quântica</p>
     <p data-lang="en">&copy; 2026 Qryptal &bull; Cryptographic Security &amp; Post-Quantum Transition</p>
     <p class="footer-email">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
+    <p class="footer-note" data-lang="pt">Atualizado em <time datetime="2026-12-17">17/12/2026</time></p>
+    <p class="footer-note" data-lang="en">Updated <time datetime="2026-12-17">December 17, 2026</time></p>
     <p class="footer-note" data-lang="pt">Este site não usa cookies, rastreadores nem formulários. <a href="#privacidade">Privacidade</a> &bull; <a href="#sobre">Sobre</a> &bull; Vulnerabilidades: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/guia/">Guia de transição pós-quântica</a></p>
-    <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. <a href="#privacidade">Privacy</a> &bull; <a href="#sobre">About</a> &bull; Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/guia/">Post-quantum transition guide (Portuguese)</a></p>
+    <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. <a href="#privacidade">Privacy</a> &bull; <a href="#sobre">About</a> &bull; Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/en/guide/">Post-quantum transition guide</a></p>
   </footer>
 
   <script>
@@ -1433,6 +1636,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   function initialLang() {
     var q = /[?&]lang=(pt|en)\b/.exec(window.location.search);
     if (q) { return q[1]; }
+    if (/^\/en(\/|$)/.test(window.location.pathname)) { return "en"; } /* qryptal.com.br/en/ abre em ingles */
     var s = saved();
     if (s === "pt" || s === "en") { return s; }
     return "pt"; /* qryptal.com.br abre sempre em portugues; ingles so por escolha (bandeira ou ?lang=en) */
@@ -1457,6 +1661,360 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     b.addEventListener("click", copyEmail);
   });
   setLang(initialLang(), false);
+})();
+
+(function () {
+  "use strict";
+  /* Faixa informativa da abertura. O conteudo (4 exemplos, saida real do motor L1 sobre arquivos sinteticos) ja esta
+     no HTML e e lido por leitores de tela e buscadores; este script so anima a apresentacao.
+     Pausa: botao Pausar (WCAG 2.2.2), mouse sobre o conteudo (para ler), aba oculta ou faixa fora da tela.
+     Pausar ou escolher um exemplo mostra o exemplo inteiro, parado; Continuar recomeca a animacao.
+     Os controles nao pausam por hover, para que "Continuar" funcione ao primeiro clique.
+     Movimento reduzido: sem animacao automatica; os quadrados do CBOM trocam o exemplo. Sem rede, sem entrada de dados. */
+  var box = document.getElementById("l1-faixa");
+  if (!box) { return; }
+  var casos = box.querySelectorAll(".l1-caso");
+  var heads = box.querySelectorAll(".l1-heads li");
+  var dots = box.querySelectorAll(".l1-dot");
+  var count = box.querySelector(".l1-count");
+  var btn = box.querySelector(".l1-pause");
+  var N = casos.length;
+  if (!N || dots.length !== N) { return; }
+  var STEP = 7.5, LEAVE = 7.05, DONE = 4.2, LIT = [0.1, 2.1, 2.8, 3.5, 4.2];
+  var calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var cur = 0, clock = 0, last = 0, raf = 0, user = false, hover = false, seen = true;
+
+  box.classList.add("js");
+  for (var i = 0; i < N; i++) {
+    var tp = casos[i].querySelector(".l1-typed");
+    if (tp) { tp.style.setProperty("--len", String(tp.textContent.length)); }
+  }
+
+  function marks(done) {
+    for (var k = 0; k < N; k++) { dots[k].classList.toggle("is-done", k < done); }
+    if (count) { count.textContent = done + "/" + N; }
+  }
+  function lit(t) { for (var k = 0; k < heads.length; k++) { heads[k].classList.toggle("is-lit", t >= LIT[k]); } }
+  function show(i, restart) {
+    cur = i;
+    for (var k = 0; k < N; k++) {
+      casos[k].classList.toggle("is-on", k === i);
+      casos[k].classList.remove("is-leaving");
+      dots[k].setAttribute("aria-pressed", k === i ? "true" : "false");
+    }
+    redesenhar();
+    if (restart) {
+      box.classList.remove("run");
+      void box.offsetWidth; /* reinicia as animacoes CSS do exemplo */
+      box.classList.add("run");
+    }
+  }
+  function paused() { return user || hover || !seen || document.hidden; }
+  /* Palco 3D (faixa_palco3d.js) le o estado daqui e redesenha junto. */
+  function redesenhar() { if (box.__desenhar) { box.__desenhar(); } }
+  box.__estado = function () {
+    return { cur: cur, clock: clock, completo: calm || box.classList.contains("frozen"), calm: calm, ativo: !paused() && !calm };
+  };
+  /* Pausa pelo usuario (botao ou escolha de exemplo): mostra o exemplo inteiro, parado, para leitura. */
+  function freeze() {
+    box.classList.add("frozen");
+    casos[cur].classList.remove("is-leaving");
+    lit(99); marks(cur + 1);
+    redesenhar();
+  }
+  function unfreeze() {
+    box.classList.remove("frozen");
+    clock = 0; show(cur, true); lit(0); marks(cur);
+  }
+  function sync() {
+    box.classList.toggle("paused", paused());
+    redesenhar();
+    if (!paused() && !raf && !calm) { last = 0; raf = window.requestAnimationFrame(tick); }
+  }
+  function tick(ts) {
+    raf = 0;
+    if (paused() || calm) { return; }
+    if (last) { clock += Math.min(0.1, (ts - last) / 1000); }
+    last = ts;
+    if (clock >= STEP) {
+      clock = 0;
+      show((cur + 1) % N, true);
+      if (cur === 0) { marks(0); }
+    }
+    if (clock >= LEAVE) { casos[cur].classList.add("is-leaving"); }
+    lit(clock);
+    marks(cur + (clock >= DONE ? 1 : 0));
+    redesenhar();
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  if (calm) {
+    box.classList.add("static");
+    show(0, false); lit(99); marks(1);
+  } else {
+    show(0, true); marks(0); lit(0);
+  }
+
+  for (var d = 0; d < N; d++) {
+    dots[d].addEventListener("click", (function (idx) {
+      return function () {
+        clock = 0;
+        show(idx, false);
+        if (!calm) {
+          user = true;
+          if (btn) { btn.setAttribute("aria-pressed", "true"); }
+          freeze();
+        } else { lit(99); marks(idx + 1); }
+        sync();
+      };
+    })(d));
+  }
+  if (btn) {
+    btn.addEventListener("click", function () {
+      user = !user;
+      btn.setAttribute("aria-pressed", user ? "true" : "false");
+      if (user) { freeze(); } else { unfreeze(); }
+      sync();
+    });
+  }
+  var leitura = box.querySelectorAll(".l1-casos, .l1-headwrap");
+  for (var r = 0; r < leitura.length; r++) {
+    leitura[r].addEventListener("mouseenter", function () { hover = true; sync(); });
+    leitura[r].addEventListener("mouseleave", function () { hover = false; sync(); });
+  }
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; sync(); }).observe(box);
+  }
+  sync();
+})();
+
+(function () {
+  "use strict";
+  /* Palco 3D da faixa L1: mapa em perspectiva do inventario dos 4 exemplos (mesmos dados do HTML, saida real do motor
+     L1 sobre arquivos sinteticos de laboratorio). Ensina o fluxo, em sincronia com a faixa:
+     ativo encontrado (cinza) -> classificado vulneravel a quantico (dourado, como na legenda do Painel do Cliente)
+     -> alvo pos-quantico recomendado pelo motor (ciano) -> evidencia selada SHA-384 no CBOM.
+     Decorativo para leitores de tela (o mesmo conteudo esta no HTML). Sem rede, sem entrada de dados.
+     Celular: quadro parado, redesenhado so quando o exemplo muda. Movimento reduzido: mapa completo, parado. */
+  var box = document.getElementById("l1-faixa");
+  var cv = box && box.querySelector(".l1-palco");
+  if (!cv || !cv.getContext || !box.__estado) { return; }
+  var ctx = cv.getContext("2d");
+  if (!ctx) { return; }
+  var casos = box.querySelectorAll(".l1-caso");
+  var N = casos.length;
+  var T = { hit: 1.6, cls: 2.8, alvo: 3.5, selo: 4.2 };
+  var CYAN = "56,189,248", GOLD = "212,175,55", INK = "226,232,240", SLATE = "128,144,166", DIM = "100,116,139";
+  var MONO = '"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",Menlo,monospace';
+  var POS = [{ u: 0.12, z: 0.22 }, { u: 0.34, z: 0.58 }, { u: 0.56, z: 0.2 }, { u: 0.78, z: 0.55 }];
+  var SELO = { u: 0.955, z: 0.42 };
+  /* celular: 2 x 2 no piso, selo a direita */
+  var POS_M = [{ u: 0.16, z: 0.08 }, { u: 0.56, z: 0.08 }, { u: 0.16, z: 0.9 }, { u: 0.56, z: 0.9 }];
+  var SELO_M = { u: 0.88, z: 0.45 };
+  var W = 0, H = 0, dpr = 1, leve = false, ultimo = 0;
+
+  function txt(el, sel) { var e = el.querySelector(sel); return e ? e.textContent.trim() : ""; }
+  var ATIVOS = [];
+  for (var i = 0; i < N; i++) {
+    var li = casos[i];
+    var c3 = li.querySelectorAll(".l1-c3 > span:not(.l1-lbl):not(.l1-strong)");
+    var sub = (li.querySelector(".l1-c2 > span:not(.l1-lbl)") || { textContent: "" }).textContent;
+    var m = /→\s*(\S+)/.exec(sub);
+    var regra = txt(li, ".l1-rule");
+    ATIVOS.push({
+      alg: m ? m[1] : regra,
+      regra: regra,
+      camada: c3.length ? c3[0].textContent.trim() : "",
+      alvo: txt(li, ".l1-target").replace(/\s*\(CNSA 2\.0\)/, ""),
+      tipo: /TLS/.test(regra) ? "tls" : /ECDH/.test(regra) ? "chave" : "cert",
+      p: POS[i % POS.length], pm: POS_M[i % POS_M.length]
+    });
+  }
+
+  function lang() { return document.body.classList.contains("lang-en") ? "en" : "pt"; }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { v = clamp(v); return v * v * (3 - 2 * v); }
+  function win(t, a, b) { return ease((t - a) / (b - a)); }
+  function mix(a, b, f) {
+    var A = a.split(","), B = b.split(",");
+    return [0, 1, 2].map(function (k) { return Math.round(+A[k] + (+B[k] - A[k]) * f); }).join(",");
+  }
+
+  function medir() {
+    var r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    leve = W < 700;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  var vx = 0;
+  /* perspectiva: o piso recua para um ponto de fuga que deriva devagar (camera) */
+  function pos(u, z) {
+    var k = 1 / (1 + z * 1.7);
+    var x0 = 24 + (W - 48) * u;
+    return { x: vx + (x0 - vx) * (0.42 + 0.58 * k), y: H * 0.97 - (1 - k) * H * 1.05, k: k };
+  }
+  function linha(a, b, rgb, al, w, dash) {
+    if (al <= 0.004) { return; }
+    ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
+    ctx.lineWidth = w || 1;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function curva(a, b, alt, rgb, al, w, f) {
+    if (al <= 0.004 || f <= 0) { return; }
+    var mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - alt;
+    ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
+    ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y);
+    var q = clamp(f), x1 = a.x + (mx - a.x) * q, y1 = a.y + (my - a.y) * q;
+    var x2 = (1 - q) * (1 - q) * a.x + 2 * (1 - q) * q * mx + q * q * b.x;
+    var y2 = (1 - q) * (1 - q) * a.y + 2 * (1 - q) * q * my + q * q * b.y;
+    ctx.quadraticCurveTo(x1, y1, x2, y2); ctx.stroke();
+    return { x: x2, y: y2 };
+  }
+  function brilho(p, r, rgb, al) {
+    if (al <= 0.004) { return; }
+    var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+    g.addColorStop(0, "rgba(" + rgb + "," + al.toFixed(3) + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
+  }
+  function forma(p, tipo, r, rgb, al, cheio) {
+    ctx.strokeStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
+    ctx.fillStyle = "rgba(" + rgb + "," + (al * 0.18).toFixed(3) + ")";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    if (tipo === "chave") {
+      ctx.moveTo(p.x, p.y - r); ctx.lineTo(p.x + r, p.y); ctx.lineTo(p.x, p.y + r); ctx.lineTo(p.x - r, p.y); ctx.closePath();
+    } else if (tipo === "cert") {
+      var s = r * 0.82; ctx.rect(p.x - s, p.y - s, s * 2, s * 2);
+    } else {
+      for (var i = 0; i < 6; i++) {
+        var a = i * 1.0472 + 0.5236, x = p.x + Math.cos(a) * r, y = p.y + Math.sin(a) * r;
+        if (i === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+      }
+      ctx.closePath();
+    }
+    if (cheio) { ctx.fill(); }
+    ctx.stroke();
+  }
+  function texto(s, x, y, rgb, al, px, alin, peso) {
+    if (al <= 0.01) { return; }
+    ctx.font = (peso || 500) + " " + px.toFixed(1) + "px " + MONO;
+    ctx.textAlign = alin || "center";
+    ctx.fillStyle = "rgba(" + rgb + "," + al.toFixed(3) + ")";
+    ctx.fillText(s, x, y);
+  }
+
+  /* estado visual de cada ativo: 0 inventariado, 1 classificado vulneravel, 2 alvo pos-quantico, 3 selado */
+  function fase(i, e) {
+    if (i < e.cur || (e.calm && i === e.cur)) { return { v: 1, a: 1, s: 1, ativo: false }; }
+    if (i > e.cur) { return { v: 0, a: 0, s: 0, ativo: false }; }
+    var t = e.completo ? 99 : e.clock;
+    return { v: win(t, T.cls, T.cls + 0.5), a: win(t, T.alvo, T.alvo + 0.6), s: win(t, T.selo, T.selo + 0.9), ativo: true, t: t };
+  }
+
+  function desenhar(agora) {
+    var e = box.__estado();
+    var L = lang();
+    var t = (agora || 0) / 1000;
+    vx = W / 2 + (e.ativo && !leve ? Math.sin(t * 0.18) * W * 0.05 : 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* piso em perspectiva */
+    for (var g = 0; g <= 16; g++) { linha(pos(g / 16, -0.12), pos(g / 16, 1.5), CYAN, 0.07, 1); }
+    var zs = [-0.12, 0.08, 0.3, 0.56, 0.88, 1.25];
+    for (var z = 0; z < zs.length; z++) { linha(pos(-0.02, zs[z]), pos(1.02, zs[z]), CYAN, 0.1 - z * 0.012, 1); }
+
+    var SL = leve ? SELO_M : SELO, S = pos(SL.u, SL.z), selados = 0;
+    for (var i = 0; i < N; i++) { var f0 = fase(i, e); if (f0.s >= 1) { selados++; } }
+
+    /* fios de evidencia: cada ativo com alvo definido entra no CBOM e no selo SHA-384 */
+    for (i = 0; i < N; i++) {
+      var A = ATIVOS[i], f = fase(i, e), Q = leve ? A.pm : A.p, P = pos(Q.u, Q.z);
+      if (f.s > 0) {
+        var ponta = curva(P, S, 18 + i * 4, CYAN, 0.38 * (f.ativo ? 1 : 0.6), 1, f.s);
+        if (f.ativo && f.s < 1 && ponta) { brilho(ponta, 9, CYAN, 0.7); }
+      }
+    }
+
+    /* ativos */
+    for (i = 0; i < N; i++) {
+      A = ATIVOS[i]; f = fase(i, e); Q = leve ? A.pm : A.p; P = pos(Q.u, Q.z);
+      var r = 8 + 8 * P.k;
+      var cor = f.a > 0 ? mix(GOLD, CYAN, f.a) : mix(SLATE, GOLD, f.v);
+      var forca = f.ativo ? 1 : (i < e.cur || e.calm ? 0.85 : 0.55);
+      if (f.ativo) {
+        var pulso = e.completo ? 0.5 : 0.5 + 0.5 * Math.sin(t * 4);
+        brilho(P, r * 4.5, f.a > 0 ? CYAN : f.v > 0 ? GOLD : SLATE, 0.16 + 0.1 * pulso);
+        if (!e.completo && f.t < T.cls) {
+          ctx.strokeStyle = "rgba(" + CYAN + "," + (0.5 * (1 - ((t * 0.8) % 1))).toFixed(3) + ")";
+          ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(P.x, P.y, r + 4 + 14 * ((t * 0.8) % 1), 0, 6.2832); ctx.stroke();
+        }
+      }
+      forma(P, A.tipo, r, cor, 0.95 * forca, f.v > 0 || f.a > 0);
+      var px = 10 + 1.6 * P.k, topo = P.y - r - 10;
+      texto(A.alg, P.x, topo - (f.a > 0 ? 14 * f.a : 0), f.v > 0 ? mix(INK, GOLD, f.v * (1 - f.a)) : INK, (0.92 - 0.45 * f.a) * forca, px, "center", 600);
+      if (f.a > 0) { texto("→ " + A.alvo, P.x, topo, CYAN, f.a * forca, px, "center", 600); }
+      if (!leve) { texto(A.camada, P.x, P.y + r + 15, DIM, 0.85 * forca, 9, "center"); }
+    }
+
+    /* selo de evidencia */
+    var sr = 10 + 4 * S.k;
+    brilho(S, 34, CYAN, 0.12 + 0.06 * selados);
+    ctx.lineWidth = 1.3;
+    ctx.strokeStyle = "rgba(" + CYAN + ",0.85)"; ctx.beginPath(); ctx.arc(S.x, S.y, sr, 0, 6.2832); ctx.stroke();
+    ctx.strokeStyle = "rgba(" + CYAN + ",0.35)"; ctx.beginPath();
+    ctx.ellipse(S.x, S.y, sr + 7, (sr + 7) * 0.36, 0, e.ativo ? t * 0.9 : 0, (e.ativo ? t * 0.9 : 0) + 4.4); ctx.stroke();
+    ctx.fillStyle = "rgba(" + CYAN + ",0.9)"; ctx.beginPath(); ctx.arc(S.x, S.y, 2.4, 0, 6.2832); ctx.fill();
+    texto(L === "en" ? "Sealed evidence" : "Evidência selada", S.x, S.y - sr - 22, INK, 0.9, 10.5, "center", 600);
+    texto("SHA-384 · CBOM " + selados + "/" + N, S.x, S.y - sr - 9, SLATE, 0.95, 9.5, "center");
+
+    /* legenda, com as mesmas cores do Painel do Cliente */
+    var leg = L === "en" ? ["found", leve ? "vulnerable" : "quantum-vulnerable", "post-quantum target"]
+                         : ["encontrado", leve ? "vulnerável" : "vulnerável a quântico", "alvo pós-quântico"];
+    var cores = [SLATE, GOLD, CYAN], lx = leve ? 4 : 24, ly = 16;
+    ctx.font = "500 9.5px " + MONO;
+    for (var k = 0; k < 3; k++) {
+      ctx.fillStyle = "rgba(" + cores[k] + ",0.95)"; ctx.fillRect(lx, ly - 7, 8, 8);
+      texto(leg[k], lx + 13, ly, SLATE, 0.95, 9.5, "left");
+      lx += (leve ? 16 : 22) + ctx.measureText(leg[k]).width + 4;
+    }
+  }
+
+  var chave = "";
+  function pedir() {
+    var e = box.__estado();
+    var agora = (window.performance && performance.now()) || 0;
+    if (leve) {
+      /* celular: so redesenha quando muda a etapa do exemplo (sem camera nem pulso) */
+      var t = e.completo ? 99 : e.clock;
+      var k = [e.cur, t >= T.cls, t >= T.alvo, t >= T.selo, e.completo, lang()].join("|");
+      if (k === chave) { return; }
+      chave = k;
+      desenhar(0);
+      return;
+    }
+    if (e.ativo && agora - ultimo < 33) { return; }
+    ultimo = agora;
+    desenhar(agora);
+  }
+  box.__desenhar = pedir;
+  medir(); desenhar(0);
+  var rt = 0;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(rt);
+    rt = window.setTimeout(function () { medir(); desenhar((window.performance && performance.now()) || 0); }, 120);
+  });
+  document.addEventListener("click", function (ev) {
+    var tg = ev.target;
+    if (tg && tg.closest && tg.closest("[data-set-lang]")) { window.setTimeout(function () { desenhar(0); }, 30); }
+  });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { desenhar(0); }); }
 })();
   </script>
 </body>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-uleVHiRm1pnV04cqEwUla1/Cs0NUNfweb2u7lefbwGw='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#07090F" />
+  <title>Post-quantum transition in the Brazilian financial system | Qryptal guide</title>
+  <meta name="description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Gabriel Patrick Berbeki" />
+  <link rel="canonical" href="https://qryptal.com.br/en/guide/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/guia/" />
+  <link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/guia/" />
+  <link rel="icon" href="https://qryptal.com.br/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="https://qryptal.com.br/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://qryptal.com.br/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://qryptal.com.br/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://qryptal.com.br/favicon-32.png" />
+  <link rel="apple-touch-icon" href="https://qryptal.com.br/apple-touch-icon.png" />
+  <link rel="manifest" href="https://qryptal.com.br/manifest.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Qryptal" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta property="og:url" content="https://qryptal.com.br/en/guide/" />
+  <meta property="og:title" content="Post-quantum transition in the Brazilian financial system | Qryptal guide" />
+  <meta property="og:description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Qryptal: post-quantum cryptographic governance, from inventory to migration, with verifiable evidence." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Post-quantum transition in the Brazilian financial system | Qryptal guide" />
+  <meta name="twitter:description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta name="twitter:image" content="https://qryptal.com.br/og-qryptal.png" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Post-quantum transition in the Brazilian financial system: what regulations require today and where to start",
+   "inLanguage": "en-US",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Person",
+    "name": "Gabriel Patrick Berbeki",
+    "url": "https://qryptal.com.br/#fundador",
+    "sameAs": [
+     "https://www.linkedin.com/in/gabriel-berbeki-b90438453/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Qryptal",
+    "url": "https://qryptal.com.br/",
+    "sameAs": [
+     "https://www.linkedin.com/company/qryptal-br/"
+    ],
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://qryptal.com.br/apple-touch-icon.png"
+    }
+   },
+   "mainEntityOfPage": "https://qryptal.com.br/en/guide/",
+   "image": "https://qryptal.com.br/og-qryptal.png",
+   "about": [
+    "post-quantum cryptography",
+    "CBOM",
+    "CMN Resolution 4,893",
+    "BCB Resolution 85",
+    "ICP-Brasil",
+    "NIST IR 8547",
+    "HNDL"
+   ],
+   "translationOfWork": {
+    "@id": "https://qryptal.com.br/guia/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my bank required to migrate now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Today no Brazilian regulation requires the migration. Regulations require control of the cryptography in use, and the international timeline (NIST IR 8547) indicates that planning needs to start before 2030."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why start with the inventory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because you cannot plan the transition without knowing where RSA, ECC, certificates, and keys are. First the inventory, to find the problem; then the transition in stages."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do we need to send code or data outside to build the inventory?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The analysis can run locally, on the institution's own workstation, with no cloud and no data transfer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does buying an HSM or new certificates solve it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on its own. HSMs and certificates are part of the solution, but without an inventory you do not know where to replace, in what order, and with what impact."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <style>
+    @font-face { font-family: "Inter"; src: url("/InterQryptal-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+    :root { --bg: #07090F; --surface: #0C1018; --surface-2: #111722; --cyan: #38BDF8; --gold: #D4AF37; --gold-hover: #E3C14B;
+      --ink: #F4F6F8; --ink-2: #CBD3DD; --muted: #96A3B4; --dim: #8592A6; --line: rgba(148, 163, 184, 0.13); --line-2: rgba(148, 163, 184, 0.24);
+      --sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink-2); font-family: var(--sans); font-size: 1.04rem; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    a { color: var(--gold); text-underline-offset: 3px; }
+    strong { color: var(--ink); font-weight: 600; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 600; }
+    .q-box { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(56,189,248,.1); font-weight: 700; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-gold { display: inline-flex; background: var(--gold); color: #07090F; border-radius: 6px; padding: 9px 14px; font: 600 .84rem/1.2 var(--sans); text-decoration: none; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .nav-r { display: flex; align-items: center; gap: 18px; }
+    .langlink { color: var(--muted); font-size: .86rem; text-decoration: none; }
+    .langlink:hover { color: var(--ink); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 72px; }
+    .toc { position: sticky; top: 32px; align-self: start; padding-top: 64px; font-size: .86rem; }
+    .toc p { font: 600 .72rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .toc ol { list-style: none; padding-left: 0; border-left: 1px solid var(--line-2); }
+    .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); text-decoration: none; }
+    .toc li a:hover { color: var(--ink); }
+    article { padding: 64px 0 96px; max-width: 760px; }
+    .kicker { font: 600 .72rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); font-weight: 600; margin-bottom: 20px; }
+    .meta { font-size: .86rem; color: var(--dim); margin-bottom: 36px; }
+    h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.015em; color: var(--ink); font-weight: 600; margin: 64px 0 16px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+    h3 { font-size: 1.05rem; color: var(--ink); font-weight: 600; margin: 28px 0 8px; }
+    p { margin-bottom: 16px; }
+    .summary { border-left: 2px solid var(--gold); padding: 4px 0 4px 22px; margin: 8px 0 8px; }
+    .summary li { margin-bottom: 8px; }
+    ul, ol { padding-left: 20px; margin-bottom: 16px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: .94rem; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+    th { color: var(--ink); font-weight: 600; width: 34%; }
+    .steps { list-style: none; padding: 0; counter-reset: s; }
+    .steps li { counter-increment: s; position: relative; padding: 14px 0 14px 46px; border-top: 1px solid var(--line); margin: 0; }
+    .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 15px; font: 500 .8rem/1.6 var(--mono); color: var(--gold); }
+    .note { font-size: .88rem; color: var(--dim); font-style: italic; }
+    .cta { margin-top: 56px; padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+    .cta h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+    dl dt { color: var(--ink); font-weight: 600; margin-top: 14px; }
+    dl dd { margin: 2px 0 0; }
+    footer { border-top: 1px solid var(--line); }
+    footer .in { max-width: 1120px; margin: 0 auto; padding: 32px; font-size: .84rem; color: var(--muted); }
+    .ftmail { font-family: var(--mono); color: var(--ink-2); }
+    a:focus-visible { outline: none; text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .btn-gold:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #07090F; text-decoration-thickness: 2px; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { position: static; padding-top: 32px; } article { padding-top: 32px; } }
+    @media (max-width: 600px) { .nav, .wrap, footer .in { padding-left: 20px; padding-right: 20px; } th { width: 40%; } }
+    .skip-link { position: absolute; left: 16px; top: -120px; z-index: 1000; background: var(--gold); color: #07090F; padding: 10px 14px; border-radius: 6px; font: 600 .9rem/1.2 var(--sans); text-decoration: none; }
+    .skip-link:focus { top: 12px; }
+    main:focus { outline: none; }
+    :focus-visible { outline: none; }
+    .toc li a:focus-visible, .langlink:focus-visible, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    .brand:focus-visible .q-box { background: rgba(56,189,248,.28); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Skip to content</a>
+  <header>
+    <div class="nav">
+      <a class="brand" href="https://qryptal.com.br/en/"><span class="q-box">Q</span>Qryptal</a>
+      <div class="nav-r">
+        <a class="langlink" href="https://qryptal.com.br/guia/" hreflang="pt-BR" lang="pt-BR">Português</a>
+        <a class="btn-gold" href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Technical%20call%20about%20the%20guide">Technical call</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="conteudo" tabindex="-1">
+    <nav class="toc" aria-label="In this guide">
+      <p>In this guide</p>
+      <ol>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#why-now">Why now</a></li>
+        <li><a href="#what-they-require">What regulations require</a></li>
+        <li><a href="#what-they-do-not-require">What they do not require</a></li>
+        <li><a href="#where-to-start">Where to start</a></li>
+        <li><a href="#stages">Staged roadmap</a></li>
+        <li><a href="#checklist">Checklist for the team</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <p class="kicker">Qryptal guide · Brazilian financial system</p>
+      <h1>Post-quantum transition in the Brazilian financial system: what regulations require today and where to start</h1>
+      <p class="meta">By Gabriel Patrick Berbeki, founder of Qryptal · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+
+      <h2 id="summary">Summary</h2>
+      <ul class="summary">
+        <li>Data protected today by RSA and ECC can be copied now and decrypted in the future, once a quantum computer capable of it exists. This is the risk known as <strong>HNDL</strong> (Harvest Now, Decrypt Later).</li>
+        <li><strong>NIST IR 8547</strong>, published in final form on October 27, 2026, deprecates quantum-vulnerable public-key cryptography after 2030 and disallows it after 2035 in NIST standards.</li>
+        <li>In Brazil, <strong>CMN Resolution 4,893</strong>, <strong>BCB Resolution 85</strong>, and the <strong>LGPD</strong> (Brazil's data protection law) already require security controls, including cryptography. <strong>ICP-Brasil</strong>, the national public key infrastructure, has already added ML-DSA and ML-KEM to its standards.</li>
+        <li>No Brazilian regulation currently requires migration to post-quantum cryptography or a cryptographic inventory (CBOM).</li>
+        <li>The safe first step is the <strong>inventory</strong>: knowing where keys, certificates, and algorithms are before changing anything.</li>
+      </ul>
+
+      <h2 id="why-now">Why now</h2>
+      <p>A large-scale quantum computer could break the most widely used public-key algorithms today, such as RSA, ECDSA, and ECDH. That computer does not exist yet, but the risk has already started: anyone who captures encrypted traffic and files today can store them and decrypt them later. For data with a long confidentiality horizon, such as customer data, contracts, and financial records, the problem is current.</p>
+      <p>On October 27, 2026, NIST published the final version of <strong>NIST IR 8547</strong> (Transition to Post-Quantum Cryptography Standards). It states that quantum-vulnerable public-key algorithms are <strong>deprecated after 2030</strong> and <strong>disallowed after 2035</strong> in NIST standards, including key sizes considered strong today, such as RSA-3072 and P-256. The replacements are already standardized: <strong>ML-KEM</strong> (FIPS 203) for key establishment, and <strong>ML-DSA</strong> (FIPS 204) and <strong>SLH-DSA</strong> (FIPS 205) for signatures.</p>
+      <p>NIST itself notes that previous cryptographic transitions took 10 to 20 years. For a bank, 2030 is close.</p>
+      <p>In the United States, Executive Order 14412 and OMB memorandum M-26-15 require high-value federal systems to use post-quantum key establishment by December 31, 2030. Brazilian institutions with counterparties, vendors, or operations in the US should track these deadlines.</p>
+
+      <h2 id="what-they-require">What Brazilian regulations require today</h2>
+      <table>
+        <tr><th>LGPD · Law 13,709/2018</th><td>Article 46 requires technical and administrative security measures to protect personal data. Data with long retention protected by RSA or ECC is the HNDL exposure point.</td></tr>
+        <tr><th>CMN Resolution 4,893/2021</th><td>Cybersecurity policy for financial institutions. Amended by CMN Resolution 5,274 of December 18, 2025, which added encryption mechanisms to the policy's minimum controls.</td></tr>
+        <tr><th>BCB Resolution 85/2021</th><td>The equivalent rule for payment institutions, amended by BCB Resolution 538/2025. Digital banks follow CMN 4,893 or BCB 85, depending on their license.</td></tr>
+        <tr><th>ICP-Brasil · ITI Normative Instruction 35/2026</th><td>Updated DOC-ICP-01.01 to include ML-DSA and ML-KEM. Certificates and signatures used by banks, Pix, and government now have a defined post-quantum path in the country.</td></tr>
+        <tr><th>Central Bank of Brazil · Pix</th><td>The topic is under study. In 2022, a study with Central Bank participation analyzed the feasibility of post-quantum cryptography in Pix, Brazil's instant payment system.</td></tr>
+      </table>
+
+      <h2 id="what-they-do-not-require">What they do not require</h2>
+      <p>Today, none of these regulations requires migration to post-quantum cryptography, a deadline for that migration, or a cryptographic inventory in CBOM format. Anyone who says otherwise is overstating it.</p>
+      <p>What regulations do require is <strong>documented control</strong> of the cryptography the institution already uses. A cryptographic inventory serves exactly that purpose: it is evidence of control today and the basis for planning the transition tomorrow.</p>
+
+      <h2 id="where-to-start">Where to start</h2>
+      <p>Replacing algorithms without knowing the dependencies in applications, APIs, messaging, and security modules causes outages. The safe order is:</p>
+      <ol class="steps">
+        <li><strong>Inventory.</strong> Find where keys, certificates, protocols, and cryptographic libraries appear: code, configuration, certificates, and keystores. The recommended open format is CycloneDX 1.6 CBOM.</li>
+        <li><strong>Classify.</strong> Link each finding to its system, its operational layer (credentials, settlement, financial transaction, ledger), and the retention period of the data.</li>
+        <li><strong>Separate fact from assumption.</strong> Mark each finding as verified, pending evidence, or hypothesis, and state what was not analyzed.</li>
+        <li><strong>Prioritize in stages.</strong> Turn the findings into a roadmap with a deadline and an action per item, starting with what is weak today.</li>
+        <li><strong>Validate in a lab.</strong> Test hybrid key establishment (for example, X25519 + ML-KEM-768) and ML-DSA signatures in a controlled environment, measuring message size and latency, before any production change.</li>
+      </ol>
+
+      <h2 id="stages">Staged roadmap</h2>
+      <table>
+        <tr><th>Stage 0 · Immediate</th><td>What is already weak today, unrelated to quantum computing: RSA-1024, SHA-1, legacy protocols, and secrets exposed in code.</td></tr>
+        <tr><th>Stage 1 · HNDL exposure</th><td>Key establishment and encryption of data with long retention: TLS, VPN, messaging between systems, and backups.</td></tr>
+        <tr><th>Stage 2 · Signatures and PKI</th><td>Certificates and signing of tokens, batches, and documents, aligned with ICP-Brasil and ML-DSA.</td></tr>
+        <tr><th>Stage 3 · CNSA 2.0 level</th><td>Stronger parameters (ML-KEM-1024, ML-DSA-87) where risk or the counterparty requires them.</td></tr>
+      </table>
+      <p class="note">Symmetric cryptography with adequate keys, such as AES-256, and the SHA-2 and SHA-3 hashes remain in use. The focus of the transition is public-key cryptography.</p>
+
+      <h2 id="checklist">Checklist for the security team</h2>
+      <ol>
+        <li>Do we know which systems use RSA, ECDSA, or ECDH, and where?</li>
+        <li>Do we have the list of certificates, with algorithm, key size, and expiration?</li>
+        <li>Do we know which data must remain confidential after 2030?</li>
+        <li>Is RSA-1024, SHA-1, or a legacy protocol still in use?</li>
+        <li>Do our HSM, library, and certificate vendors have a dated post-quantum plan?</li>
+        <li>Can we show the auditor how cryptography is controlled, with evidence and not only a written policy?</li>
+        <li>Do we have a lab environment to test hybrid key establishment without touching production?</li>
+        <li>Who is internally responsible for the transition, and what is the deadline?</li>
+      </ol>
+
+      <h2 id="glossary">Glossary</h2>
+      <dl>
+        <dt>CBOM</dt><dd>Cryptography Bill of Materials: a structured inventory of an environment's cryptographic assets (algorithms, keys, certificates, protocols, and libraries), including where they appear.</dd>
+        <dt>HNDL</dt><dd>Harvest Now, Decrypt Later: capturing encrypted data today to decrypt it once a capable quantum computer exists.</dd>
+        <dt>ML-KEM</dt><dd>Post-quantum key establishment mechanism, standardized in FIPS 203.</dd>
+        <dt>ML-DSA and SLH-DSA</dt><dd>Post-quantum digital signature algorithms, standardized in FIPS 204 and 205.</dd>
+        <dt>Hybrid</dt><dd>Using a classical and a post-quantum algorithm together during the transition, to keep compatibility and security.</dd>
+      </dl>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <h3>Is my bank required to migrate now?</h3>
+      <p>No. Today no Brazilian regulation requires the migration. Regulations require control of the cryptography in use, and the international timeline (NIST IR 8547) indicates that planning needs to start before 2030.</p>
+      <h3>Why start with the inventory?</h3>
+      <p>Because you cannot plan the transition without knowing where RSA, ECC, certificates, and keys are. First the inventory, to find the problem; then the transition in stages.</p>
+      <h3>Do we need to send code or data outside to build the inventory?</h3>
+      <p>No. The analysis can run locally, on the institution's own workstation, with no cloud and no data transfer.</p>
+      <h3>Does buying an HSM or new certificates solve it?</h3>
+      <p>Not on its own. HSMs and certificates are part of the solution, but without an inventory you do not know where to replace, in what order, and with what impact.</p>
+
+      <h2 id="sources">Sources</h2>
+      <ul>
+        <li>NIST IR 8547, Transition to Post-Quantum Cryptography Standards (final version, 2026): <a href="https://csrc.nist.gov/pubs/ir/8547/final">csrc.nist.gov/pubs/ir/8547/final</a></li>
+        <li>Law 13,709/2018 (LGPD), in Portuguese: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">planalto.gov.br</a></li>
+        <li>CMN and BCB resolutions cited, in Portuguese: <a href="https://www.bcb.gov.br/estabilidadefinanceira/buscanormas">Central Bank of Brazil regulation search</a></li>
+        <li>ICP-Brasil and ITI Normative Instructions, in Portuguese: <a href="https://www.gov.br/iti/pt-br">gov.br/iti</a></li>
+      </ul>
+      <p class="note">Informational material, based on the regulations and publications cited as of the update date. It is not a legal opinion or a statement of regulatory compliance.</p>
+
+      <div class="cta">
+        <h2>Want to know where your environment stands?</h2>
+        <p>Qryptal runs a local, supervised, read-only diagnostic: a cryptographic inventory in CycloneDX 1.6 CBOM, a staged roadmap, and sealed evidence your team verifies. No data leaves the institution. It is not a FIPS 140-3 validation or a CNSA 2.0 certification.</p>
+        <p><a class="btn-gold" href="mailto:gabrielberbeki@qryptal.com.br?subject=Qryptal%20%E2%80%94%20Technical%20call%20about%20the%20guide">Schedule a technical call (15–20 min)</a></p>
+        <p class="note">Or see how it works on the <a href="https://qryptal.com.br/en/">Qryptal website</a>, with an interactive demo using synthetic lab data.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="in">
+      <p>&copy; 2026 Qryptal &bull; Cryptographic Security &amp; Post-Quantum Transition</p>
+      <p class="ftmail">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
+    </div>
+  </footer>
+</body>
+</html>

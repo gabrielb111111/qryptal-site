@@ -2,22 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://qryptal.com.br/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qryptal.com.br/?lang=en"/>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/"/>
   </url>
   <url>
-    <loc>https://qryptal.com.br/?lang=en</loc>
-    <lastmod>2026-12-16</lastmod>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/?lang=pt"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qryptal.com.br/?lang=en"/>
+    <loc>https://qryptal.com.br/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/"/>
   </url>
   <url>
     <loc>https://qryptal.com.br/guia/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/guia/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/guia/"/>
+  </url>
+  <url>
+    <loc>https://qryptal.com.br/en/guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://qryptal.com.br/guia/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://qryptal.com.br/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qryptal.com.br/guia/"/>
   </url>
   <url>
     <loc>https://qryptal.com.br/llms.txt</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>
