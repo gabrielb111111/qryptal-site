@@ -34,6 +34,21 @@ Idiomas: português (principal) e inglês.
 
 ## Perguntas frequentes
 
+### Transição pós-quântica no setor financeiro brasileiro: por onde começar?
+Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Hoje nenhuma norma brasileira exige a migração; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos.
+
+### Criptografia pós-quântica para bancos no Brasil: o que já vale hoje?
+Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 cobram controles de criptografia, mas não exigem migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso.
+
+### CBOM, inventário criptográfico de banco e CMN 4.893: o que a norma pede?
+A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, exige política de segurança cibernética com controles mínimos, entre eles mecanismos de criptografia. Ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele não é obrigatório, mas é uma forma objetiva de mostrar ao auditor que a criptografia em uso é conhecida e controlada.
+
+### Como provar controle de criptografia e certificados sem tirar dados do banco?
+Rodando a análise dentro da própria instituição, em modo somente leitura, numa estação local e sem nuvem. O resultado é um inventário que mostra, para cada achado, o arquivo de origem, a regra aplicada e o estado da evidência (verificado, evidência pendente ou hipótese), e declara o que não foi analisado e por quê. Segredos encontrados aparecem mascarados. Cada artefato recebe um hash SHA-384 e o conjunto é assinado digitalmente, para que a própria instituição e o auditor confiram, também localmente, que nada foi alterado depois. Nenhum código ou dado precisa sair do ambiente.
+
+### ML-KEM combina a chave e ML-DSA assina: qual a diferença?
+ML-KEM (FIPS 203) é um mecanismo de encapsulamento de chave: permite que dois lados combinem um segredo compartilhado, que depois cifra os dados com um algoritmo simétrico como o AES. Ele ocupa o lugar do ECDH e da troca de chaves com RSA, protege o sigilo e é a resposta direta ao risco de colher agora e decifrar depois; no TLS 1.3, aparece no modo híbrido X25519MLKEM768. ML-DSA (FIPS 204) é assinatura digital: prova quem assinou e que o conteúdo não mudou, e ocupa o lugar de RSA e ECDSA em certificados, tokens, lotes e documentos. Um não substitui o outro: ML-KEM não assina e ML-DSA não cifra.
+
 ### O que é um CBOM?
 CBOM (Cryptography Bill of Materials) é um inventário estruturado dos ativos criptográficos de um ambiente: algoritmos, chaves, certificados, protocolos e bibliotecas, com onde aparecem. A Qryptal gera o CBOM no formato aberto CycloneDX 1.6, que pode ser lido por outras ferramentas.
 

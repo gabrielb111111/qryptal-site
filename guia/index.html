@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-dIYARFRn0EPaVe8jaEbIbY7Sqjng8bxZIpEhfs9AJUM='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hA1F3ihps0vuaYbuJOMMwP5CqqoxKXxgUCOtr7XMHr4='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <title>Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal</title>
@@ -81,6 +81,46 @@
   {
    "@type": "FAQPage",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Transição pós-quântica no setor financeiro brasileiro: por onde começar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Hoje nenhuma norma brasileira exige a migração; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Criptografia pós-quântica para bancos no Brasil: o que já vale hoje?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 cobram controles de criptografia, mas não exigem migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "CBOM, inventário criptográfico de banco e CMN 4.893: o que a norma pede?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, exige política de segurança cibernética com controles mínimos, entre eles mecanismos de criptografia. Ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele não é obrigatório, mas é uma forma objetiva de mostrar ao auditor que a criptografia em uso é conhecida e controlada."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como provar controle de criptografia e certificados sem tirar dados do banco?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rodando a análise dentro da própria instituição, em modo somente leitura, numa estação local e sem nuvem. O resultado é um inventário que mostra, para cada achado, o arquivo de origem, a regra aplicada e o estado da evidência (verificado, evidência pendente ou hipótese), e declara o que não foi analisado e por quê. Segredos encontrados aparecem mascarados. Cada artefato recebe um hash SHA-384 e o conjunto é assinado digitalmente, para que a própria instituição e o auditor confiram, também localmente, que nada foi alterado depois. Nenhum código ou dado precisa sair do ambiente."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ML-KEM combina a chave e ML-DSA assina: qual a diferença?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ML-KEM (FIPS 203) é um mecanismo de encapsulamento de chave: permite que dois lados combinem um segredo compartilhado, que depois cifra os dados com um algoritmo simétrico como o AES. Ele ocupa o lugar do ECDH e da troca de chaves com RSA, protege o sigilo e é a resposta direta ao risco de colher agora e decifrar depois; no TLS 1.3, aparece no modo híbrido X25519MLKEM768. ML-DSA (FIPS 204) é assinatura digital: prova quem assinou e que o conteúdo não mudou, e ocupa o lugar de RSA e ECDSA em certificados, tokens, lotes e documentos. Um não substitui o outro: ML-KEM não assina e ML-DSA não cifra."
+     }
+    },
     {
      "@type": "Question",
      "name": "Meu banco é obrigado a migrar agora?",
@@ -169,15 +209,13 @@
     footer { border-top: 1px solid var(--line); }
     footer .in { max-width: 1120px; margin: 0 auto; padding: 32px; font-size: .84rem; color: var(--muted); }
     .ftmail { font-family: var(--mono); color: var(--ink-2); }
-    a:focus-visible { outline: none; text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 5px; }
-    .btn-gold:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #07090F; text-decoration-thickness: 2px; }
     @media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { position: static; padding-top: 32px; } article { padding-top: 32px; } }
     @media (max-width: 600px) { .nav, .wrap, footer .in { padding-left: 20px; padding-right: 20px; } th { width: 40%; } }
     .skip-link { position: absolute; left: 16px; top: -120px; z-index: 1000; background: var(--gold); color: #07090F; padding: 10px 14px; border-radius: 6px; font: 600 .9rem/1.2 var(--sans); text-decoration: none; }
     .skip-link:focus { top: 12px; }
     main:focus { outline: none; }
     :focus-visible { outline: none; }
-    .toc li a:focus-visible, .langlink:focus-visible, footer a:focus-visible { color: var(--ink); text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+    a:focus-visible, .btn-gold:focus-visible { outline: none; text-decoration: none; border-radius: 6px; box-shadow: 0 0 0 2px #07090F, 0 0 0 3.5px rgba(56, 189, 248, 0.95); }
     .brand, .brand:hover, .brand:focus, .brand:focus-visible, .brand:active { outline: none !important; box-shadow: none !important; text-decoration: none !important; }
   </style>
 </head>
@@ -284,6 +322,16 @@
       </dl>
 
       <h2 id="perguntas">Perguntas frequentes</h2>
+      <h3>Transição pós-quântica no setor financeiro brasileiro: por onde começar?</h3>
+      <p>Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Hoje nenhuma norma brasileira exige a migração; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos.</p>
+      <h3>Criptografia pós-quântica para bancos no Brasil: o que já vale hoje?</h3>
+      <p>Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 cobram controles de criptografia, mas não exigem migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso.</p>
+      <h3>CBOM, inventário criptográfico de banco e CMN 4.893: o que a norma pede?</h3>
+      <p>A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, exige política de segurança cibernética com controles mínimos, entre eles mecanismos de criptografia. Ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele não é obrigatório, mas é uma forma objetiva de mostrar ao auditor que a criptografia em uso é conhecida e controlada.</p>
+      <h3>Como provar controle de criptografia e certificados sem tirar dados do banco?</h3>
+      <p>Rodando a análise dentro da própria instituição, em modo somente leitura, numa estação local e sem nuvem. O resultado é um inventário que mostra, para cada achado, o arquivo de origem, a regra aplicada e o estado da evidência (verificado, evidência pendente ou hipótese), e declara o que não foi analisado e por quê. Segredos encontrados aparecem mascarados. Cada artefato recebe um hash SHA-384 e o conjunto é assinado digitalmente, para que a própria instituição e o auditor confiram, também localmente, que nada foi alterado depois. Nenhum código ou dado precisa sair do ambiente.</p>
+      <h3>ML-KEM combina a chave e ML-DSA assina: qual a diferença?</h3>
+      <p>ML-KEM (FIPS 203) é um mecanismo de encapsulamento de chave: permite que dois lados combinem um segredo compartilhado, que depois cifra os dados com um algoritmo simétrico como o AES. Ele ocupa o lugar do ECDH e da troca de chaves com RSA, protege o sigilo e é a resposta direta ao risco de colher agora e decifrar depois; no TLS 1.3, aparece no modo híbrido X25519MLKEM768. ML-DSA (FIPS 204) é assinatura digital: prova quem assinou e que o conteúdo não mudou, e ocupa o lugar de RSA e ECDSA em certificados, tokens, lotes e documentos. Um não substitui o outro: ML-KEM não assina e ML-DSA não cifra.</p>
       <h3>Meu banco é obrigado a migrar agora?</h3>
       <p>Não. Hoje nenhuma norma brasileira exige a migração. As normas exigem controle da criptografia em uso, e o calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030.</p>
       <h3>Por que começar pelo inventário?</h3>

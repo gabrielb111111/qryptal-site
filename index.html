@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-uPCWynwvfrhUm9yV7XuJskHtznGTmV5GOiCUG32QTnc='; script-src 'sha256-9MPP8stgBwZ5LM4+y6VGdkbDPfYIrbJck03ajqeZ1hU='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Zexg7Yue+pL+XOkdjXRElULgYvoqWA1zdkoTIR0YVwg='; script-src 'sha256-Aqrq1Qm+0uBVjEZLy7o/HskJ0skz2qhHsvANYgWmIOk='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
@@ -679,30 +679,37 @@
     .skip-link:focus { top: 12px; }
     main:focus { outline: none; }
 
-    /* foco do teclado SEM contorno (pedido do Gabriel): o controle focado ganha sublinhado ciano no texto, ou cor
-       ciano no icone/marcador. So com :focus-visible (teclado); nunca no clique do mouse nem no toque. */
+    /* Foco do teclado (aprovado pelo Gabriel em 17/12): anel ciano que acompanha o arredondado do
+       botao, com pequeno afastamento. Sem sublinhado. So com :focus-visible (teclado); nunca no clique do mouse nem no toque.
+       Logo Qryptal: nada, em nenhum estado. */
     :focus-visible { outline: none; }
     .cx-search input:focus, .vf-text:focus { outline: none; }
     a:focus-visible, button:focus-visible, .lang-btn:focus-visible, .tab:focus-visible, .seg:focus-visible,
-    .link-btn:focus-visible, .copy-btn:focus-visible, .tour-btn:focus-visible, .l1-pause:focus-visible,
-    .btn-outline:focus-visible, .toplink:focus-visible {
-      outline: none; text-decoration: underline; text-decoration-color: var(--cyan);
-      text-decoration-thickness: 2px; text-underline-offset: 5px;
+    .link-btn:focus-visible, .copy-btn:focus-visible, .tour-btn:focus-visible, .l1-pause:focus-visible, .l1-dot:focus-visible,
+    .btn-gold:focus-visible, .btn-outline:focus-visible, .toplink:focus-visible, .cx-row:focus-visible, .stage-btn:focus-visible {
+      outline: none !important; text-decoration: none !important; box-shadow: 0 0 0 2px #07090F, 0 0 0 3.5px rgba(56, 189, 248, 0.95) !important;
     }
-    .btn-gold:focus-visible { outline: none; text-decoration: underline; text-decoration-color: #07090F; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    a.inline:focus-visible { outline: none; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
-    /* Logo Qryptal: so a palavra e o simbolo, sem risco embaixo nem contorno em nenhum estado (pedido do Gabriel). */
+    a.inline:focus-visible, .toplink:focus-visible { border-radius: 6px; }
+    .cx-row:focus-visible, .stage-btn:focus-visible { box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.95) !important; }
     .brand, .brand:hover, .brand:focus, .brand:focus-visible, .brand:active { outline: none !important; box-shadow: none !important; text-decoration: none !important; border: 0; }
     .brand .brand-name, .brand:focus .brand-name, .brand:focus-visible .brand-name, .brand:hover .brand-name { text-decoration: none !important; }
-    .lang-btn:focus-visible, .tab:focus-visible, .seg:focus-visible { color: var(--ink); }
-    .cx-row:focus-visible, .stage-btn:focus-visible { outline: none; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--cyan); }
-    .l1-dot:focus-visible { outline: none; }
-    .l1-dot:focus-visible::before { border-color: var(--cyan); background: rgba(56, 189, 248, 0.45); }
-    .cx-search input:focus-visible { outline: none; border-color: var(--cyan); }
-    .vf-text:focus-visible { outline: none; background: rgba(56, 189, 248, 0.05); }
+    .cx-search input:focus-visible { outline: none; box-shadow: 0 0 0 2px #07090F, 0 0 0 3.5px rgba(56, 189, 248, 0.95); }
+    .vf-text:focus-visible { outline: none; box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.95); }
     .graph .node:focus-visible { outline: none; }
-    .graph .node:focus-visible text { fill: var(--cyan); text-decoration: underline; }
-    .graph .node:focus-visible circle, .graph .node:focus-visible rect { stroke: var(--cyan); stroke-width: 2.2; }
+    .graph .node:focus-visible text { fill: var(--cyan); }
+    .graph .node:focus-visible circle, .graph .node:focus-visible rect { stroke: var(--cyan); stroke-width: 1.5; }
+
+    /* Controles do painel sem linha embaixo (pedido do Gabriel, 17/12): o item ativo e mostrado por fundo e borda
+       discretos, com cantos arredondados, nunca por sublinhado ou barra dourada/ciano. */
+    .tabs { padding: 6px 8px; gap: 4px; }
+    .tab { padding: 9px 14px; border-radius: 8px; box-shadow: none; transition: color 0.2s ease, background 0.2s ease; }
+    .tab:hover { background: rgba(255, 255, 255, 0.03); }
+    .tab.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+    .seg.on { box-shadow: inset 0 0 0 1px var(--line-2); }
+    .cx-row.on { box-shadow: none; }
+    .stage.on .stage-btn { box-shadow: none; }
+    .l1-code mark { box-shadow: none; }
+    .tab:focus-visible, .tab.on:focus-visible { box-shadow: 0 0 0 2px #07090F, 0 0 0 3.5px rgba(56, 189, 248, 0.95) !important; }
 
     /* desempenho: secoes abaixo da abertura so sao desenhadas quando chegam perto da tela */
     main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
@@ -1810,7 +1817,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   var POS = [{ u: 0.12, z: 0.22 }, { u: 0.34, z: 0.58 }, { u: 0.56, z: 0.2 }, { u: 0.78, z: 0.55 }];
   var SELO = { u: 0.955, z: 0.42 };
   /* celular: 2 x 2 no piso, selo a direita */
-  var POS_M = [{ u: 0.16, z: 0.08 }, { u: 0.56, z: 0.08 }, { u: 0.16, z: 0.9 }, { u: 0.56, z: 0.9 }];
+  var POS_M = [{ u: 0.14, z: 0.08 }, { u: 0.52, z: 0.08 }, { u: 0.1, z: 0.9 }, { u: 0.44, z: 0.9 }];
   var SELO_M = { u: 0.88, z: 0.45 };
   var W = 0, H = 0, dpr = 1, leve = false, ultimo = 0;
 
@@ -2035,17 +2042,59 @@ Limites: análise estática L1; não é validação FIPS 140-3.
       }
     }
 
-    /* rotulos por cima dos fios, para o nome do algoritmo e o alvo ficarem sempre legiveis */
+    /* rotulos por cima dos fios. Cada ativo tem um bloco (algoritmo + alvo); os blocos nunca se sobrepoem:
+       se dois disputam o mesmo espaco, ficam lado a lado, e o rotulo ganha uma linha fina ate o seu ativo. */
+    var SR = 11 + 4 * S.k, topoS = S.y + 6 - (N - 1) * 5;
+    var obst = [{ x0: S.x - 62, x1: S.x + 62, y0: topoS - SR - 30, y1: topoS - SR + 3 }, { x0: 0, x1: W, y0: 0, y1: 24 }];
+    var blocos = [];
     for (var ro = 0; ro < rotulos.length; ro++) {
-      var R = rotulos[ro]; A = R.A; f = R.f; P = R.P; var r = R.r, tp = R.tp, forca = R.forca;
-      var px = (leve ? 9.5 : 10) + 1.6 * P.k, y0 = tp.y - r * 0.42 - 9;
-      if (f.h > 0) {
-        etiqueta(A.alg, P.x, y0 - (f.a > 0 ? 19 * f.a : 0), f.v > 0 ? mix(INK, GOLD, f.v * (1 - f.a)) : INK, (0.95 - 0.35 * f.a) * forca * Math.max(f.h, 0.4), px);
-        if (f.a > 0) { etiqueta("→ " + A.alvo, P.x, y0 + 1, CYAN, f.a * forca, px); }
-      } else if (!leve) {
-        texto(L === "en" ? "not read yet" : "ainda não lido", P.x, P.y - 8, DIM, 0.6, 9, "center");
+      var R = rotulos[ro]; f = R.f;
+      if (f.h <= 0) { continue; }
+      var px = (leve ? 9.5 : 10) + 1.6 * R.P.k, y0 = R.tp.y - R.r * 0.42 - 9;
+      ctx.font = "600 " + px.toFixed(1) + "px " + MONO;
+      var w1 = ctx.measureText(R.A.alg).width + 10, w2 = f.a > 0 ? ctx.measureText("→ " + R.A.alvo).width + 10 : 0;
+      var ya = y0 - (f.a > 0 ? 19 * f.a : 0);
+      blocos.push({ R: R, px: px, ya: ya, yb: y0 + 1, w: Math.max(w1, w2), cx: R.P.x, dy: 0,
+                    top: ya - px - 3, bot: (f.a > 0 ? y0 + 1 : ya) + 6 });
+    }
+    function cruza(p, q, g) { return p.x0 < q.x1 + g && q.x0 < p.x1 + g && p.y0 < q.y1 + g && q.y0 < p.y1 + g; }
+    function caixa(bl) { return { x0: bl.cx - bl.w / 2, x1: bl.cx + bl.w / 2, y0: bl.top + bl.dy, y1: bl.bot + bl.dy }; }
+    function prende(bl) { bl.cx = Math.max(bl.w / 2 + 2, Math.min(W - bl.w / 2 - 2, bl.cx)); }
+    for (var it = 0; it < 40; it++) {
+      var mexeu = false;
+      for (var m = 0; m < blocos.length; m++) {
+        var bm = blocos[m], cm = caixa(bm);
+        for (var ob = 0; ob < obst.length; ob++) {
+          if (cruza(cm, obst[ob], 4)) {
+            var oc = (obst[ob].x0 + obst[ob].x1) / 2;
+            if (obst[ob].y0 === 0) { bm.dy += obst[ob].y1 + 4 - cm.y0; } else { bm.cx += (bm.cx <= oc ? -1 : 1) * 3; }
+            prende(bm); mexeu = true; cm = caixa(bm);
+          }
+        }
+        for (var n = m + 1; n < blocos.length; n++) {
+          var bn = blocos[n], cn = caixa(bn);
+          if (!cruza(cm, cn, 6)) { continue; }
+          var esq = bm.cx <= bn.cx ? bm : bn, dir = esq === bm ? bn : bm;
+          var falta = (esq.cx + esq.w / 2 + 8) - (dir.cx - dir.w / 2);
+          esq.cx -= falta / 2 + 0.5; dir.cx += falta / 2 + 0.5; prende(esq); prende(dir);
+          if (it > 25) { var tras = caixa(bm).y0 < caixa(bn).y0 ? bm : bn; tras.dy -= 3; }
+          mexeu = true; cm = caixa(bm);
+        }
       }
-      if (!leve && f.h > 0) { texto(A.camada, P.x, P.y + r * 0.42 + 14, DIM, 0.85 * forca, 9, "center"); }
+      if (!mexeu) { break; }
+    }
+    for (var bi = 0; bi < blocos.length; bi++) {
+      var B = blocos[bi], RR = B.R; f = RR.f; A = RR.A;
+      if (Math.abs(B.cx - RR.P.x) > 3 || B.dy < -2) {
+        linha({ x: B.cx, y: B.bot + B.dy - 4 }, { x: RR.P.x, y: RR.tp.y - RR.r * 0.42 - 2 }, SLATE, 0.45 * RR.forca, 1);
+      }
+      etiqueta(A.alg, B.cx, B.ya + B.dy, f.v > 0 ? mix(INK, GOLD, f.v * (1 - f.a)) : INK, (0.95 - 0.35 * f.a) * RR.forca * Math.max(f.h, 0.4), B.px);
+      if (f.a > 0) { etiqueta("→ " + A.alvo, B.cx, B.yb + B.dy, CYAN, f.a * RR.forca, B.px); }
+    }
+    for (ro = 0; ro < rotulos.length; ro++) {
+      R = rotulos[ro]; f = R.f; A = R.A; P = R.P;
+      if (f.h <= 0 && !leve) { texto(L === "en" ? "not read yet" : "ainda não lido", P.x, P.y - 8, DIM, 0.6, 9, "center"); }
+      if (!leve && f.h > 0) { texto(A.camada, P.x, P.y + R.r * 0.42 + 14, DIM, 0.85 * R.forca, 9, "center"); }
     }
 
     /* selo de evidencia: cofre de aneis empilhados; cada ativo selado acende um anel e da um carimbo */
