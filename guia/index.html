@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <title>Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal</title>
-  <meta name="description" content="Guia gratuito: o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje sobre criptografia, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
+  <meta name="description" content="Guia gratuito: LGPD, CMN 4.893, BCB 85 e ICP-Brasil para acompanhar, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Gabriel Patrick Berbeki" />
   <link rel="canonical" href="https://qryptal.com.br/guia/" />
@@ -27,14 +27,14 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://qryptal.com.br/guia/" />
   <meta property="og:title" content="Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal" />
-  <meta property="og:description" content="Guia gratuito: o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje sobre criptografia, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
+  <meta property="og:description" content="Guia gratuito: LGPD, CMN 4.893, BCB 85 e ICP-Brasil para acompanhar, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
   <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Qryptal: governança criptográfica pós-quântica, do inventário à migração, com evidência verificável." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Transição pós-quântica no sistema financeiro brasileiro | Guia Qryptal" />
-  <meta name="twitter:description" content="Guia gratuito: o que LGPD, CMN 4.893, BCB 85 e ICP-Brasil exigem hoje sobre criptografia, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
+  <meta name="twitter:description" content="Guia gratuito: LGPD, CMN 4.893, BCB 85 e ICP-Brasil para acompanhar, o que muda com o NIST IR 8547 e um roteiro em etapas para bancos começarem a transição pós-quântica." />
   <meta name="twitter:image" content="https://qryptal.com.br/og-qryptal.png" />
   <script type="application/ld+json">
 {
@@ -42,10 +42,10 @@
  "@graph": [
   {
    "@type": "Article",
-   "headline": "Transição pós-quântica no sistema financeiro brasileiro: o que as normas exigem hoje e por onde começar",
+   "headline": "Transição pós-quântica no sistema financeiro brasileiro: quais normas acompanhar e por onde começar",
    "inLanguage": "pt-BR",
    "datePublished": "2026-12-16",
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-27",
    "author": {
     "@type": "Person",
     "name": "Gabriel Patrick Berbeki",
@@ -86,7 +86,7 @@
      "name": "Transição pós-quântica no setor financeiro brasileiro: por onde começar?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Hoje nenhuma norma brasileira exige a migração; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos."
+      "text": "Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Até onde conhecemos, nenhuma norma brasileira exige a migração hoje; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos."
      }
     },
     {
@@ -94,15 +94,15 @@
      "name": "Criptografia pós-quântica para bancos no Brasil: o que já vale hoje?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 cobram controles de criptografia, mas não exigem migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso."
+      "text": "Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 são normas de segurança cibernética; confirme o texto vigente na fonte oficial. Não conhecemos norma brasileira que exija migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso."
      }
     },
     {
      "@type": "Question",
-     "name": "CBOM, inventário criptográfico de banco e CMN 4.893: o que a norma pede?",
+     "name": "CBOM, inventário criptográfico de banco e CMN 4.893: qual é a relação?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, exige política de segurança cibernética com controles mínimos, entre eles mecanismos de criptografia. Ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele não é obrigatório, mas é uma forma objetiva de mostrar ao auditor que a criptografia em uso é conhecida e controlada."
+      "text": "A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, é uma norma de segurança cibernética; confirme o texto vigente na fonte oficial. Até onde conhecemos, ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele é uma forma objetiva de mostrar ao auditor qual criptografia foi encontrada, onde e com qual estado de evidência."
      }
     },
     {
@@ -126,7 +126,7 @@
      "name": "Meu banco é obrigado a migrar agora?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Não. Hoje nenhuma norma brasileira exige a migração. As normas exigem controle da criptografia em uso, e o calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030."
+      "text": "Não conhecemos norma brasileira que exija a migração hoje. Quanto às normas de segurança cibernética, confirme o texto vigente na fonte oficial. O calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030."
      }
     },
     {
@@ -237,8 +237,8 @@
       <ol>
         <li><a href="#resumo">Resumo</a></li>
         <li><a href="#por-que-agora">Por que agora</a></li>
-        <li><a href="#o-que-exigem">O que as normas exigem</a></li>
-        <li><a href="#o-que-nao-exigem">O que elas não exigem</a></li>
+        <li><a href="#o-que-exigem">Normas para acompanhar</a></li>
+        <li><a href="#o-que-nao-exigem">Migração e CBOM nas normas</a></li>
         <li><a href="#por-onde-comecar">Por onde começar</a></li>
         <li><a href="#etapas">Roteiro em etapas</a></li>
         <li><a href="#checklist">Checklist para o time</a></li>
@@ -250,15 +250,15 @@
 
     <article>
       <p class="kicker">Guia Qryptal · Sistema financeiro brasileiro</p>
-      <h1>Transição pós-quântica no sistema financeiro brasileiro: o que as normas exigem hoje e por onde começar</h1>
-      <p class="meta">Por Gabriel Patrick Berbeki, fundador da Qryptal · Atualizado em <time datetime="2026-12-17">17/12/2026</time></p>
+      <h1>Transição pós-quântica no sistema financeiro brasileiro: quais normas acompanhar e por onde começar</h1>
+      <p class="meta">Por Gabriel Patrick Berbeki, fundador da Qryptal · Atualizado em <time datetime="2026-12-27">27/12/2026</time></p>
 
       <h2 id="resumo">Resumo</h2>
       <ul class="summary">
         <li>Dados protegidos hoje por RSA e ECC podem ser copiados agora e decifrados no futuro, quando existir computador quântico capaz disso. É o risco chamado <strong>HNDL</strong> (Harvest Now, Decrypt Later).</li>
         <li>O <strong>NIST IR 8547</strong>, publicado em versão final em 27/10/2026, deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035 nos padrões do NIST.</li>
-        <li>No Brasil, a <strong>CMN 4.893</strong>, a <strong>BCB 85</strong> e a <strong>LGPD</strong> já cobram controles de segurança, incluindo criptografia. A <strong>ICP-Brasil</strong> já incluiu ML-DSA e ML-KEM nos seus padrões.</li>
-        <li>Nenhuma norma brasileira exige hoje migração para criptografia pós-quântica nem um inventário criptográfico (CBOM).</li>
+        <li>No Brasil, a <strong>CMN 4.893</strong> e a <strong>BCB 85</strong> são normas de segurança cibernética, e a <strong>LGPD</strong> exige medidas de segurança para dados pessoais. Confirme o texto vigente na fonte oficial. A <strong>ICP-Brasil</strong> já incluiu ML-DSA e ML-KEM nos seus padrões.</li>
+        <li>Não conhecemos norma brasileira que exija hoje migração para criptografia pós-quântica ou um inventário criptográfico (CBOM).</li>
         <li>O primeiro passo seguro é o <strong>inventário</strong>: saber onde estão chaves, certificados e algoritmos antes de trocar qualquer coisa.</li>
       </ul>
 
@@ -268,18 +268,18 @@
       <p>O próprio NIST lembra que transições criptográficas anteriores levaram de 10 a 20 anos. Para um banco, 2030 está perto.</p>
       <p>Nos Estados Unidos, a Executive Order 14412 e o memorando OMB M-26-15 obrigam sistemas federais de alto valor a usar troca de chaves pós-quântica até 31/12/2030. Instituições brasileiras com contrapartes, fornecedores ou operações nos EUA devem acompanhar esses prazos.</p>
 
-      <h2 id="o-que-exigem">O que as normas brasileiras exigem hoje</h2>
+      <h2 id="o-que-exigem">Normas brasileiras para acompanhar</h2>
       <table>
         <tr><th>LGPD · Lei nº 13.709/2018</th><td>O art. 46 exige medidas de segurança técnicas e administrativas para proteger dados pessoais. Dados com retenção longa protegidos por RSA ou ECC são o ponto de exposição HNDL.</td></tr>
-        <tr><th>Resolução CMN nº 4.893/2021</th><td>Política de segurança cibernética para instituições financeiras. Alterada pela Resolução CMN nº 5.274, de 18/12/2025, que incluiu mecanismos de criptografia entre os controles mínimos da política.</td></tr>
-        <tr><th>Resolução BCB nº 85/2021</th><td>Regra equivalente para instituições de pagamento, alterada pela Resolução BCB nº 538/2025. Bancos digitais seguem a CMN 4.893 ou a BCB 85, conforme a licença.</td></tr>
-        <tr><th>ICP-Brasil · IN ITI nº 35/2026</th><td>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Certificados e assinaturas usados por bancos, Pix e governo passam a ter caminho pós-quântico definido no país.</td></tr>
+        <tr><th>Resolução CMN nº 4.893/2021</th><td>Norma de segurança cibernética para instituições financeiras. Alterada pela Resolução CMN nº 5.274, de 18/12/2025. Confirme o texto vigente na fonte oficial.</td></tr>
+        <tr><th>Resolução BCB nº 85/2021</th><td>Norma de segurança cibernética para instituições de pagamento, alterada pela Resolução BCB nº 538/2025. Confirme o texto vigente na fonte oficial. Bancos digitais seguem a CMN 4.893 ou a BCB 85, conforme a licença.</td></tr>
+        <tr><th>ICP-Brasil · IN ITI nº 35/2026</th><td>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Define os algoritmos aceitos na norma. Não quer dizer que os certificados em uso já mudaram.</td></tr>
         <tr><th>Banco Central · Pix</th><td>O tema está em estudo. Em 2022, um estudo com participação do Banco Central analisou a viabilidade de criptografia pós-quântica no Pix.</td></tr>
       </table>
 
-      <h2 id="o-que-nao-exigem">O que elas não exigem</h2>
-      <p>Hoje, nenhuma dessas normas exige migração para criptografia pós-quântica, um prazo para essa migração ou um inventário criptográfico em formato CBOM. Quem disser o contrário está exagerando.</p>
-      <p>O que as normas cobram é <strong>controle documentado</strong> da criptografia que a instituição já usa. Um inventário criptográfico serve exatamente para isso: é evidência de controle hoje e a base para planejar a transição amanhã.</p>
+      <h2 id="o-que-nao-exigem">Migração e CBOM nas normas</h2>
+      <p>Não conhecemos norma brasileira que exija hoje migração para criptografia pós-quântica, um prazo para essa migração ou um inventário criptográfico em formato CBOM.</p>
+      <p>O que cada norma de segurança cibernética pede deve ser confirmado no texto vigente, na fonte oficial. Um inventário criptográfico é evidência de <strong>controle</strong> da criptografia que a instituição já usa e a base para planejar a transição.</p>
 
       <h2 id="por-onde-comecar">Por onde começar</h2>
       <p>Trocar algoritmos sem conhecer as dependências em aplicações, APIs, mensageria e módulos de segurança causa indisponibilidade. A ordem segura é:</p>
@@ -295,7 +295,7 @@
       <table>
         <tr><th>Etapa 0 · Imediato</th><td>O que já é fraco hoje, sem relação com computação quântica: RSA-1024, SHA-1, protocolos legados e segredos expostos em código.</td></tr>
         <tr><th>Etapa 1 · Exposição HNDL</th><td>Troca de chaves e cifragem de dados com retenção longa: TLS, VPN, mensageria entre sistemas e backups.</td></tr>
-        <tr><th>Etapa 2 · Assinaturas e PKI</th><td>Certificados, assinatura de tokens, lotes e documentos, alinhados à ICP-Brasil e ao ML-DSA.</td></tr>
+        <tr><th>Etapa 2 · Assinaturas e PKI</th><td>Certificados, assinatura de tokens, lotes e documentos. Caminho: ML-DSA, já incluído nos padrões criptográficos da ICP-Brasil.</td></tr>
         <tr><th>Etapa 3 · Nível CNSA 2.0</th><td>Parâmetros mais fortes (ML-KEM-1024, ML-DSA-87) onde o risco ou a contraparte exigirem.</td></tr>
       </table>
       <p class="note">A criptografia simétrica com chaves adequadas, como AES-256, e os hashes SHA-2 e SHA-3 continuam em uso. O foco da transição é a criptografia de chave pública.</p>
@@ -323,17 +323,17 @@
 
       <h2 id="perguntas">Perguntas frequentes</h2>
       <h3>Transição pós-quântica no setor financeiro brasileiro: por onde começar?</h3>
-      <p>Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Hoje nenhuma norma brasileira exige a migração; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos.</p>
+      <p>Pelo inventário criptográfico. Primeiro, levantar onde aparecem RSA, ECDSA, ECDH, certificados, chaves e bibliotecas criptográficas, em código, configuração e keystores. Depois, ligar cada achado ao sistema e ao tempo de retenção do dado, separar o que é verificado do que é hipótese e montar um roteiro em etapas, começando pelo que já é fraco hoje, como RSA-1024, SHA-1 e protocolos legados. Até onde conhecemos, nenhuma norma brasileira exige a migração hoje; o calendário de referência é o NIST IR 8547, que deprecia a criptografia de chave pública vulnerável depois de 2030 e a proíbe depois de 2035. A versão final do relatório manteve esses dois marcos.</p>
       <h3>Criptografia pós-quântica para bancos no Brasil: o que já vale hoje?</h3>
-      <p>Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 cobram controles de criptografia, mas não exigem migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso.</p>
-      <h3>CBOM, inventário criptográfico de banco e CMN 4.893: o que a norma pede?</h3>
-      <p>A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, exige política de segurança cibernética com controles mínimos, entre eles mecanismos de criptografia. Ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele não é obrigatório, mas é uma forma objetiva de mostrar ao auditor que a criptografia em uso é conhecida e controlada.</p>
+      <p>Criptografia pós-quântica é o conjunto de algoritmos projetados para resistir a um computador quântico capaz de quebrar RSA e curvas elípticas. Os padrões já publicados são ML-KEM (FIPS 203), para estabelecer chaves, e ML-DSA (FIPS 204) e SLH-DSA (FIPS 205), para assinaturas. No Brasil, a ICP-Brasil (Instrução Normativa ITI nº 35/2026) já incluiu ML-DSA e ML-KEM nos seus padrões. A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, e a Resolução BCB nº 85 são normas de segurança cibernética; confirme o texto vigente na fonte oficial. Não conhecemos norma brasileira que exija migração para algoritmos pós-quânticos. A preocupação imediata é o risco de colher agora e decifrar depois (HNDL) para dados que precisam continuar sigilosos por muitos anos. AES-256 e os hashes SHA-2 e SHA-3 continuam em uso.</p>
+      <h3>CBOM, inventário criptográfico de banco e CMN 4.893: qual é a relação?</h3>
+      <p>A Resolução CMN nº 4.893, alterada pela Resolução CMN nº 5.274/2025, é uma norma de segurança cibernética; confirme o texto vigente na fonte oficial. Até onde conhecemos, ela não exige CBOM nem migração pós-quântica. O CBOM (Cryptography Bill of Materials) é um inventário estruturado dos algoritmos, chaves, certificados, protocolos e bibliotecas de um ambiente, com onde cada um aparece; no formato aberto CycloneDX 1.6, pode ser lido por outras ferramentas. Ele é uma forma objetiva de mostrar ao auditor qual criptografia foi encontrada, onde e com qual estado de evidência.</p>
       <h3>Como provar controle de criptografia e certificados sem tirar dados do banco?</h3>
       <p>Rodando a análise dentro da própria instituição, em modo somente leitura, numa estação local e sem nuvem. O resultado é um inventário que mostra, para cada achado, o arquivo de origem, a regra aplicada e o estado da evidência (verificado, evidência pendente ou hipótese), e declara o que não foi analisado e por quê. Segredos encontrados aparecem mascarados. Cada artefato recebe um hash SHA-384 e o conjunto é assinado digitalmente, para que a própria instituição e o auditor confiram, também localmente, que nada foi alterado depois. Nenhum código ou dado precisa sair do ambiente.</p>
       <h3>ML-KEM combina a chave e ML-DSA assina: qual a diferença?</h3>
       <p>ML-KEM (FIPS 203) é um mecanismo de encapsulamento de chave: permite que dois lados combinem um segredo compartilhado, que depois cifra os dados com um algoritmo simétrico como o AES. Ele ocupa o lugar do ECDH e da troca de chaves com RSA, protege o sigilo e é a resposta direta ao risco de colher agora e decifrar depois; no TLS 1.3, aparece no modo híbrido X25519MLKEM768. ML-DSA (FIPS 204) é assinatura digital: prova quem assinou e que o conteúdo não mudou, e ocupa o lugar de RSA e ECDSA em certificados, tokens, lotes e documentos. Um não substitui o outro: ML-KEM não assina e ML-DSA não cifra.</p>
       <h3>Meu banco é obrigado a migrar agora?</h3>
-      <p>Não. Hoje nenhuma norma brasileira exige a migração. As normas exigem controle da criptografia em uso, e o calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030.</p>
+      <p>Não conhecemos norma brasileira que exija a migração hoje. Quanto às normas de segurança cibernética, confirme o texto vigente na fonte oficial. O calendário internacional (NIST IR 8547) indica que o planejamento precisa começar antes de 2030.</p>
       <h3>Por que começar pelo inventário?</h3>
       <p>Porque não dá para planejar a transição sem saber onde RSA, ECC, certificados e chaves estão. Primeiro o inventário, para achar o problema; depois, a transição em etapas.</p>
       <h3>Precisamos enviar código ou dados para fora para fazer o inventário?</h3>

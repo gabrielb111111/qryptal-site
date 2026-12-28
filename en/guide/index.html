@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <title>Post-quantum transition in the Brazilian financial system | Qryptal guide</title>
-  <meta name="description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta name="description" content="Free guide: LGPD, CMN 4,893, BCB 85, and ICP-Brasil to follow, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
   <meta name="robots" content="index, follow" />
   <meta name="author" content="Gabriel Patrick Berbeki" />
   <link rel="canonical" href="https://qryptal.com.br/en/guide/" />
@@ -27,14 +27,14 @@
   <meta property="og:locale:alternate" content="pt_BR" />
   <meta property="og:url" content="https://qryptal.com.br/en/guide/" />
   <meta property="og:title" content="Post-quantum transition in the Brazilian financial system | Qryptal guide" />
-  <meta property="og:description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta property="og:description" content="Free guide: LGPD, CMN 4,893, BCB 85, and ICP-Brasil to follow, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
   <meta property="og:image" content="https://qryptal.com.br/og-qryptal.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Qryptal: post-quantum cryptographic governance, from inventory to migration, with verifiable evidence." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Post-quantum transition in the Brazilian financial system | Qryptal guide" />
-  <meta name="twitter:description" content="Free guide: what LGPD, CMN 4,893, BCB 85, and ICP-Brasil require today about cryptography, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
+  <meta name="twitter:description" content="Free guide: LGPD, CMN 4,893, BCB 85, and ICP-Brasil to follow, what changes with NIST IR 8547, and a staged roadmap for banks to start the post-quantum transition." />
   <meta name="twitter:image" content="https://qryptal.com.br/og-qryptal.png" />
   <script type="application/ld+json">
 {
@@ -42,10 +42,10 @@
  "@graph": [
   {
    "@type": "Article",
-   "headline": "Post-quantum transition in the Brazilian financial system: what regulations require today and where to start",
+   "headline": "Post-quantum transition in the Brazilian financial system: which regulations to follow and where to start",
    "inLanguage": "en-US",
    "datePublished": "2026-12-16",
-   "dateModified": "2026-12-17",
+   "dateModified": "2026-12-27",
    "author": {
     "@type": "Person",
     "name": "Gabriel Patrick Berbeki",
@@ -89,7 +89,7 @@
      "name": "Post-quantum transition in the Brazilian financial sector: where to start?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "With the cryptographic inventory. First, find where RSA, ECDSA, ECDH, certificates, keys, and cryptographic libraries appear, in code, configuration, and keystores. Then link each finding to the system and to how long the data must stay confidential, separate what is verified from what is a hypothesis, and build a staged roadmap, starting with what is already weak today, such as RSA-1024, SHA-1, and legacy protocols. Today no Brazilian regulation requires the migration; the reference timeline is NIST IR 8547, which deprecates vulnerable public-key cryptography after 2030 and disallows it after 2035. The final version of the report kept both milestones."
+      "text": "With the cryptographic inventory. First, find where RSA, ECDSA, ECDH, certificates, keys, and cryptographic libraries appear, in code, configuration, and keystores. Then link each finding to the system and to how long the data must stay confidential, separate what is verified from what is a hypothesis, and build a staged roadmap, starting with what is already weak today, such as RSA-1024, SHA-1, and legacy protocols. We know of no Brazilian regulation that requires the migration today; the reference timeline is NIST IR 8547, which deprecates vulnerable public-key cryptography after 2030 and disallows it after 2035. The final version of the report kept both milestones."
      }
     },
     {
@@ -97,15 +97,15 @@
      "name": "Post-quantum cryptography for banks in Brazil: what applies today?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Post-quantum cryptography is the set of algorithms designed to resist a quantum computer able to break RSA and elliptic curves. The published standards are ML-KEM (FIPS 203), to establish keys, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), for signatures. In Brazil, ICP-Brasil (ITI Normative Instruction No. 35/2026) has already added ML-DSA and ML-KEM to its standards. CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, and BCB Resolution No. 85 require cryptography controls, but do not require migration to post-quantum algorithms. The immediate concern is the harvest now, decrypt later (HNDL) risk for data that must stay confidential for many years. AES-256 and the SHA-2 and SHA-3 hashes remain in use."
+      "text": "Post-quantum cryptography is the set of algorithms designed to resist a quantum computer able to break RSA and elliptic curves. The published standards are ML-KEM (FIPS 203), to establish keys, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), for signatures. In Brazil, ICP-Brasil (ITI Normative Instruction No. 35/2026) has already added ML-DSA and ML-KEM to its standards. CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, and BCB Resolution No. 85 are cybersecurity regulations; confirm the text in force at the official source. We know of no Brazilian regulation that requires migration to post-quantum algorithms. The immediate concern is the harvest now, decrypt later (HNDL) risk for data that must stay confidential for many years. AES-256 and the SHA-2 and SHA-3 hashes remain in use."
      }
     },
     {
      "@type": "Question",
-     "name": "CBOM, bank cryptographic inventory, and CMN 4,893: what does the regulation ask for?",
+     "name": "CBOM, bank cryptographic inventory, and CMN 4,893: how are they related?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, requires a cybersecurity policy with minimum controls, including cryptography mechanisms. It does not require a CBOM or a post-quantum migration. A CBOM (Cryptography Bill of Materials) is a structured inventory of an environment's algorithms, keys, certificates, protocols, and libraries, with where each one appears; in the open CycloneDX 1.6 format, other tools can read it. It is not mandatory, but it is an objective way to show the auditor that the cryptography in use is known and controlled."
+      "text": "CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, is a cybersecurity regulation; confirm the text in force at the official source. We know of no Brazilian regulation that requires a CBOM or a post-quantum migration. A CBOM (Cryptography Bill of Materials) is a structured inventory of an environment's algorithms, keys, certificates, protocols, and libraries, with where each one appears; in the open CycloneDX 1.6 format, other tools can read it. It is an objective way to show the auditor which cryptography was found, where, and with what evidence state."
      }
     },
     {
@@ -129,7 +129,7 @@
      "name": "Is my bank required to migrate now?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Today no Brazilian regulation requires the migration. Regulations require control of the cryptography in use, and the international timeline (NIST IR 8547) indicates that planning needs to start before 2030."
+      "text": "We know of no Brazilian regulation that requires the migration today. For cybersecurity regulations, confirm the text in force at the official source. The international timeline (NIST IR 8547) indicates that planning needs to start before 2030."
      }
     },
     {
@@ -240,8 +240,8 @@
       <ol>
         <li><a href="#summary">Summary</a></li>
         <li><a href="#why-now">Why now</a></li>
-        <li><a href="#what-they-require">What regulations require</a></li>
-        <li><a href="#what-they-do-not-require">What they do not require</a></li>
+        <li><a href="#what-they-require">Regulations to follow</a></li>
+        <li><a href="#what-they-do-not-require">Migration and CBOM in the regulations</a></li>
         <li><a href="#where-to-start">Where to start</a></li>
         <li><a href="#stages">Staged roadmap</a></li>
         <li><a href="#checklist">Checklist for the team</a></li>
@@ -253,15 +253,15 @@
 
     <article>
       <p class="kicker">Qryptal guide · Brazilian financial system</p>
-      <h1>Post-quantum transition in the Brazilian financial system: what regulations require today and where to start</h1>
-      <p class="meta">By Gabriel Patrick Berbeki, founder of Qryptal · Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+      <h1>Post-quantum transition in the Brazilian financial system: which regulations to follow and where to start</h1>
+      <p class="meta">By Gabriel Patrick Berbeki, founder of Qryptal · Updated <time datetime="2026-12-27">December 27, 2026</time></p>
 
       <h2 id="summary">Summary</h2>
       <ul class="summary">
         <li>Data protected today by RSA and ECC can be copied now and decrypted in the future, once a quantum computer capable of it exists. This is the risk known as <strong>HNDL</strong> (Harvest Now, Decrypt Later).</li>
         <li><strong>NIST IR 8547</strong>, published in final form on October 27, 2026, deprecates quantum-vulnerable public-key cryptography after 2030 and disallows it after 2035 in NIST standards.</li>
-        <li>In Brazil, <strong>CMN Resolution 4,893</strong>, <strong>BCB Resolution 85</strong>, and the <strong>LGPD</strong> (Brazil's data protection law) already require security controls, including cryptography. <strong>ICP-Brasil</strong>, the national public key infrastructure, has already added ML-DSA and ML-KEM to its standards.</li>
-        <li>No Brazilian regulation currently requires migration to post-quantum cryptography or a cryptographic inventory (CBOM).</li>
+        <li>In Brazil, <strong>CMN Resolution 4,893</strong> and <strong>BCB Resolution 85</strong> are cybersecurity regulations, and the <strong>LGPD</strong> (Brazil's data protection law) requires security measures for personal data. Confirm the text in force at the official source. <strong>ICP-Brasil</strong>, the national public key infrastructure, has already added ML-DSA and ML-KEM to its standards.</li>
+        <li>We know of no Brazilian regulation that currently requires migration to post-quantum cryptography or a cryptographic inventory (CBOM).</li>
         <li>The safe first step is the <strong>inventory</strong>: knowing where keys, certificates, and algorithms are before changing anything.</li>
       </ul>
 
@@ -271,18 +271,18 @@
       <p>NIST itself notes that previous cryptographic transitions took 10 to 20 years. For a bank, 2030 is close.</p>
       <p>In the United States, Executive Order 14412 and OMB memorandum M-26-15 require high-value federal systems to use post-quantum key establishment by December 31, 2030. Brazilian institutions with counterparties, vendors, or operations in the US should track these deadlines.</p>
 
-      <h2 id="what-they-require">What Brazilian regulations require today</h2>
+      <h2 id="what-they-require">Brazilian regulations to follow</h2>
       <table>
         <tr><th>LGPD · Law 13,709/2018</th><td>Article 46 requires technical and administrative security measures to protect personal data. Data with long retention protected by RSA or ECC is the HNDL exposure point.</td></tr>
-        <tr><th>CMN Resolution 4,893/2021</th><td>Cybersecurity policy for financial institutions. Amended by CMN Resolution 5,274 of December 18, 2025, which added encryption mechanisms to the policy's minimum controls.</td></tr>
-        <tr><th>BCB Resolution 85/2021</th><td>The equivalent rule for payment institutions, amended by BCB Resolution 538/2025. Digital banks follow CMN 4,893 or BCB 85, depending on their license.</td></tr>
-        <tr><th>ICP-Brasil · ITI Normative Instruction 35/2026</th><td>Updated DOC-ICP-01.01 to include ML-DSA and ML-KEM. Certificates and signatures used by banks, Pix, and government now have a defined post-quantum path in the country.</td></tr>
+        <tr><th>CMN Resolution 4,893/2021</th><td>Cybersecurity regulation for financial institutions. Amended by CMN Resolution 5,274 of December 18, 2025. Confirm the text in force at the official source.</td></tr>
+        <tr><th>BCB Resolution 85/2021</th><td>Cybersecurity regulation for payment institutions, amended by BCB Resolution 538/2025. Confirm the text in force at the official source. Digital banks follow CMN 4,893 or BCB 85, depending on their license.</td></tr>
+        <tr><th>ICP-Brasil · ITI Normative Instruction 35/2026</th><td>Updated DOC-ICP-01.01 to include ML-DSA and ML-KEM. It sets which algorithms the standard accepts. It does not mean that certificates in use have already changed.</td></tr>
         <tr><th>Central Bank of Brazil · Pix</th><td>The topic is under study. In 2022, a study with Central Bank participation analyzed the feasibility of post-quantum cryptography in Pix, Brazil's instant payment system.</td></tr>
       </table>
 
-      <h2 id="what-they-do-not-require">What they do not require</h2>
-      <p>Today, none of these regulations requires migration to post-quantum cryptography, a deadline for that migration, or a cryptographic inventory in CBOM format. Anyone who says otherwise is overstating it.</p>
-      <p>What regulations do require is <strong>documented control</strong> of the cryptography the institution already uses. A cryptographic inventory serves exactly that purpose: it is evidence of control today and the basis for planning the transition tomorrow.</p>
+      <h2 id="what-they-do-not-require">Migration and CBOM in the regulations</h2>
+      <p>We know of no Brazilian regulation that currently requires migration to post-quantum cryptography, a deadline for that migration, or a cryptographic inventory in CBOM format.</p>
+      <p>What each cybersecurity regulation asks for must be confirmed in the text in force, at the official source. A cryptographic inventory is evidence of <strong>control</strong> over the cryptography the institution already uses and the basis for planning the transition.</p>
 
       <h2 id="where-to-start">Where to start</h2>
       <p>Replacing algorithms without knowing the dependencies in applications, APIs, messaging, and security modules causes outages. The safe order is:</p>
@@ -298,7 +298,7 @@
       <table>
         <tr><th>Stage 0 · Immediate</th><td>What is already weak today, unrelated to quantum computing: RSA-1024, SHA-1, legacy protocols, and secrets exposed in code.</td></tr>
         <tr><th>Stage 1 · HNDL exposure</th><td>Key establishment and encryption of data with long retention: TLS, VPN, messaging between systems, and backups.</td></tr>
-        <tr><th>Stage 2 · Signatures and PKI</th><td>Certificates and signing of tokens, batches, and documents, aligned with ICP-Brasil and ML-DSA.</td></tr>
+        <tr><th>Stage 2 · Signatures and PKI</th><td>Certificates and signing of tokens, batches, and documents. Path: ML-DSA, already included in ICP-Brasil's cryptographic standards.</td></tr>
         <tr><th>Stage 3 · CNSA 2.0 level</th><td>Stronger parameters (ML-KEM-1024, ML-DSA-87) where risk or the counterparty requires them.</td></tr>
       </table>
       <p class="note">Symmetric cryptography with adequate keys, such as AES-256, and the SHA-2 and SHA-3 hashes remain in use. The focus of the transition is public-key cryptography.</p>
@@ -326,17 +326,17 @@
 
       <h2 id="faq">Frequently asked questions</h2>
       <h3>Post-quantum transition in the Brazilian financial sector: where to start?</h3>
-      <p>With the cryptographic inventory. First, find where RSA, ECDSA, ECDH, certificates, keys, and cryptographic libraries appear, in code, configuration, and keystores. Then link each finding to the system and to how long the data must stay confidential, separate what is verified from what is a hypothesis, and build a staged roadmap, starting with what is already weak today, such as RSA-1024, SHA-1, and legacy protocols. Today no Brazilian regulation requires the migration; the reference timeline is NIST IR 8547, which deprecates vulnerable public-key cryptography after 2030 and disallows it after 2035. The final version of the report kept both milestones.</p>
+      <p>With the cryptographic inventory. First, find where RSA, ECDSA, ECDH, certificates, keys, and cryptographic libraries appear, in code, configuration, and keystores. Then link each finding to the system and to how long the data must stay confidential, separate what is verified from what is a hypothesis, and build a staged roadmap, starting with what is already weak today, such as RSA-1024, SHA-1, and legacy protocols. We know of no Brazilian regulation that requires the migration today; the reference timeline is NIST IR 8547, which deprecates vulnerable public-key cryptography after 2030 and disallows it after 2035. The final version of the report kept both milestones.</p>
       <h3>Post-quantum cryptography for banks in Brazil: what applies today?</h3>
-      <p>Post-quantum cryptography is the set of algorithms designed to resist a quantum computer able to break RSA and elliptic curves. The published standards are ML-KEM (FIPS 203), to establish keys, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), for signatures. In Brazil, ICP-Brasil (ITI Normative Instruction No. 35/2026) has already added ML-DSA and ML-KEM to its standards. CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, and BCB Resolution No. 85 require cryptography controls, but do not require migration to post-quantum algorithms. The immediate concern is the harvest now, decrypt later (HNDL) risk for data that must stay confidential for many years. AES-256 and the SHA-2 and SHA-3 hashes remain in use.</p>
-      <h3>CBOM, bank cryptographic inventory, and CMN 4,893: what does the regulation ask for?</h3>
-      <p>CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, requires a cybersecurity policy with minimum controls, including cryptography mechanisms. It does not require a CBOM or a post-quantum migration. A CBOM (Cryptography Bill of Materials) is a structured inventory of an environment's algorithms, keys, certificates, protocols, and libraries, with where each one appears; in the open CycloneDX 1.6 format, other tools can read it. It is not mandatory, but it is an objective way to show the auditor that the cryptography in use is known and controlled.</p>
+      <p>Post-quantum cryptography is the set of algorithms designed to resist a quantum computer able to break RSA and elliptic curves. The published standards are ML-KEM (FIPS 203), to establish keys, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), for signatures. In Brazil, ICP-Brasil (ITI Normative Instruction No. 35/2026) has already added ML-DSA and ML-KEM to its standards. CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, and BCB Resolution No. 85 are cybersecurity regulations; confirm the text in force at the official source. We know of no Brazilian regulation that requires migration to post-quantum algorithms. The immediate concern is the harvest now, decrypt later (HNDL) risk for data that must stay confidential for many years. AES-256 and the SHA-2 and SHA-3 hashes remain in use.</p>
+      <h3>CBOM, bank cryptographic inventory, and CMN 4,893: how are they related?</h3>
+      <p>CMN Resolution No. 4,893, as amended by CMN Resolution No. 5,274/2025, is a cybersecurity regulation; confirm the text in force at the official source. We know of no Brazilian regulation that requires a CBOM or a post-quantum migration. A CBOM (Cryptography Bill of Materials) is a structured inventory of an environment's algorithms, keys, certificates, protocols, and libraries, with where each one appears; in the open CycloneDX 1.6 format, other tools can read it. It is an objective way to show the auditor which cryptography was found, where, and with what evidence state.</p>
       <h3>How to prove control of cryptography and certificates without taking data out of the bank?</h3>
       <p>By running the analysis inside the institution itself, in read-only mode, on a local workstation, with no cloud. The result is an inventory that shows, for each finding, the source file, the rule applied, and the evidence state (verified, pending evidence, or hypothesis), and declares what was not analyzed and why. Secrets found are masked. Each artifact gets a SHA-384 hash and the set is digitally signed, so the institution and the auditor can check, also locally, that nothing was changed afterwards. No code or data needs to leave the environment.</p>
       <h3>ML-KEM agrees the key and ML-DSA signs: what is the difference?</h3>
       <p>ML-KEM (FIPS 203) is a key encapsulation mechanism: it lets two parties agree on a shared secret, which then encrypts the data with a symmetric algorithm such as AES. It replaces ECDH and RSA key exchange, protects confidentiality, and is the direct answer to the harvest now, decrypt later risk; in TLS 1.3 it appears in the hybrid X25519MLKEM768 mode. ML-DSA (FIPS 204) is a digital signature: it proves who signed and that the content did not change, and it replaces RSA and ECDSA in certificates, tokens, batches, and documents. One does not replace the other: ML-KEM does not sign and ML-DSA does not encrypt.</p>
       <h3>Is my bank required to migrate now?</h3>
-      <p>No. Today no Brazilian regulation requires the migration. Regulations require control of the cryptography in use, and the international timeline (NIST IR 8547) indicates that planning needs to start before 2030.</p>
+      <p>We know of no Brazilian regulation that requires the migration today. For cybersecurity regulations, confirm the text in force at the official source. The international timeline (NIST IR 8547) indicates that planning needs to start before 2030.</p>
       <h3>Why start with the inventory?</h3>
       <p>Because you cannot plan the transition without knowing where RSA, ECC, certificates, and keys are. First the inventory, to find the problem; then the transition in stages.</p>
       <h3>Do we need to send code or data outside to build the inventory?</h3>

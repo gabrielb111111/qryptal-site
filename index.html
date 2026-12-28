@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Zexg7Yue+pL+XOkdjXRElULgYvoqWA1zdkoTIR0YVwg='; script-src 'sha256-Aqrq1Qm+0uBVjEZLy7o/HskJ0skz2qhHsvANYgWmIOk='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Zexg7Yue+pL+XOkdjXRElULgYvoqWA1zdkoTIR0YVwg='; script-src 'sha256-F7mwg2SU+koxTHbbAfLXR+I9MNvAdjiVJ6cPkGhXKy4='; img-src 'self' https://qryptal.com.br data:; font-src 'self' https://qryptal.com.br; manifest-src 'self' https://qryptal.com.br; base-uri 'none'; form-action 'none'; connect-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#07090F" />
   <meta name="description" content="Criptografia pós-quântica para bancos no Brasil: inventário criptográfico (CBOM), roadmap de migração em etapas e evidência selada, com execução local. LGPD, CMN 4.893, BCB 85 e ICP-Brasil." />
@@ -152,7 +152,7 @@
    "about": {
     "@id": "https://qryptal.com.br/#org"
    },
-   "dateModified": "2026-12-17"
+   "dateModified": "2026-12-27"
   }
  ]
 }
@@ -768,14 +768,14 @@
         <h1 data-lang="pt">Governança criptográfica pós-quântica, do inventário à migração, com evidência verificável.</h1>
         <h1 data-lang="en">Post-quantum cryptographic governance, from inventory to migration, with verifiable evidence.</h1>
 
-        <p class="lead" data-lang="pt">Plataforma local de governança para bancos e ambientes regulados: inventário (CBOM), política como código, roadmap de migração em etapas, exceções com validade, evolução entre ciclos e relatórios selados. Reduz o risco de coleta antecipada para decifração futura (HNDL) sem tocar em sistemas ativos e sem tirar dados do seu ambiente.</p>
-        <p class="lead" data-lang="en">An on-premises governance platform for banks and regulated enterprises: inventory (CBOM), policy as code, a staged migration roadmap, time-boxed exceptions, cycle-over-cycle tracking, and sealed reports. It reduces Harvest Now, Decrypt Later (HNDL) risk without touching production systems or moving data out of your environment.</p>
+        <p class="lead" data-lang="pt">Plataforma local de governança para bancos e ambientes regulados: inventário (CBOM), política como código, roadmap de migração em etapas, exceções com validade, evolução entre ciclos e relatórios selados. Mostra onde está o risco de coleta antecipada para decifração futura (HNDL), sem tocar em sistemas ativos e sem tirar dados do seu ambiente.</p>
+        <p class="lead" data-lang="en">An on-premises governance platform for banks and regulated enterprises: inventory (CBOM), policy as code, a staged migration roadmap, time-boxed exceptions, cycle-over-cycle tracking, and sealed reports. It shows where the Harvest Now, Decrypt Later (HNDL) risk is, without touching production systems or moving data out of your environment.</p>
 
         <div class="leader-quote" data-lang="pt">
-          Arquitetura e execução conduzidas por <strong>Gabriel Patrick Berbeki</strong> &bull; Alinhado à <strong>LGPD</strong>, às normas de segurança cibernética do <strong>Banco Central</strong> e aos algoritmos pós-quânticos adotados pela <strong>ICP-Brasil</strong>.
+          Arquitetura e execução conduzidas por <strong>Gabriel Patrick Berbeki</strong> &bull; Evidência técnica para o programa de risco do banco. Não é parecer jurídico nem declaração de conformidade. Referências: <strong>LGPD</strong>, normas de segurança cibernética do <strong>Banco Central</strong> e padrões da <strong>ICP-Brasil</strong>.
         </div>
         <div class="leader-quote" data-lang="en">
-          Architecture and execution led by <strong>Gabriel Patrick Berbeki</strong> &bull; Aligned with <strong>NIST IR 8547</strong>, <strong>FIPS 203/204/205</strong>, and <strong>NSA CNSA 2.0</strong>.
+          Architecture and execution led by <strong>Gabriel Patrick Berbeki</strong> &bull; Technical evidence for the bank's risk program. Not a legal opinion or a statement of compliance. References: <strong>NIST IR 8547</strong>, <strong>FIPS 203/204/205</strong>, and <strong>NSA CNSA 2.0</strong>.
         </div>
 
         <div class="hero-actions">
@@ -839,16 +839,16 @@ Limites: análise estática L1; não é validação FIPS 140-3.
           <div class="l1-headwrap" aria-hidden="true"><ol class="l1-heads l1-grid"><li><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></li><li><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></li><li><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></li><li><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></li><li><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></li></ol><span class="l1-prog"></span></div>
           <ol class="l1-casos">
           <li class="l1-caso l1-grid">
-            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">pagamentos/pix/assinatura.yaml:1</code><code class="l1-code"><span class="l1-typed">signature_algorithm: <mark>RSA-2048</mark></span></code></div>
+            <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">pagamentos/pix/envelope.yaml:1</code><code class="l1-code"><span class="l1-typed">key_transport: <mark>RSA-2048</mark></span></code></div>
             <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-RSA-001</code><span>→ RSA-2048 · P1</span></div>
             <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>FINANCIAL_TRANSACTION</span><span>PENDING_EVIDENCE</span></div>
-            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-DSA-87 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
-            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 8df297b0a2ae63bfe25f3dc72bfbc8cd2b709e8fbeb02b00e773bb1bd8a780ebbaa474d4fc6db6e3d369dbafde4a3b87">SHA-384 8df297b0…3b87</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
+            <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-KEM-1024 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
+            <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 ab78aeb367520928c38575ee43ae75476797610917c3f3886ef8e12fc21a2320172fb110fdef2abc3717bc283f918dc9">SHA-384 ab78aeb3…8dc9</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
           </li>
           <li class="l1-caso l1-grid">
             <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">gateway/tls/nginx.conf:1</code><code class="l1-code"><span class="l1-typed">ssl_protocols <mark>TLSv1.2</mark>;</span></code></div>
             <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">PROTO-TLS-001</code><span>→ TLS-1.2 · P1</span></div>
-            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>CREDENTIALS</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL depende da configuração</span><span data-lang="en">quantum-vulnerable · HNDL depends on configuration</span></span><span>CREDENTIALS</span><span>PENDING_EVIDENCE</span></div>
             <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">TLS 1.3 + X25519MLKEM768</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
             <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 9b01f24d249b4ddbc79a243434874d66907d450566464cf52642cae54a01075b231801280a1e2c2e9585f7d7b3107c31">SHA-384 9b01f24d…7c31</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
           </li>
@@ -861,8 +861,8 @@ Limites: análise estática L1; não é validação FIPS 140-3.
           </li>
           <li class="l1-caso l1-grid">
             <div class="l1-c l1-c1"><span class="l1-lbl"><span data-lang="pt">1 · arquivo (só leitura)</span><span data-lang="en">1 · file (read-only)</span></span><code class="l1-path">razao/auditoria/selo.properties:1</code><code class="l1-code"><span class="l1-typed">sign.alg=<mark>ECDSA-P384</mark></span></code></div>
-            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-ECDSA-001</code><span>→ ECDSA-P384 · P1</span></div>
-            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · HNDL alta</span><span data-lang="en">quantum-vulnerable · HNDL high</span></span><span>LEDGER</span><span>PENDING_EVIDENCE</span></div>
+            <div class="l1-c l1-c2"><span class="l1-lbl"><span data-lang="pt">2 · regra</span><span data-lang="en">2 · rule</span></span><code class="l1-rule">ASY-ECDSA-001</code><span>→ ECDSA-P384 · P2</span></div>
+            <div class="l1-c l1-c3"><span class="l1-lbl"><span data-lang="pt">3 · classificação</span><span data-lang="en">3 · classification</span></span><span class="l1-strong"><span data-lang="pt">vulnerável a quântico · falsificação futura</span><span data-lang="en">quantum-vulnerable · future forgery</span></span><span>LEDGER</span><span>PENDING_EVIDENCE</span></div>
             <div class="l1-c l1-c4"><span class="l1-lbl"><span data-lang="pt">4 · alvo pós-quântico</span><span data-lang="en">4 · post-quantum target</span></span><span class="l1-target">ML-DSA-87 (CNSA 2.0)</span><span><span data-lang="pt">NIST IR 8547: obsoleto em 2030, vedado em 2035</span><span data-lang="en">NIST IR 8547: deprecated 2030, disallowed 2035</span></span></div>
             <div class="l1-c l1-c5"><span class="l1-lbl"><span data-lang="pt">5 · evidência</span><span data-lang="en">5 · evidence</span></span><span class="l1-seal" title="SHA-384 bbb54f18b02c97adce33dd6c9a6567765b5c697701710fd326d13cbbfb54a17e87006fbb6b952ad89697732eea0671c1">SHA-384 bbb54f18…71c1</span><span><span data-lang="pt">→ CBOM CycloneDX 1.6</span><span data-lang="en">→ CycloneDX 1.6 CBOM</span></span></div>
           </li>
@@ -909,7 +909,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
           <div class="card">
             <div class="card-title-gold" data-lang="pt">ICP-Brasil &middot; IN ITI nº 35/2026</div>
             <div class="card-title-gold" data-lang="en">NIST IR 8547 &middot; Final</div>
-            <p data-lang="pt">A ICP-Brasil incluiu os algoritmos pós-quânticos ML-DSA e ML-KEM nos seus padrões criptográficos (DOC-ICP-01.01). Certificados e assinaturas do país já estão em transição.</p>
+            <p data-lang="pt">A Instrução Normativa ITI nº 35/2026 incluiu os algoritmos pós-quânticos ML-KEM e ML-DSA nos padrões criptográficos da ICP-Brasil (DOC-ICP-01.01). Estar na norma não quer dizer que os certificados em uso já mudaram.</p>
             <p data-lang="en">Final version: RSA and ECC, including 128-bit strength, are deprecated after 2030 and disallowed after 2035. This is the reference timeline for the transition.</p>
           </div>
 
@@ -941,8 +941,8 @@ Limites: análise estática L1; não é validação FIPS 140-3.
         <p class="sec-p" data-lang="pt">Dados e fluxos protegidos hoje por RSA e ECC podem ser capturados agora para decifração futura (HNDL &mdash; Harvest Now, Decrypt Later), o que afeta informações com longo horizonte de sigilo. No Brasil, a ICP-Brasil já incorporou algoritmos pós-quânticos, e o tema está em estudo no Banco Central.</p>
         <p class="sec-p" data-lang="en">Under the final NIST IR 8547, RSA and ECC are deprecated after 2030 and disallowed after 2035. Data and traffic protected today by classical public-key cryptography can be captured now and decrypted later (HNDL &mdash; Harvest Now, Decrypt Later), which puts long-retention records at risk.</p>
 
-        <p class="sec-p" data-lang="pt">Ao mesmo tempo, alterar chaves, certificados e bibliotecas sem conhecer dependências em aplicações, APIs e módulos de segurança gera indisponibilidade e falhas de conformidade. A transição segura começa pelo diagnóstico.</p>
-        <p class="sec-p" data-lang="en">At the same time, changing keys, certificates, and libraries without mapping dependencies across applications, APIs, and security modules causes outages and compliance gaps. A safe transition starts with a diagnostic.</p>
+        <p class="sec-p" data-lang="pt">Ao mesmo tempo, alterar chaves, certificados e bibliotecas sem conhecer dependências em aplicações, APIs e módulos de segurança pode causar indisponibilidade e falhas de controle. A transição segura começa pelo diagnóstico.</p>
+        <p class="sec-p" data-lang="en">At the same time, changing keys, certificates, and libraries without mapping dependencies across applications, APIs, and security modules can cause outages and control gaps. A safe transition starts with a diagnostic.</p>
 
         <p class="sub-kicker" data-lang="pt">Contexto regulatório &mdash; Brasil</p>
         <p class="sub-kicker" data-lang="en">Regulatory context &mdash; United States</p>
@@ -954,15 +954,15 @@ Limites: análise estática L1; não é validação FIPS 140-3.
           </div>
           <div class="card">
             <div class="card-title-gold">Resolução CMN nº 4.893/2021 &middot; Resolução BCB nº 85/2021</div>
-            <p>Política de segurança cibernética para instituições financeiras (CMN 4.893) e de pagamento (BCB 85), com as alterações de 2025. A Resolução CMN nº 5.274, de 18/12/2025, incluiu mecanismos de criptografia entre os controles mínimos da política, sem exigir criptografia pós-quântica. O CBOM e o pacote de evidências alimentam a gestão de risco documentada que essas normas cobram.</p>
+            <p>Normas de segurança cibernética para instituições financeiras (CMN 4.893) e de pagamento (BCB 85), com alterações de 2025. Confirme o texto vigente na fonte oficial, o Banco Central. O CBOM e o pacote de evidências são evidência técnica para o programa de risco do banco.</p>
           </div>
           <div class="card">
             <div class="card-title-gold">ICP-Brasil &middot; Instrução Normativa ITI nº 35/2026</div>
-            <p>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Assinaturas e certificados usados por bancos, Pix e governo passam a ter caminho pós-quântico definido no país.</p>
+            <p>Atualizou o DOC-ICP-01.01 para incluir ML-DSA e ML-KEM. Define os algoritmos aceitos na norma. Não quer dizer que os certificados em uso já mudaram.</p>
           </div>
           <div class="card">
             <div class="card-title-gold">Banco Central &middot; Pix</div>
-            <p>O tema está em estudo no Banco Central. Em 2022, um estudo com participação do Banco Central analisou a viabilidade de criptografia pós-quântica no Pix. Hoje não há exigência de criptografia pós-quântica nas normas citadas; o inventário prévio é o primeiro passo.</p>
+            <p>O tema está em estudo no Banco Central. Em 2022, um estudo com participação do Banco Central analisou a viabilidade de criptografia pós-quântica no Pix. Não conhecemos norma brasileira que exija criptografia pós-quântica hoje; o inventário prévio é o primeiro passo.</p>
           </div>
         </div>
 
@@ -977,11 +977,11 @@ Limites: análise estática L1; não é validação FIPS 140-3.
           </div>
           <div class="card">
             <div class="card-title-gold">GLBA &middot; NYDFS 23 NYCRR 500 &middot; FFIEC</div>
-            <p>Financial institutions must safeguard customer information and document how cryptographic risk is managed. Our CBOM and evidence package give your security program auditable documentation.</p>
+            <p>US rules and guidance on information security for financial institutions. Confirm the text in force at the official source. Our CBOM and evidence package are technical evidence for the bank's risk program.</p>
           </div>
           <div class="card">
             <div class="card-title-gold">SEC &middot; Reg S-K Item 106 &middot; Form 8-K Item 1.05</div>
-            <p>Public companies describe cybersecurity risk management in the annual 10-K and disclose material incidents within four business days. A documented cryptographic inventory strengthens that risk-management record.</p>
+            <p>SEC disclosure rules on cybersecurity for public companies: the annual report (Item 106) and material incidents (Item 1.05). Confirm the text in force at the official source. A cryptographic inventory is technical evidence for the company's risk program.</p>
           </div>
         </div>
 
@@ -1073,7 +1073,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
             <h3 data-lang="pt">Arquitetura Híbrida &amp; Padrões</h3>
             <h3 data-lang="en">Hybrid Architecture &amp; Standards</h3>
             <p data-lang="pt">Desenho de troca de chaves híbrida (X25519 + ML-KEM-768) e assinaturas pós-quânticas (ML-DSA) das mesmas famílias adotadas pela ICP-Brasil (padronizadas nos FIPS 203/204), preservando compatibilidade durante a transição.</p>
-            <p data-lang="en">Design of hybrid key establishment (X25519 + ML-KEM-768) and post-quantum signatures (ML-DSA) aligned with NIST IR 8547 and FIPS 203/204, preserving compatibility during the transition.</p>
+            <p data-lang="en">Design of hybrid key establishment (X25519 + ML-KEM-768) and post-quantum signatures (ML-DSA), with NIST IR 8547 and FIPS 203/204 as technical references, preserving compatibility during the transition.</p>
             <div class="card-foot" data-lang="pt">Foco: Coexistência Clássica + PQC</div>
             <div class="card-foot" data-lang="en">Focus: Classical + PQC Coexistence</div>
           </div>
@@ -1307,8 +1307,8 @@ Limites: análise estática L1; não é validação FIPS 140-3.
     <p data-lang="pt">&copy; 2026 Qryptal &bull; Segurança Criptográfica &amp; Transição Pós-Quântica</p>
     <p data-lang="en">&copy; 2026 Qryptal &bull; Cryptographic Security &amp; Post-Quantum Transition</p>
     <p class="footer-email">gabrielberbeki@qryptal.com.br &bull; qryptal.com.br</p>
-    <p class="footer-note" data-lang="pt">Atualizado em <time datetime="2026-12-17">17/12/2026</time></p>
-    <p class="footer-note" data-lang="en">Updated <time datetime="2026-12-17">December 17, 2026</time></p>
+    <p class="footer-note" data-lang="pt">Atualizado em <time datetime="2026-12-27">27/12/2026</time></p>
+    <p class="footer-note" data-lang="en">Updated <time datetime="2026-12-27">December 27, 2026</time></p>
     <p class="footer-note" data-lang="pt">Este site não usa cookies, rastreadores nem formulários. <a href="#privacidade">Privacidade</a> &bull; <a href="#sobre">Sobre</a> &bull; Vulnerabilidades: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/guia/">Guia de transição pós-quântica</a></p>
     <p class="footer-note" data-lang="en">This site uses no cookies, trackers, or forms. <a href="#privacidade">Privacy</a> &bull; <a href="#sobre">About</a> &bull; Report vulnerabilities: <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="https://qryptal.com.br/en/guide/">Post-quantum transition guide</a></p>
   </footer>
@@ -1345,17 +1345,17 @@ Limites: análise estática L1; não é validação FIPS 140-3.
   ];
   var C = [
     ["RSA-2048", "RSA", "web", { pt: "certificado TLS", en: "TLS certificate" }, "certificate", "CREDENTIALS", "VERIFIED", "P1", 1],
-    ["RSA-1024", "RSA", "pay", { pt: "keystore JKS", en: "JKS keystore" }, "related-crypto-material", "SETTLEMENT", "HYPOTHESIS", "P1", 0],
-    ["ECDSA-P256", "ECC", "api", { pt: "assinatura de token", en: "token signature" }, "algorithm", "FINANCIAL_TRANSACTION", "VERIFIED", "P2", 2],
-    ["ECDH-P256", "ECC", "msg", { pt: "troca de chaves", en: "key exchange" }, "algorithm", "FINANCIAL_TRANSACTION", "PENDING_EVIDENCE", "P2", 1],
-    ["TLS-1.2", "TLS", "api", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "VERIFIED", "P3", 1],
-    ["TLS-1.2", "TLS", "web", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "VERIFIED", "P3", 1],
-    ["RSA-3072", "RSA", "core", { pt: "certificado interno", en: "internal certificate" }, "certificate", "CREDENTIALS", "VERIFIED", "P3", 2],
+    ["RSA-1024", "RSA", "pay", { pt: "keystore JKS", en: "JKS keystore" }, "related-crypto-material", "SETTLEMENT", "HYPOTHESIS", "P2", 0],
+    ["ECDSA-P256", "ECC", "api", { pt: "assinatura de token", en: "token signature" }, "algorithm", "FINANCIAL_TRANSACTION", "PENDING_EVIDENCE", "P2", 2],
+    ["ECDH-P256", "ECC", "msg", { pt: "troca de chaves", en: "key exchange" }, "algorithm", "FINANCIAL_TRANSACTION", "PENDING_EVIDENCE", "P1", 1],
+    ["TLS-1.2", "TLS", "api", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "PENDING_EVIDENCE", "P1", 1],
+    ["TLS-1.2", "TLS", "web", { pt: "config. de servidor", en: "server config" }, "protocol", "CREDENTIALS", "PENDING_EVIDENCE", "P1", 1],
+    ["RSA-3072", "RSA", "core", { pt: "certificado que só assina", en: "signing-only certificate" }, "certificate", "CREDENTIALS", "VERIFIED", "P2", 2],
     ["RSA-2048", "RSA", "bkp", { pt: "assinatura de lote", en: "batch signature" }, "algorithm", "SETTLEMENT", "PENDING_EVIDENCE", "P2", 2],
     ["AES-128", "AES", "bkp", { pt: "dados em repouso", en: "data at rest" }, "algorithm", "LEDGER", "PENDING_EVIDENCE", "P4", 3],
-    ["SHA-256", "SHA", "core", { pt: "integridade de registros", en: "record integrity" }, "algorithm", "LEDGER", "VERIFIED", "P4", 3],
-    ["SHA-1", "SHA", "msg", { pt: "código legado", en: "legacy code" }, "algorithm", "LEDGER", "HYPOTHESIS", "P1", 0],
-    ["ML-KEM-1024", "ML-KEM", "kms", { pt: "biblioteca", en: "library" }, "algorithm", "CREDENTIALS", "VERIFIED", "P5", null],
+    ["SHA-256", "SHA", "core", { pt: "integridade de registros", en: "record integrity" }, "algorithm", "LEDGER", "PENDING_EVIDENCE", "P4", 3],
+    ["SHA-1", "SHA", "msg", { pt: "código legado", en: "legacy code" }, "algorithm", "LEDGER", "HYPOTHESIS", "P2", 0],
+    ["ML-KEM-1024", "ML-KEM", "kms", { pt: "biblioteca", en: "library" }, "algorithm", "CREDENTIALS", "PENDING_EVIDENCE", "P5", null],
     ["ML-DSA-87", "ML-DSA", "kms", { pt: "selo de evidência", en: "evidence seal" }, "algorithm", "LEDGER", "VERIFIED", "P5", null],
     ["X25519 + ML-KEM-768", "ML-KEM", "api", { pt: "laboratório híbrido", en: "hybrid lab" }, "algorithm", "FINANCIAL_TRANSACTION", "HYPOTHESIS", "P5", null]
   ].map(function (r, i) {
@@ -1834,7 +1834,7 @@ Limites: análise estática L1; não é validação FIPS 140-3.
       regra: regra,
       camada: c3.length ? c3[0].textContent.trim() : "",
       alvo: txt(li, ".l1-target").replace(/\s*\(CNSA 2\.0\)/, ""),
-      tipo: /TLS/.test(regra) ? "tls" : /ECDH/.test(regra) ? "chave" : "cert",
+      tipo: /TLS/.test(regra) ? "tls" : /ECDH|RSA/.test(regra) ? "chave" : "cert",
       p: POS[i % POS.length], pm: POS_M[i % POS_M.length]
     });
   }
